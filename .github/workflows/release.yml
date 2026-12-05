@@ -1,0 +1,35 @@
+# Publishes @delemin/sdk to npm with provenance when main gets a package.json version that is not on npm yet, or by hand.
+# Does nothing until the repository variable NPM_PUBLISH is "true" – set it once npm has a Trusted Publisher for this
+# repository and workflow (npmjs.com → package → Settings → Trusted publishing: GitHub Actions, delemin-dk / delemin-js /
+# release.yml), or the secret NPM_TOKEN holds a granular automation token.
+name: release
+on:
+  push:
+    branches: [main]
+    paths: [package.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+  id-token: write
+jobs:
+  publish:
+    if: vars.NPM_PUBLISH == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint && npm test
+      - name: Publish unless this version is on npm
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          name=$(node -p "require('./package.json').name"); v=$(node -p "require('./package.json').version")
+          if npm view "$name@$v" version > /dev/null 2>&1; then echo "$name@$v is on npm"; exit 0; fi
+          npm publish --provenance --access public
+          GH_TOKEN=${{ github.token }} gh release create "v$v" --target "$GITHUB_SHA" --title "v$v" --generate-notes
+        shell: bash

@@ -1,0 +1,44 @@
+{
+  "name": "@delemin/sdk",
+  "version": "0.1.0",
+  "description": "TypeScript SDK for deleminAPI – official data on Danish companies (CVR, annual reports, owners, capital, notices, properties).",
+  "license": "MIT",
+  "author": "delemin.tech_ ApS",
+  "homepage": "https://delemin.com/developers/docs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/delemin-dk/delemin-js.git"
+  },
+  "bugs": "https://github.com/delemin-dk/delemin-js/issues",
+  "keywords": ["delemin", "deleminapi", "cvr", "denmark", "danish companies", "company data", "annual reports", "openapi"],
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/esm/index.d.ts", "default": "./dist/esm/index.js" },
+      "require": { "types": "./dist/cjs/index.d.ts", "default": "./dist/cjs/index.js" }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "sideEffects": false,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "generate": "openapi-typescript https://delemin.com/api/v1/openapi.json -o src/schema.ts && node scripts/gen-operations.mjs https://delemin.com/api/v1/openapi.json",
+    "build": "rm -rf dist && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node scripts/cjs-marker.mjs",
+    "lint": "tsc --noEmit -p tsconfig.esm.json && tsc --noEmit -p tsconfig.test.json",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepublishOnly": "npm run lint && npm test"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "devDependencies": {
+    "@types/node": "20.14.10",
+    "openapi-typescript": "7.13.0",
+    "typescript": "5.9.3"
+  }
+}

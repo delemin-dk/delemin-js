@@ -24,18 +24,18 @@ import { Delemin } from "@delemin/sdk";
 
 const delemin = new Delemin({ apiKey: process.env.DELEMIN_API_KEY }); // or new Delemin() – reads DELEMIN_API_KEY
 
-const company = await delemin.getCompany("24256790");
+const company = await delemin.getCompany("59388517");
 console.log(company.data.name);
 
 // Any operation, by its operationId in the OpenAPI document:
-const owners = await delemin.call("get_ownership", { cvr: "24256790" });
+const owners = await delemin.call("get_ownership", { cvr: "59388517" });
 const hits = await delemin.call("screen_companies", { municipalities: "751", employees_min: 100 });
 ```
 
 `callWithResponse()` also returns what the response headers say:
 
 ```ts
-const { result, response } = await delemin.callWithResponse("get_financials", { cvr: "24256790" });
+const { result, response } = await delemin.callWithResponse("get_financials", { cvr: "59388517" });
 console.log(response.credits, response.rateLimit.remaining);
 ```
 
@@ -88,7 +88,7 @@ repository has an npm Trusted Publisher (or the `NPM_TOKEN` secret) and the vari
 Det officielle TypeScript-SDK til **deleminAPI** – officielle data om danske selskaber fra de offentlige registre (CVR,
 årsrapporter, ejere og ledelse, kapital, Statstidende, ejendomme, offentlige kontrakter og tilskud). Installér med
 `npm install @delemin/sdk`, opret en nøgle under **API-nøgler** på https://delemin.com/app/api, og kald
-`new Delemin().getCompany("24256790")`. Alle operationer i OpenAPI-dokumentet kan kaldes med `call()` og er typede.
+`new Delemin().getCompany("59388517")`. Alle operationer i OpenAPI-dokumentet kan kaldes med `call()` og er typede.
 Dokumentation: https://delemin.com/developers/docs.
 
 ---

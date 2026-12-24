@@ -26,6 +26,30 @@ export const OPERATIONS = {
     ],
     "body": false
   },
+  "create_segment": {
+    "method": "POST",
+    "path": "/segments",
+    "pathParams": [],
+    "queryParams": [],
+    "body": true
+  },
+  "cvrapi_compat": {
+    "method": "GET",
+    "path": "/cvrapi",
+    "pathParams": [],
+    "queryParams": [
+      "search",
+      "vat",
+      "name",
+      "produ",
+      "phone",
+      "country",
+      "format",
+      "version",
+      "token"
+    ],
+    "body": false
+  },
   "estimate_value": {
     "method": "GET",
     "path": "/estimate",
@@ -36,6 +60,8 @@ export const OPERATIONS = {
       "ebitda",
       "ebit",
       "net_profit",
+      "growth",
+      "equity",
       "gross_profit",
       "net_debt",
       "cvr"
@@ -48,6 +74,16 @@ export const OPERATIONS = {
     "pathParams": [],
     "queryParams": [
       "topic"
+    ],
+    "body": false
+  },
+  "find_company_by_contact": {
+    "method": "GET",
+    "path": "/contact-lookup",
+    "pathParams": [],
+    "queryParams": [
+      "q",
+      "limit"
     ],
     "body": false
   },
@@ -200,6 +236,15 @@ export const OPERATIONS = {
     ],
     "body": false
   },
+  "get_companies": {
+    "method": "GET",
+    "path": "/companies/batch",
+    "pathParams": [],
+    "queryParams": [
+      "cvrs"
+    ],
+    "body": false
+  },
   "get_company": {
     "method": "GET",
     "path": "/companies/{cvr}",
@@ -252,8 +297,18 @@ export const OPERATIONS = {
       "cvr"
     ],
     "queryParams": [
-      "compare_with"
+      "compare_with",
+      "scope"
     ],
+    "body": false
+  },
+  "get_company_by_lei": {
+    "method": "GET",
+    "path": "/lei/{lei}",
+    "pathParams": [
+      "lei"
+    ],
+    "queryParams": [],
     "body": false
   },
   "get_company_cap_table": {
@@ -274,6 +329,15 @@ export const OPERATIONS = {
     "queryParams": [],
     "body": false
   },
+  "get_company_contacts": {
+    "method": "GET",
+    "path": "/companies/{cvr}/contacts",
+    "pathParams": [
+      "cvr"
+    ],
+    "queryParams": [],
+    "body": false
+  },
   "get_company_energy_labels": {
     "method": "GET",
     "path": "/companies/{cvr}/energy-labels",
@@ -284,6 +348,24 @@ export const OPERATIONS = {
       "limit",
       "offset"
     ],
+    "body": false
+  },
+  "get_company_environmental_regulation": {
+    "method": "GET",
+    "path": "/companies/{cvr}/environmental-regulation",
+    "pathParams": [
+      "cvr"
+    ],
+    "queryParams": [],
+    "body": false
+  },
+  "get_company_eu_lobby": {
+    "method": "GET",
+    "path": "/companies/{cvr}/eu-lobby",
+    "pathParams": [
+      "cvr"
+    ],
+    "queryParams": [],
     "body": false
   },
   "get_company_events": {
@@ -298,9 +380,30 @@ export const OPERATIONS = {
     ],
     "body": false
   },
+  "get_company_flood_risk": {
+    "method": "GET",
+    "path": "/companies/{cvr}/flood-risk",
+    "pathParams": [
+      "cvr"
+    ],
+    "queryParams": [
+      "limit",
+      "offset"
+    ],
+    "body": false
+  },
   "get_company_food_inspections": {
     "method": "GET",
     "path": "/companies/{cvr}/food",
+    "pathParams": [
+      "cvr"
+    ],
+    "queryParams": [],
+    "body": false
+  },
+  "get_company_forced_auctions": {
+    "method": "GET",
+    "path": "/companies/{cvr}/forced-auctions",
     "pathParams": [
       "cvr"
     ],
@@ -331,6 +434,15 @@ export const OPERATIONS = {
     ],
     "body": false
   },
+  "get_company_insider_trades": {
+    "method": "GET",
+    "path": "/companies/{cvr}/insider-trades",
+    "pathParams": [
+      "cvr"
+    ],
+    "queryParams": [],
+    "body": false
+  },
   "get_company_kyc": {
     "method": "GET",
     "path": "/companies/{cvr}/kyc",
@@ -343,6 +455,15 @@ export const OPERATIONS = {
   "get_company_lei": {
     "method": "GET",
     "path": "/companies/{cvr}/lei",
+    "pathParams": [
+      "cvr"
+    ],
+    "queryParams": [],
+    "body": false
+  },
+  "get_company_major_holdings": {
+    "method": "GET",
+    "path": "/companies/{cvr}/major-holdings",
     "pathParams": [
       "cvr"
     ],
@@ -388,6 +509,22 @@ export const OPERATIONS = {
     "queryParams": [
       "include_internal",
       "include_partner",
+      "limit",
+      "offset"
+    ],
+    "body": false
+  },
+  "get_company_patents": {
+    "method": "GET",
+    "path": "/companies/{cvr}/patents",
+    "pathParams": [
+      "cvr"
+    ],
+    "queryParams": [
+      "status",
+      "year",
+      "technology",
+      "q",
       "limit",
       "offset"
     ],
@@ -467,10 +604,21 @@ export const OPERATIONS = {
     ],
     "queryParams": [
       "type",
+      "since",
+      "until",
       "before_date",
       "before_id",
       "limit"
     ],
+    "body": false
+  },
+  "get_credit_profile": {
+    "method": "GET",
+    "path": "/companies/{cvr}/credit-profile",
+    "pathParams": [
+      "cvr"
+    ],
+    "queryParams": [],
     "body": false
   },
   "get_credit_score": {
@@ -529,13 +677,27 @@ export const OPERATIONS = {
     ],
     "body": false
   },
+  "get_list_members": {
+    "method": "GET",
+    "path": "/me/lists/{list_id}",
+    "pathParams": [
+      "list_id"
+    ],
+    "queryParams": [
+      "shared_by",
+      "limit",
+      "offset"
+    ],
+    "body": false
+  },
   "get_municipalities": {
     "method": "GET",
     "path": "/municipalities",
     "pathParams": [],
     "queryParams": [
       "sector",
-      "vertical"
+      "vertical",
+      "municipality"
     ],
     "body": false
   },
@@ -546,6 +708,25 @@ export const OPERATIONS = {
     "queryParams": [
       "days",
       "person_id"
+    ],
+    "body": false
+  },
+  "get_my_lists": {
+    "method": "GET",
+    "path": "/me/lists",
+    "pathParams": [],
+    "queryParams": [],
+    "body": false
+  },
+  "get_my_notes": {
+    "method": "GET",
+    "path": "/me/notes",
+    "pathParams": [],
+    "queryParams": [
+      "cvr",
+      "search",
+      "limit",
+      "offset"
     ],
     "body": false
   },
@@ -660,11 +841,45 @@ export const OPERATIONS = {
     "queryParams": [],
     "body": false
   },
+  "get_pipeline": {
+    "method": "GET",
+    "path": "/pipelines/{pipeline_id}",
+    "pathParams": [
+      "pipeline_id"
+    ],
+    "queryParams": [],
+    "body": false
+  },
+  "get_portfolio": {
+    "method": "GET",
+    "path": "/me/portfolio",
+    "pathParams": [],
+    "queryParams": [],
+    "body": false
+  },
+  "get_possible_buyers": {
+    "method": "GET",
+    "path": "/companies/{cvr}/possible-buyers",
+    "pathParams": [
+      "cvr"
+    ],
+    "queryParams": [],
+    "body": false
+  },
   "get_private_owner": {
     "method": "GET",
     "path": "/private-owners/{owner_id}",
     "pathParams": [
       "owner_id"
+    ],
+    "queryParams": [],
+    "body": false
+  },
+  "get_production_unit": {
+    "method": "GET",
+    "path": "/production-units/{p_number}",
+    "pathParams": [
+      "p_number"
     ],
     "queryParams": [],
     "body": false
@@ -729,6 +944,30 @@ export const OPERATIONS = {
     ],
     "body": false
   },
+  "get_segment_changes": {
+    "method": "GET",
+    "path": "/segments/changes",
+    "pathParams": [],
+    "queryParams": [
+      "segment_id",
+      "since",
+      "limit"
+    ],
+    "body": false
+  },
+  "get_segment_members": {
+    "method": "GET",
+    "path": "/segments/{segment_id}",
+    "pathParams": [
+      "segment_id"
+    ],
+    "queryParams": [
+      "since",
+      "limit",
+      "offset"
+    ],
+    "body": false
+  },
   "get_signal_feed": {
     "method": "GET",
     "path": "/feed",
@@ -738,6 +977,7 @@ export const OPERATIONS = {
       "from",
       "to",
       "min_weight",
+      "dated_by",
       "kinds",
       "sectors",
       "exclude_models",
@@ -970,6 +1210,20 @@ export const OPERATIONS = {
     ],
     "body": false
   },
+  "list_pipelines": {
+    "method": "GET",
+    "path": "/pipelines",
+    "pathParams": [],
+    "queryParams": [],
+    "body": false
+  },
+  "list_segments": {
+    "method": "GET",
+    "path": "/segments",
+    "pathParams": [],
+    "queryParams": [],
+    "body": false
+  },
   "list_succession_candidates": {
     "method": "GET",
     "path": "/succession",
@@ -1026,6 +1280,15 @@ export const OPERATIONS = {
       "days"
     ],
     "body": false
+  },
+  "move_pipeline_item": {
+    "method": "POST",
+    "path": "/pipelines/{pipeline_id}/move",
+    "pathParams": [
+      "pipeline_id"
+    ],
+    "queryParams": [],
+    "body": true
   },
   "sample_hook_events": {
     "method": "GET",
@@ -1089,6 +1352,7 @@ export const OPERATIONS = {
       "rounds_min",
       "last_round_months",
       "municipalities",
+      "region",
       "grades",
       "gross_profit_min",
       "gross_profit_max",
@@ -1113,7 +1377,9 @@ export const OPERATIONS = {
       "revenue_growth_min",
       "revenue_growth_max",
       "equity_growth_min",
-      "equity_growth_max"
+      "equity_growth_max",
+      "growth_3y_min",
+      "growth_3y_max"
     ],
     "body": false
   },
@@ -1123,6 +1389,15 @@ export const OPERATIONS = {
     "pathParams": [],
     "queryParams": [],
     "body": true
+  },
+  "screen_kyc": {
+    "method": "GET",
+    "path": "/kyc-screen",
+    "pathParams": [],
+    "queryParams": [
+      "cvrs"
+    ],
+    "body": false
   },
   "screen_salaries": {
     "method": "GET",
@@ -1184,6 +1459,15 @@ export const OPERATIONS = {
       "q"
     ],
     "body": false
+  },
+  "set_pipeline_item": {
+    "method": "POST",
+    "path": "/pipelines/{pipeline_id}/update",
+    "pathParams": [
+      "pipeline_id"
+    ],
+    "queryParams": [],
+    "body": true
   },
   "subscribe_hook": {
     "method": "POST",

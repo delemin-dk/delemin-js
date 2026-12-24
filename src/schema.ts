@@ -14,8 +14,8 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Ask in Danish
-         * @description Questions about Danish companies – the CVR register, annual reports, owners, capital, bankruptcies – answered from delemin's data. Ask a question in plain Danish, exactly as on delemin.com – e.g. 'selskaber med egenkapital over 50 mio. kr.', 'likviditet min. 20 mio. uden holding', 'de 10 hurtigst voksende SaaS-selskaber', 'top 10 medtech efter omsætning', 'byggeselskaber i Roskilde Kommune med underskud' (a municipality named as a place is a filter) or a company name. Returns how the question was interpreted (criteria and the exact screen_companies filters) and the matching companies. Also answers who owns or runs a company, a person's roles, a company's rounds and valuation, the most active investors, bankruptcies in a period, register facts and the companies registered at an address (kind tells which), and declines questions outside delemin's data (share prices, advice, private details). Parts the parser does not understand are listed in `ignored`. Every answer carries `ai_generated` (EU AI Act article 50(2)): true when a language model wrote `answer` (answered_by spoerg_delemin; then also `ai_model_family`, »Anthropic Claude«), false when the deterministic parser answered. With `format` (docx, pptx, xlsx or pdf; Pro and Team) the answer also comes back as a document in delemin's design – `document.url` is a signed link valid 24 hours; the document is free – only the answer is charged, as an ordinary `ask`. The answer is written by the same engine as deleminASK on delemin.com (a Puls answer – the same router, tools, prompts and grounding check) whenever that engine is available: `answer` is then its Markdown text, `followups` 0–3 suggested follow-up questions (strings, in the question's language), `sources` the companies and annual reports it used, `steps` its look-ups, and the parser's short line moves to `summary`; `answered_by` says which wrote `answer` (spoerg_delemin, or absent for the parser). `history` continues a conversation: send the earlier turns ({role: user|assistant, content}) – the last 12 are used, as in deleminASK, within 10,000 characters on free keys and 200,000 on Pro and Team (the oldest are dropped first; nothing is stored). `mode` chooses the depth, with the same names and rules as deleminASK: quick (»Hurtigt svar«, the default), analysis (»Grundig analyse« – compare and assess questions) or dd (»Due diligence report« – the full report on one company: a fixed checklist of sections, every source, sources under each section); puls and analyse are accepted as the old names. Without `mode`, delemin may choose the depth from the question (`depth` and `depth_chosen_by` say what was used; a quick answer about a company carries `suggested_depth` when a deeper one fits). analysis and dd need a Pro or Team key; free keys get quick answers. Every depth answers at once – nothing is confirmed before an answer (an analysis or a DD report starts directly, is charged by usage and never uses more than the one ceiling of 2,000 credits per answer, where it pauses; an answer that stops before any text is written is not charged; confirmation_required is no longer returned and confirm_id is ignored). The only question comes when an answer reaches that ceiling: it stops at a natural point and returns status paused_at_limit with a `message` (»Svaret er blevet langt. Skal jeg fortsætte?«) and a continue_id. The answer continues when ask is called with next.arguments unchanged; that call is a new, separately charged answer and is meant to follow the user's own choice to continue. Every depth is charged exactly like deleminASK: three times the model cost within a floor and a ceiling – quick 5 to 25 credits (an answer from the parser costs the floor), analysis 25 to 2,000, dd 200 to 2,000 – half price when delemin has no data on what was asked, and nothing when no answer is delivered; meta.credits (MCP: _meta.credits) is what the call cost. Prices are on https://delemin.com/priser; the messages never name a price.
+         * Ask in Danish or English
+         * @description Questions about Danish companies – the CVR register, annual reports, owners, capital, bankruptcies – answered from delemin's data. Ask a question in plain Danish or English – the answer follows the question's language – exactly as on delemin.com – e.g. 'selskaber med egenkapital over 50 mio. kr.', 'likviditet min. 20 mio. uden holding', 'de 10 hurtigst voksende SaaS-selskaber', 'top 10 medtech efter omsætning', 'byggeselskaber i Roskilde Kommune med underskud' (a municipality named as a place is a filter) or a company name. Returns how the question was interpreted (criteria and the exact screen_companies filters) and the matching companies. Also answers who owns or runs a company, a person's roles, a company's rounds and valuation, the most active investors, bankruptcies in a period, register facts and the companies registered at an address (kind tells which), and declines questions outside delemin's data (share prices, advice, private details). Parts the parser does not understand are listed in `ignored`. Every answer carries `ai_generated` (EU AI Act article 50(2)): true when a language model wrote `answer` (answered_by spoerg_delemin; then also `ai_model_family`, »Anthropic Claude«), false when the deterministic parser answered. With `format` (docx, pptx, xlsx or pdf; Pro and Team) the answer also comes back as a document in delemin's design – `document.url` is a signed link valid 24 hours; the document is free – only the answer is charged, as an ordinary `ask`. The answer is written by the same engine as deleminASK on delemin.com (a Puls answer – the same router, tools, prompts and grounding check) whenever that engine is available: `answer` is then its Markdown text, `followups` 0–3 suggested follow-up questions (strings, in the question's language), `sources` the companies and annual reports it used, `steps` its look-ups, and the parser's short line moves to `summary`; `answered_by` says which wrote `answer` (spoerg_delemin, or absent for the parser). `history` continues a conversation: send the earlier turns ({role: user|assistant, content}) – the last 12 are used, as in deleminASK, within 10,000 characters on free keys and 200,000 on Pro and Team (the oldest are dropped first; nothing is stored). `mode` chooses the depth, with the same names and rules as deleminASK: quick (»Hurtigt svar«, the default), analysis (»Grundig analyse« – compare and assess questions) or dd (»Due diligence report« – the full report on one company: a fixed checklist of sections, every source, sources under each section); puls and analyse are accepted as the old names. Without `mode`, delemin may choose the depth from the question (`depth` and `depth_chosen_by` say what was used; a quick answer about a company carries `suggested_depth` when a deeper one fits). analysis and dd need a Pro or Team key; free keys get quick answers. Every depth answers at once – nothing is confirmed before an answer (an analysis or a DD report starts directly, is charged by usage and never uses more than the one ceiling of 2,000 credits per answer, where it pauses; an answer that stops before any text is written is not charged; confirmation_required is no longer returned and confirm_id is ignored). The only question comes when an answer reaches that ceiling: it stops at a natural point and returns status paused_at_limit with a `message` (»Svaret er blevet langt. Skal jeg fortsætte?«) and a continue_id. The answer continues when ask is called with next.arguments unchanged; that call is a new, separately charged answer and is meant to follow the user's own choice to continue. Every depth is charged exactly like deleminASK: three times the model cost within a floor and a ceiling – quick 5 to 25 credits (an answer from the parser costs the floor), analysis 25 to 2,000, dd 200 to 2,000 – half price when delemin has no data on what was asked, and nothing when no answer is delivered; meta.credits (MCP: _meta.credits) is what the call cost. Prices are on https://delemin.com/priser; the messages never name a price. Every answer carries `account` (also in meta.account; MCP _meta.account): on Pro and Team credits_charged (what this answer cost, as meta.credits) and credits_left (the account's credits after it – the month's included credits left, bought credits and promotion credits; null when it cannot be read); on free keys, which pay no credits, calls_left_month and calls_left_today (the call quota left, as the x-ratelimit headers show it). When the account's free pool for answers or its trial cap is 80 % used or more, the block also carries pool_warning {kind: free|trial, used, limit, pct, level: 80|100} and one sentence in notice. `subject` locks the answer to one entity, exactly like the context chip in deleminASK on a company, person or municipality page: {kind: company, cvr}, {kind: person, person_id} or {kind: municipality, code} – »selskabet«, »hun« or »de« in the question then mean it, and the look-ups use its key. delemin looks the name up itself; an unknown entity, or a person with an upheld objection, answers 400 and is not charged.
          */
         post: operations["ask"];
         delete?: never;
@@ -44,6 +44,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/cvrapi": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * cvrapi.dk-compatible company look-up (2 credits; free keys count it)
+         * @description Answers cvrapi.dk's request shape with its version-6 field names, from delemin's own CVR data, so a system built on cvrapi.dk can switch by changing the base URL (https://cvrapi.dk → https://delemin.com/api/compat/cvrapi, or call this path) and sending a delemin key (Authorization: Bearer, x-api-key, or cvrapi.dk's ?token=). Give ONE of search (8 digits = CVR, 10 digits = P-number, else a name), vat, name, produ or phone; country dk (only Denmark is covered); format json or xml. Fields delemin does not hold are null (cityname, fax, addressco, a production unit's contact details and dates); employees is CVR's latest headcount interval (e.g. "20-49"), a production unit's employees CVR's latest headcount; companycode only for the forms whose CVR code is certain; owners are the current owners registered in CVR. Personally owned businesses (ENK, PMV, I/S, estates) get no street, phone, e-mail or owner names. Errors as {"error": CODE, "message": …} with an HTTP status: INVALID_VAT, NOT_FOUND, QUOTA_EXCEEDED, TOO_MANY_OPTIONS, INTERNAL_ERROR (cvrapi.dk's codes) and INVALID_SEARCH, UNSUPPORTED_COUNTRY, MISSING_KEY, INVALID_KEY, NO_CREDITS, METHOD_NOT_ALLOWED. A search that finds no company is not charged. Guide: /developers/docs/skift-til-delemin#cvrapi.
+         */
+        get: operations["cvrapi_compat"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/companies": {
         parameters: {
             query?: never;
@@ -53,7 +73,7 @@ export interface paths {
         };
         /**
          * Search companies
-         * @description Search the Danish company register (CVR) as delemin holds it, with every company that files with Erhvervsstyrelsen. Find Danish companies by name, CVR number, ISIN, BIC or GLN – or by address. Returns CVR, name, latest period end, reporting class, gross profit, equity, status (CVR's status code) and active (whether delemin counts the company as active – see company_status in get_data_dictionary); an exact name, then active companies, come first. A query that looks like an address (a street name followed by a house number, optionally a postcode and town – e.g. "Nils Foss Allé 1, 3400 Hillerød") is also searched as an address, and the companies registered there come back in addresses: CVR, name, active, gross profit and matched_address (street, postcode, city and kind – registered_address for the company's registered office, production_unit for one of its active production units in CVR, then with that unit's p_number, the production unit's P-number in CVR; former_address for an address the company was registered at earlier, from CVR's address history, then with valid_from and valid_to, the period). Each company is listed once – at its current address when it is still registered there – and current addresses come before former ones. mode=address searches the address only, mode=name the name only; the default (auto) does both when the query looks like an address. The address search covers limited-liability companies only (ApS, A/S, P/S, IVS and the like) – never sole proprietorships or other personally owned businesses, whose address is usually a home, and never private owners' properties. One call costs the same whatever the mode. A plain company name that finds nothing is tried again with its Danish forms (»… Danmark«, »… A/S«, with a note), and when several companies share the name, best_match names the likely one (the largest active namesake) and why.
+         * @description Search the Danish company register (CVR) as delemin holds it, with every company that files with Erhvervsstyrelsen. Find Danish companies by name, CVR number, ISIN, BIC or GLN – or by address. Returns CVR, name, latest period end, reporting class, gross profit, equity, status (CVR's status code) and active (whether delemin counts the company as active – see company_status in get_data_dictionary); an exact name, then active companies, come first. A query that looks like an address (a street name followed by a house number, optionally a postcode and town – e.g. "Nils Foss Allé 1, 3400 Hillerød") is also searched as an address, and the companies registered there come back in addresses: CVR, name, active, gross profit and matched_address (street, postcode, city and kind – registered_address for the company's registered office, production_unit for one of its active production units in CVR, then with that unit's p_number, the production unit's P-number in CVR; former_address for an address the company was registered at earlier, from CVR's address history, then with valid_from and valid_to, the period). Each company is listed once – at its current address when it is still registered there – and current addresses come before former ones. mode=address searches the address only, mode=name the name only; the default (auto) does both when the query looks like an address. The address search covers limited-liability companies only (ApS, A/S, P/S, IVS and the like) – never sole proprietorships or other personally owned businesses, whose address is usually a home, and never private owners' properties. One call costs the same whatever the mode. A plain company name that finds nothing is tried again with its Danish forms (»… Danmark«, »… A/S«, with a note), and when several companies share the name, best_match names the likely one (the largest active namesake) and why. A LEI (20 characters) finds the company the LEI is registered to in GLEIF's data, and a P-number (10 digits) the company of an active production unit in CVR; matched_identifier then says which ({kind: lei | p_number, value}).
          */
         get: operations["search_companies"];
         put?: never;
@@ -73,9 +93,69 @@ export interface paths {
         };
         /**
          * Company profile
-         * @description Profile of one Danish company by CVR number, from the official registers (CVR, annual reports filed with Erhvervsstyrelsen, Statstidende): name, status (CVR's status – or, when a Statstidende notice is newer than CVR's current status, the status the notice gives: UNDERKONKURS for a bankruptcy decree or the closing of the estate, UNDERREKONSTRUKTION for a reconstruction, the earlier status for a decree set aside or an ended reconstruction; then cvr_status holds what CVR still says and status_notice the notice: kind, rubric, published_on, decree_on, court, message_number, cvr_since; both null when CVR's status stands), status_group (active, winding_up, ceased or unknown) and active – the same reading of the status everywhere (company_status in get_data_dictionary), sector, vertical and model tags, activity description, is_listed and listing (shares: own shares on a regulated market per CVR; mtf: own shares admitted on the company's own request to an MTF such as Nasdaq First North or Spotlight, from ESMA FIRDS; securities: only an ESEF annual report, typically bonds – is_listed is true for shares and mtf), listed_on – where the shares trade: {kind regulated or mtf, venue, mic, since (the first trading date), isin, source esma_firds or cvr}, omitted when the company is not listed –, every parsed annual statement and its LEI (lei: the identifier, GLEIF registration status, active, next renewal and a link to GLEIF; null when the company has none – details in get_company_lei); identifiers in brief (isin_count, bic, peppol participant IDs – omitted when the company has none; details in get_company_identifiers); links – the company's websites and official profiles, each {kind, url, source}: kind website, linkedin, x, facebook, instagram, youtube or github; source cvr (the website registered in CVR, always first) or wikidata (Wikidata, CC0, matched by CVR number or LEI; a Wikidata website only when CVR has none; every profile address is built from the platform's identifier by a fixed template) – omitted when there are none, and never for personally owned businesses. sections lists the data sections that exist for this company – financial statements, signals, KYC, properties, owned properties, food control, announcements, LEI, ISIN, BIC and Peppol-ID, grants, public contracts, climate – each with key, title, the tool, the REST path, a link to the portal and usually a count. A section is listed only when there is data, or when its absence is informative under the sector rule (food control: the company's industry is on the food list; count 0 and empty_informative true). A section that needs Pro or Team carries requires_plan "pro" on free keys, without a count where the count would reveal the content (KYC, grants). Read sections instead of calling every tool. dissolution – only for a company dissolved by merger or demerger (status OPLØSTEFTERFUSION, OPLØSTEFTERGRÆNSEOVERSKRIDENDEFUSION or OPLØSTEFTERSPALTNING) – is {kind (fusion or spaltning), cross_border, date (the day of the dissolution), registration (the registration text's id, also the timeline item reg:<id>), to: [{cvr, name, status}] – the continuing company (merger) or the receiving companies (demerger), from CVR's registration text; empty for dissolutions registered before 31 August 2026}. verticals: once the company is placed in an open vertical of the vertical model, a list of {code, sector, name, name_en} (best placement first; placed from the company's own description of itself, opened vertical by vertical after a manual sample of at least 90 % precision) – and legacy_verticals holds the older rule-based tags no open vertical replaces; otherwise verticals holds the older tags. Filter on the codes with screen_companies' vertical_codes.
+         * @description Profile of one Danish company by CVR number, from the official registers (CVR, annual reports filed with Erhvervsstyrelsen, Statstidende): name, status (CVR's status – or, when a Statstidende notice is newer than CVR's current status, the status the notice gives: UNDERKONKURS for a bankruptcy decree or the closing of the estate, UNDERREKONSTRUKTION for a reconstruction, the earlier status for a decree set aside or an ended reconstruction; then cvr_status holds what CVR still says and status_notice the notice: kind, rubric, published_on, decree_on, court, message_number, cvr_since; both null when CVR's status stands), status_group (active, winding_up, ceased or unknown) and active – the same reading of the status everywhere (company_status in get_data_dictionary), sector, vertical and model tags, activity description, is_listed and listing (shares: own shares on a regulated market per CVR; mtf: own shares admitted on the company's own request to an MTF such as Nasdaq First North or Spotlight, from ESMA FIRDS; securities: only an ESEF annual report, typically bonds – is_listed is true for shares and mtf), listed_on – where the shares trade: {kind regulated or mtf, venue, mic, since (the first trading date), isin, source esma_firds or cvr}, omitted when the company is not listed –, every parsed annual statement, oldest first (free keys get the newest 10 financial years), and its LEI (lei: the identifier, GLEIF registration status, active, next renewal and a link to GLEIF; null when the company has none – details in get_company_lei); identifiers in brief (isin_count, bic, peppol participant IDs – omitted when the company has none; details in get_company_identifiers); links – the company's websites and official profiles, each {kind, url, source}: kind website, linkedin, x, facebook, instagram, youtube or github; source cvr (the website registered in CVR, always first) or wikidata (Wikidata, CC0, matched by CVR number or LEI; a Wikidata website only when CVR has none; every profile address is built from the platform's identifier by a fixed template) – omitted when there are none, and never for personally owned businesses. sections lists the data sections that exist for this company – financial statements, signals, KYC, properties, owned properties, food control, announcements, LEI, ISIN, BIC and Peppol-ID, grants, public contracts, climate – each with key, title, the tool, the REST path, a link to the portal and usually a count. A section is listed only when there is data, or when its absence is informative under the sector rule (food control: the company's industry is on the food list; count 0 and empty_informative true). A section that needs Pro or Team carries requires_plan "pro" on free keys, without a count where the count would reveal the content (KYC, grants). Read sections instead of calling every tool. dissolution – only for a company dissolved by merger or demerger (status OPLØSTEFTERFUSION, OPLØSTEFTERGRÆNSEOVERSKRIDENDEFUSION or OPLØSTEFTERSPALTNING) – is {kind (fusion or spaltning), cross_border, date (the day of the dissolution), registration (the registration text's id, also the timeline item reg:<id>), to: [{cvr, name, status}] – the continuing company (merger) or the receiving companies (demerger), from CVR's registration text; empty for dissolutions registered before 31 August 2026}. secondary_industries – CVR's secondary industries (bibranche 1–3) in CVR's order: [{code (six digits, DB25 since 2025), text (CVR's Danish text for the code; null when no active company has it as its main industry), rank (1–3)}], omitted when the company has none. former_names – the company's earlier names with CVR's dates, newest first: [{name, from, to}] (the latest five periods CVR's name history gives; omitted for personally owned businesses and where delemin does not hold the name history yet; [] when the company has never changed its name). Several companies in one call: get_companies; a company by its LEI: get_company_by_lei; by a P-number: get_production_unit. verticals: once the company is placed in an open vertical of the vertical model, a list of {code, sector, name, name_en} (best placement first; placed from the company's own description of itself, opened vertical by vertical after a manual sample of at least 90 % precision) – and legacy_verticals holds the older rule-based tags no open vertical replaces; otherwise verticals holds the older tags. Filter on the codes with screen_companies' vertical_codes.
          */
         get: operations["get_company"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/companies/batch": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Several company profiles in one call
+         * @description Profiles of up to 25 Danish companies in one call – each exactly what get_company returns for it (status with status_group and active, tags, statements, LEI, identifiers, links, sections, secondary_industries, former_names …). Give cvrs, a list of CVR numbers; duplicates count once. Answers companies – one profile per CVR number delemin holds, in the order asked – and not_found, the CVR numbers delemin has no company for. Priced per company asked, like compare_companies: 2 credits each on Pro and Team; on free keys each company counts as one call in the quota. For one company use get_company.
+         */
+        get: operations["get_companies"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/production-units/{p_number}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Production unit by P-number
+         * @description One production unit (produktionsenhed) by its P-number, from CVR: p_number, name, status, address (street, postcode, city, municipality – for a personally owned business postcode, city and municipality only, as the address is often a home; null when its owner has a protected address), industry_code and industry_text (the unit's own main industry), employees, employees_band and employees_period (the latest count CVR gives for the unit), and company – the company that runs it: cvr, name, status, active, company_form, personal and p_unit_count (how many active units the company has; all of them, largest first, are in get_company_register's register.p_units). Covers ACTIVE production units – up to the 50 largest of each company, the ones delemin holds; a ceased unit, or a small unit of a company with more than 50, answers not found. search_companies with the P-number as query finds the company too. Source: CVR.
+         */
+        get: operations["get_production_unit"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/lei/{lei}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Company by LEI
+         * @description The Danish company a Legal Entity Identifier (LEI) is registered to, from GLEIF's Golden Copy (CC0, updated daily) and CVR: matched_lei – {lei, legal_name (as registered with GLEIF), registration_status (ISSUED, LAPSED, RETIRED …), entity_status, primary (whether it is the company's primary LEI – the one get_company and get_company_lei give), primary_lei (that LEI when this one is not)} – and the company's profile exactly as get_company returns it. Answers not found when the LEI is not registered to a Danish company with a CVR number in GLEIF's data. The other way, CVR → LEI: get_company_lei. search_companies with the LEI as query finds the company too.
+         */
+        get: operations["get_company_by_lei"];
         put?: never;
         post?: never;
         delete?: never;
@@ -93,7 +173,7 @@ export interface paths {
         };
         /**
          * Financial history
-         * @description Annual financial statements (annual reports filed with Erhvervsstyrelsen) for one Danish company, oldest first, normalised to one schema (see get_data_dictionary). Free keys get the newest 10 financial years (still oldest first); paid plans get the full history. Where a company prepares group accounts, the figures are the group's and scope is "group"; otherwise scope is "company". uncertain is true for a year whose balance sheet differs 200 times or more from both neighbouring years (shown as filed). ebitda is derived: ebit plus depreciation, amortisation and impairment, only when both are reported. Every item is a JSON number (or null). derived holds growth, changes, CAGR, margins, return on equity, solvency and the last five years worked out by delemin from these statements (method in derived.note) – quote them rather than computing your own. Balance-sheet detail beside the totals – intangible_assets, property_plant_equipment, financial_noncurrent_assets, inventories, receivables (with trade_receivables as a part of it), prepayments, securities, trade_payables and payables_group (short-term) – is present where the filing tags it: in statements read from 16 November 2026 and in older years once they are read again; under Danish GAAP the asset parts add up to noncurrent_assets and current_assets (with cash), under IFRS (framework "ifrs") they do not, as IFRS balance sheets carry further lines. dividend_proposed (the dividend proposed for the year) and dividend_paid (paid in the year) are positive amounts where the filing tags them (0 = no dividend; a missing key means the filing was not read with them – statements read from 25 November 2026 on (the first daily load with the dividend tags) and older years once read again); derived.payout_ratio_pct = dividend_proposed ÷ net result (the parent company's for a group report), only when both are positive.
+         * @description Annual financial statements (annual reports filed with Erhvervsstyrelsen) for one Danish company, oldest first, normalised to one schema (see get_data_dictionary). Free keys get the newest 10 financial years (still oldest first); paid plans get the full history. Where a company prepares group accounts, the figures are the group's and scope is "group"; otherwise scope is "company". uncertain is true for a year whose balance sheet differs 200 times or more from both neighbouring years, or whose signs cannot all be right (share capital below zero, or a net result with the opposite sign of the result before tax at a similar size) – shown as filed. Early filings tagged with bookkeeping signs (credit lines such as equity, liabilities and gross profit negative) are corrected. ebitda is derived: ebit plus depreciation, amortisation and impairment, only when both are reported. Every item is a JSON number (or null). derived holds growth, changes, CAGR, margins, return on equity, solvency and the last five years worked out by delemin from these statements (method in derived.note) – quote them rather than computing your own. Balance-sheet detail beside the totals – intangible_assets, property_plant_equipment, financial_noncurrent_assets, inventories, receivables (with trade_receivables as a part of it), prepayments, securities, trade_payables and payables_group (short-term) – is present where the filing tags it: in statements read from 16 November 2026 and in older years once they are read again; under Danish GAAP the asset parts add up to noncurrent_assets and current_assets (with cash), under IFRS (framework "ifrs") they do not, as IFRS balance sheets carry further lines. dividend_proposed (the dividend proposed for the year) and dividend_paid (paid in the year) are positive amounts where the filing tags them (0 = no dividend; a missing key means the filing was not read with them – statements read from 25 November 2026 on (the first daily load with the dividend tags) and older years once read again); derived.payout_ratio_pct = dividend_proposed ÷ net result (the parent company's for a group report), only when both are positive.
          */
         get: operations["get_financials"];
         put?: never;
@@ -113,7 +193,7 @@ export interface paths {
         };
         /**
          * Financial strength
-         * @description Financial strength from the company's published accounts and CVR, from delemin's statistical model (model names the version, e.g. v2.3.1), scored every night: a score from 0 to 100 (strength_score, higher is stronger), the grade A (strong), B (average) or C (weak), the balance-sheet date used (basis_period_end) and the factors that move it most – up to five (factor, label, direction strengthens/weakens; factors_shown says how many, as a factor that only explains a weakness of a holding structure is never shown). The answer has the same fields for every company: status is scored, or – with strength_score, grade and basis_period_end null and a note – distress (bankruptcy, reconstruction, liquidation or dissolution), stale (latest accounts more than 24 months old), review (under review after the company's objection or correction) or no_accounts. A reading of the accounts' strength – no recommendation on credit. Paid plans only. Where the account is licensed, the same model row also gives credit_class (master scale 1–10), pd_12m (probability of bankruptcy or reconstruction within 12 months), credit_limit_dkk (indicative, per supplier) and payment_terms ({days, label {da, en}}), with use_note – null when the company has no grade. Licensed fields: delemin operates as a credit-reference agency under a licence from the Danish Data Protection Agency (Datatilsynet). The licensed fields are returned only to keys on a paid plan and may be used only to assess the company's financial standing and creditworthiness – never to obtain credit information about a person for use in employment (except a position of particular trust) – and may not be sold, published or passed on or used to list companies with poor creditworthiness (terms of use, section 10). Every call that returns them is logged with the key, the time and the values disclosed; the log is kept for 13 months, and the rated company can learn who received its assessment in the last 6 months (/kreditoplysning). Adverse information more than 5 years old is not used: an annual report whose balance-sheet date is more than 5 years back never enters the credit score, and without a more recent one there is no credit score. The answer then carries use_note with these conditions.
+         * @description Financial strength from the company's published accounts and CVR, from delemin's statistical model (model names the version, e.g. v2.3.1), scored every night: a score from 0 to 100 (strength_score, higher is stronger), the grade A (strong), B (average) or C (weak), the balance-sheet date used (basis_period_end) and the factors that move it most – up to five (factor, label, direction strengthens/weakens; factors_shown says how many, as a factor that only explains a weakness of a holding structure is never shown). The answer has the same fields for every company: status is scored, or – with strength_score, grade and basis_period_end null and a note – distress (bankruptcy, reconstruction, liquidation or dissolution, or the company has ceased), stale (latest accounts more than 24 months old), review (under review after the company's objection or correction) or no_accounts (no accounts the model can score: none published, no assets in the latest, or a legal form or a financial institution it does not cover) – the note gives the reason in words. A reading of the accounts' strength – no recommendation on credit. Paid plans only. Where the account is licensed, the same model row also gives credit_class (master scale 1–10), pd_12m (probability of bankruptcy or reconstruction within 12 months), credit_limit_dkk (indicative, per supplier) and payment_terms ({days, label {da, en}}), with use_note – null when the company has no grade. Licensed fields: delemin operates as a credit-reference agency under a licence from the Danish Data Protection Agency (Datatilsynet). The licensed fields are returned only to keys on a paid plan and may be used only to assess the company's financial standing and creditworthiness – never to obtain credit information about a person for use in employment (except a position of particular trust) – and may not be sold, published or passed on or used to list companies with poor creditworthiness (terms of use, section 10). Every call that returns them is logged with the key, the time and the values disclosed; the log is kept for 13 months, and the rated company can learn who received its assessment in the last 6 months (/kreditoplysning). Adverse information more than 5 years old is not used: an annual report whose balance-sheet date is more than 5 years back never enters the credit score, and without a more recent one there is no credit score. The answer then carries use_note with these conditions.
          */
         get: operations["get_credit_score"];
         put?: never;
@@ -153,7 +233,7 @@ export interface paths {
         };
         /**
          * Company timeline
-         * @description Everything the registers hold about one company in one chronological stream, newest first: annual reports (every year, with top line, result, equity and the change from the year before), capital increases and reductions registered in CVR, management, owners, owned companies and auditor changes, name, address and purpose changes, Statstidende notices, public contracts (TED), sanctions-list matches, the company's own announcements and CVR's registration texts (kind registration, with the original text in raw, cleaned of addresses, e-mail addresses, birth dates and CPR numbers; a text that only records a change already shown as an event comes as raw on that event instead; a capital change registered together with new articles has detail.articles_changed = true instead of a separate articles_changed item, and further articles texts registered the same day come as registration with detail.articles_same_day = true). Each item has a stable id (a permalink on /selskab/{cvr}/tidslinje?h={id}), date, kind, weight, the structured detail, a plain Danish sentence written from that detail (sentence). counts holds every kind for the filter. Paged with next (pass before_date and before_id). Capital amounts and prices need Pro or Team; free keys see that a capital change was registered, and when.
+         * @description Everything the registers hold about one company in one chronological stream, newest first: annual reports (every year, with top line, result, equity and the change from the year before), capital increases and reductions registered in CVR, management, owners, owned companies and auditor changes, name, address and purpose changes, Statstidende notices, public contracts (TED), sanctions-list matches, the company's own announcements and CVR's registration texts (kind registration, with the original text in raw, cleaned of addresses, e-mail addresses, birth dates and CPR numbers; a text that only records a change already shown as an event comes as raw on that event instead; a capital change registered together with new articles has detail.articles_changed = true instead of a separate articles_changed item, and further articles texts registered the same day come as registration with detail.articles_same_day = true). Each item has a stable id (a permalink on /selskab/{cvr}/tidslinje?h={id}), date, kind, weight, the structured detail, a plain Danish sentence written from that detail (sentence). counts holds every kind for the filter and total their sum – over the whole history, or over the period when since and/or until is given (period says which); with type, total_in_type is the sum of that group's kinds. Paged with next (pass before_date and before_id, and the same since and until). Capital amounts and prices need Pro or Team; free keys see that a capital change was registered, and when.
          */
         get: operations["get_company_timeline"];
         put?: never;
@@ -233,7 +313,7 @@ export interface paths {
         };
         /**
          * Grants received
-         * @description Grants the company has received: EU direct-management grants from the Financial Transparency System (2007–), EU research grants from CORDIS (Horizon Europe, Horizon 2020, FP7), EU structural-fund support in Denmark from Erhvervsstyrelsen and State aid from the European Commission's State aid Transparency Award Module (TAM, source tam, mid-2016–). Companies only. Totals in kroner (all time and the last five years), per source and programme, and up to 200 awards with programme, project, role, the company's own share (amount, currency, amount_dkk), the whole project's amount and a link to the source; a research project listed by both FTS and CORDIS counts once. State aid awards also carry instrument (grant, interest_subsidy, tax, loan, guarantee, risk_finance, equity, services, other), objective, legal_basis (notified, gber, aber, fiber), programme_en, amount_nominal / amount_nominal_dkk and, where the Member State reported a range instead of a figure, amount_range_low / amount_range_high; amount is the aid element in EUR as reported (granted, not necessarily paid; loans and guarantees as gross grant equivalent). A State aid award whose reported amount fails delemin's plausibility test (beneficiary reported as an SME, aid element above EUR 100 m and more than ten times the total assets of the company's latest statement) is listed as published with implausible: true but left out of total_dkk, total_dkk_5y, sources and programmes; count includes it and implausible_count says how many there are. De minimis aid, general measures, other national schemes and foundations are not covered. Source to cite for State aid: European Commission, State aid Transparency Award Module (TAM); whenever the response holds State aid, source_notes.tam carries that citation (source) and delemin's processing of the TAM data (processing: matched to CVR numbers, euro converted to kroner at Danmarks Nationalbank's latest monthly average rate, instruments and legal bases grouped, implausible amounts flagged) – the Commission asks that both accompany the data wherever it is shown. Paid plans only. Long lists page with limit (default 25, at most 500) and offset; paging gives each list's total, offset, returned and next_offset. Grants from Danmarks Innovationsfond (source innofond, 2015–: Innobooster, Innofounder, Innoexplorer, Grand Solutions, Industrial Researcher, International collaborations, Innomissions) carry role (lead or partner) and parts (the number of parties in the project); amount is set only when parts is 1 – otherwise the project's grant is in amount_total and is never added to a total. Whenever the response holds such grants, source_notes.innofond carries the citation the fund asks for (source, url), its note on the data (note) and how the grants are counted (counting: a TAM award matched one to one to a single-party grant of the fund – same CVR number, programme, grant years at most one year apart, amount 0.75–1.33 times – is left out so the money counts once; shared projects never count in totals; a few TAM awards cannot be matched safely and may cover the same money as a fund grant; amounts are the original grants).
+         * @description Grants the company has received: EU direct-management grants from the Financial Transparency System (2007–), EU research grants from CORDIS (Horizon Europe, Horizon 2020, FP7), EU structural-fund support in Denmark from Erhvervsstyrelsen and State aid from the European Commission's State aid Transparency Award Module (TAM, source tam, mid-2016–). Companies only. Totals in kroner (all time and the last five years), per source and programme, and up to 200 awards with programme, project, role, the company's own share (amount, currency, amount_dkk), the whole project's amount and a link to the source; a research project listed by both FTS and CORDIS counts once. State aid awards also carry instrument (grant, interest_subsidy, tax, loan, guarantee, risk_finance, equity, services, other), objective, legal_basis (notified, gber, aber, fiber), programme_en, amount_nominal / amount_nominal_dkk and, where the Member State reported a range instead of a figure, amount_range_low / amount_range_high; amount is the aid element in EUR as reported (granted, not necessarily paid; loans and guarantees as gross grant equivalent). A State aid award whose reported amount fails delemin's plausibility test (beneficiary reported as an SME, aid element above EUR 100 m and more than ten times the total assets of the company's latest statement) is listed as published with implausible: true but left out of total_dkk, total_dkk_5y, sources and programmes; count includes it and implausible_count says how many there are. De minimis aid, general measures, other national schemes and foundations are not covered. Source to cite for State aid: European Commission, State aid Transparency Award Module (TAM); whenever the response holds State aid, source_notes.tam carries that citation (source) and delemin's processing of the TAM data (processing: matched to CVR numbers, euro converted to kroner at Danmarks Nationalbank's latest monthly average rate, instruments and legal bases grouped, implausible amounts flagged) – the Commission asks that both accompany the data wherever it is shown. Paid plans only. Long lists page with limit (default 25, at most 500) and offset; paging gives each list's total, offset, returned and next_offset. Grants from Danmarks Innovationsfond (source innofond, 2015–: Innobooster, Innofounder, Innoexplorer, Grand Solutions, Industrial Researcher, International collaborations, Innomissions) carry role (lead or partner) and parts (the number of parties in the project); amount is set only when parts is 1 – otherwise the project's grant is in amount_total and is never added to a total. Whenever the response holds such grants, source_notes.innofond carries the citation the fund asks for (source, url), its note on the data (note) and how the grants are counted (counting: a TAM award matched one to one to a single-party grant of the fund – same CVR number, programme, grant years at most one year apart, amount 0.75–1.33 times – is left out so the money counts once; shared projects never count in totals; a few TAM awards cannot be matched safely and may cover the same money as a fund grant; amounts are the original grants). Agricultural support (source agri) from the Danish Agency for Green Land Conversion and Aquatic Environment's publication of recipients: one award per company, EU financial year (period_start 16 October – period_end 15 October) and CAP measure (programme in Danish, programme_en in English), amount = the year's payments under the measure in kroner (EU and national co-financing together, paid, not granted), split = {egfl, elful, national, payments}; whenever the response holds such awards, source_notes.agri carries the citation (source, url) and a note. Financing from EIFO, the Export and Investment Fund of Denmark (eifo, outside items and every total; also on a free key, omitted when there is none): count, total_dkk_m, first_date, latest_date, by_section and items with section (equity, fund_commitment, loan_guarantee, export_credit, bank_guarantee, bank_guarantee_self, bond_guarantee), deal_date or period_from, amount_dkk_m, country and description for export credits, list_url and list_date, with source, url and note.
          */
         get: operations["get_company_funding"];
         put?: never;
@@ -253,7 +333,7 @@ export interface paths {
         };
         /**
          * Benchmark against the industry
-         * @description The company's place in its industry on five ratios – top-line growth (revenue when both years report it, else gross profit), solvency (equity / total assets), current ratio, return on equity (positive equity only) and margin (EBIT / revenue, only with revenue) – for up to five financial years, each against the distribution of the same ratio among limited-liability companies with a statement for that year (at least 30): value, pct (share of the companies with a lower value, 1–99), n and the quartiles p25, p50, p75. compared_year is the distribution's year (the latest one with enough statements when the company's own year has none yet). key is the comparison group: the company's first sector with a distribution by default, or compare_with = one of options (a sector, »DB:<6-digit industry>« or »Alle«). Source: annual reports from the Danish Business Authority and CVR. No recommendation on credit. Paid plans only.
+         * @description The company's place in its industry on five ratios – top-line growth (revenue when both years report it, else gross profit), solvency (equity / total assets), current ratio, return on equity (positive equity only) and margin (EBIT / revenue, only with revenue) – for up to five financial years, each against the distribution of the same ratio among limited-liability companies with a statement for that year (at least 30): value, pct (share of the companies with a lower value, 1–99), n and the quartiles p25, p50, p75. compared_year is the distribution's year (the latest one with enough statements when the company's own year has none yet). key is the comparison group: the company's first sector with a distribution by default, or compare_with = one of options (a sector, »DB:<6-digit industry>« or »Alle«). scope = municipality or postcode instead places the company's latest statement among every company with its CVR address in the same municipality or postcode and a statement in the last 30 months (the placement on the company page, at least 30 companies per ratio): placement {scope, group, refreshed_at, metrics {value, pct, n, band}}. Source: annual reports from the Danish Business Authority and CVR. No recommendation on credit. Paid plans only.
          */
         get: operations["get_company_benchmark"];
         put?: never;
@@ -393,7 +473,7 @@ export interface paths {
         };
         /**
          * KYC check
-         * @description The company's KYC and compliance check, as on the company page in the portal: possible matches on the EU, UN and UK sanctions lists for the company and its current owners and management (status confirmed only with a second identifier – country or registration number – otherwise possible, a namesake to check; each with the list entry and the evidence side by side), when each list was last checked, insolvency events from Statstidende and CVR's status history, insolvency in the group (insolvency.group: subsidiaries owned at least 50 % down to 6 levels, parents up the chain and sister companies under a direct parent – current ownership or ownership that ended within the window – each with checked, insolvent, capped and the 25 latest companies with bankruptcy, reconstruction or compulsory dissolution in the last 5 years: cvr, name, kind, kinds, date, depth, share_low/share_high, owned_at_event, owned_until; sisters are only the other companies owned at least 50 % by the company's DIRECT parent – companies under a parent further up are not counted; parents follow the whole chain up to 6 levels; in the portal a saved check's overall status becomes »needs attention« from the group only when more than 10 % of the subsidiaries counted or any parent had insolvency – otherwise the group is information only, and sisters never change it on their own), turnover in management, board, owners and auditor over 24 months, open and past late filings, the last change of the articles of association, the LEI and the other identifiers in brief (identifiers: isin_count, bic, peppol – omitted when none). Facts only – no score, and never a claim: check the source. Paid plans only.
+         * @description The company's KYC and compliance check, as on the company page in the portal: possible matches on the EU, UN, UK, US (OFAC) and Danish national sanctions lists for the company and its current owners and management (status confirmed only with a second identifier – country or registration number – otherwise possible, a namesake to check; each with the list entry and the evidence side by side), when each list was last checked, insolvency events from Statstidende and CVR's status history, insolvency in the group (insolvency.group: subsidiaries owned at least 50 % down to 6 levels, parents up the chain and sister companies under a direct parent – current ownership or ownership that ended within the window – each with checked, insolvent, capped and the 25 latest companies with bankruptcy, reconstruction or compulsory dissolution in the last 5 years: cvr, name, kind, kinds, date, depth, share_low/share_high, owned_at_event, owned_until; sisters are only the other companies owned at least 50 % by the company's DIRECT parent – companies under a parent further up are not counted; parents follow the whole chain up to 6 levels; in the portal a saved check's overall status becomes »needs attention« from the group only when more than 10 % of the subsidiaries counted or any parent had insolvency – otherwise the group is information only, and sisters never change it on their own), turnover in management, board, owners and auditor over 24 months (churn: joined and left per registration of a role, the chair counted apart from the other board members – a member who becomes chair is one out and one in; churn.people counts different people instead: how many joined and left the board, chair and deputies included, and the executive board), open and past late filings, the last change of the articles of association, the LEI and the other identifiers in brief (identifiers: isin_count, bic, peppol – omitted when none). `extras` adds the latest auditor's statement (assurance, opinion clean/qualified/adverse/disclaimer, going_concern, emphasis – never the auditor's name or text), the parents according to GLEIF (direct and ultimate, with country, foreign and LEI status, or GLEIF's reporting-exception reason), high-risk countries (parties in management, the ownership chain or a GLEIF parent whose country is on the EU list of high-risk third countries or the FATF lists, each with the lists and their dates) legal owners with 25 % or more through the chain – the direct owners, the companies in between and the ultimate owners (ultimate true) – (CVR's owner register looked through up to 6 levels, share ranges multiplied along each path; an owner that reaches the company by several paths, which may cover the same shares, gets a band from the largest path's low end to the paths' summed high end, with paths and overlap true; certain means the low end is at least 25 % – legal owners, not beneficial owners), chain_sanctions (owners 2–6 levels up the chain with an open possible or confirmed sanctions match – the direct owners and management are in sanctions.related), chain_countries (foreign countries in the ownership chain), address (companies founded at the same registered address in the last 12 months), company (founded_on, form, status, listed), facts (building_use housing|mixed|business from BBR at the registered address – housing and mixed are left out when a person in the management or ownership has a protected address – chain_depth, capital with its legal minimum, the latest statement's employees, revenue and gross_profit), address_more (p_units – the company's active production units in CVR, 0 = no registered place of business; advisor – accountancy (69.2) or law (69.1) firms registered at the same address incl. floor and door: firms, accountant, lawyer, own_auditor – never a name, null when none), authorisations (Sikkerhedsstyrelsen's authorisation register – el, VVS, sewer, asbestos, bottled gas – as get_company_authorisations: count, ended, items with aut_nr, area, text, status current|ended and dates; omitted without a record) adverse_media (possible adverse media – the company's own Via Ritzau press releases and OAM announcements of the last five years sorted by fixed terms: since, items_checked, flagged, counts and up to 20 items with category criminal|fine|supervisory|sanction|fraud|bankruptcy|recall|litigation|allegation, date, outlet and url – never the headline; omitted when the company has no such item or is an authority or association; a possible mention, not an assessment), at the top level (not in extras) court_notices (summons and service of judgments or other court documents in Statstidende over the last five years: count, latest and up to 10 items with subkind, published_on, message_number and url – information, not a finding; omitted when there are none) management_quarantine (the current management – executives, board, management and responsible participants – registered with a running bankruptcy quarantine in CVR: unit, name, roles, scope ordinary|tightened, expires_on, tightened_expires_on, until; [] when none) and risk_factors (the check's facts at a glance: code, level attention|info, a Danish label and the block it comes from – never a score). Facts only – no score, and never a claim: check the source. Paid plans only.
          */
         get: operations["get_company_kyc"];
         put?: never;
@@ -484,6 +564,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/companies/{cvr}/flood-risk": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Flooding and erosion areas
+         * @description The company's own properties that lie in an area the municipality has designated in its municipal plan as exposed to flooding or erosion, as in »Oversvømmelse og erosion« on the company page – from the guidelines »Oversvømmelse og erosion« of the municipal plans in Plandata.dk: per property (BFE number, address, municipality) its causes (sea, rain, stream, groundwater, erosion – derived by delemin from the municipality's own remark with fixed keywords; [] when the remark names none) and areas – each with kind (flood or erosion), the municipality's own remark, municipality_code, plan_nr, adopted_on, in_force_on and url (the plan document on dokument.plandata.dk); count, flood, erosion, by_cause and owned (the company's properties checked), up to 100 properties, erosion and sea first. Placement is by the property's address point (matched_by »address_point«): an area may cover all or part of the property. The designations are the municipalities' own and differ in method (cloudburst, high groundwater, storm surge in 2100 …); 12 municipalities have reported none, so no record never means the property is safe. Only properties owned by companies alone are covered: a property with a person owner, an owner without a CVR number or a personally owned company is never placed. flood_risk is null when no property lies in a designated area. Source: Plandata.dk (Plan- og Landdistriktsstyrelsen and the municipalities), CC BY 4.0 (licence_url), processed by delemin (changes) – keep both when the data are passed on. The property's own page is https://delemin.com/ejendom/<BFE>. Paid plans only; free keys get the number of properties. Long lists page with limit (default 25, at most 500) and offset; paging gives each list's total, offset, returned and next_offset.
+         */
+        get: operations["get_company_flood_risk"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/properties/{bfe}/plan": {
         parameters: {
             query?: never;
@@ -504,6 +604,106 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/companies/{cvr}/patents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Patents (EPO)
+         * @description Patent families in which the company is an applicant, as in »Patenter« on the company page, from EPO Open Patent Services (European EP, international WO and Danish DK publications). An applicant is linked to the company only when its name is exactly the company's current name and no other company has that name (case, punctuation and æ/ø/å ignored) – never fuzzy; patents under an earlier name or in a group company's name are not included. Inventors are never included. Per family (DOCDB simple family): family_id, title (English, else Danish, else the published language; title_lang), priority_date, first_published, last_published, granted, cpc (up to 8 CPC classes) and publications (pub_id such as EP4123456A1, country, kind, published, filed, granted, url – the publication on Espacenet). Counts: families, publications, granted_families, last_published and cpc_top (the five most frequent CPC subclasses); overview gives figures over ALL the company's families, not only those listed – since (the earliest first publication held), by_year (year of first publication, families, granted), by_group (the 40 largest CPC main groups such as »F03D 7«, each family counted once in its own main subject, indexing schemes left out) and other_families / other_granted – and granted_items the 25 newest granted families in the same shape as items. granted means a granted publication exists (EP B or DK B, C or T) – not the legal status in each country. patents is null when the company has none. Source: EPO Open Patent Services. Any display of these data must carry the answer's attribution (»This product contains data sourced from EPO databases, © European Patent Organisation« with a link to https://www.epo.org); the data may not be passed on as raw data. items pages through EVERY family of the company, newest publication first, as the company's patents page does – filtered in the database across the full set: status granted (families with a granted publication) or applied (families without one); year (the year of first publication, as overview.by_year counts it); technology (one or more CPC main groups such as »F03D 7«, or a subclass »F03D« or class »F03« – comma-separated – matched against each family's own main subject, the main group most of its classes fall in, as overview.by_group counts it; each item carries it as main_group); and q (every word must begin a word of the title; case and accents ignored). families, granted_families and the other counts stay the company's totals; matching is how many families pass the filters, matching_by_year the same per year (without the year filter), and status_counts gives all, granted and applied over all the company's families. Paid plans only; free keys get the number of families and granted families. Page with limit (default 25, at most 500) and offset; paging (key patents.items) gives total (= matching), offset, returned and next_offset – follow next_offset until it is null to read every family.
+         */
+        get: operations["get_company_patents"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/companies/{cvr}/eu-lobby": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * EU Transparency Register (lobby register)
+         * @description The company's registration in the EU Transparency Register – the joint register of the European Parliament, the Council and the European Commission of organisations that seek to influence EU law and decisions – as in »EU-lobbyregistret« on the company page (tab Strength & compliance). Read monthly from the register's open-data export; only organisations with a head or EU office in Denmark, never self-employed individuals. An organisation is linked to the company only when it states the CVR number itself (matched_by cvr_stated), when its name equals exactly one company's current or former name in CVR (name, former_name; name_website when the website's domain confirms it), or when its website's domain belongs to only one company in CVR (website) – never by similarity. Per registration: id (the register's identification number), name, acronym, category (as published, e.g. »Companies & groups«), entity_form, interest_represented, website, head_country, eu_office_country, city, registered_on, updated_on, goals and proposals (the organisation's own text: its goals and the EU proposals and policies it follows), interests (fields of interest), levels (european, national, sub-national, global), is_member_of, organisation_members, persons (persons involved in EU interest representation – a count), fte, ep_accredited (European Parliament access passes – a count), financial_year {start, end}, lobbying_costs_eur {min, max} (costs of interest representation in the closed financial year, as the register's range), total_budget_eur, eu_grants [{source, amount}], revenue_eur {min, max} (consultancies and law firms), clients and intermediaries (counts only), new_organisation and url (the registration on the register's site, which is authoritative). No person is ever named. eu_lobby is null when the company has no current registration – registration is voluntary for most organisations, so a missing one says nothing. Source and licence: EU Transparency Register, © European Union, CC BY 4.0 under the Commission's reuse policy (Decision 2011/833/EU) – any display must carry the answer's credit and processing note.
+         */
+        get: operations["get_company_eu_lobby"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/companies/{cvr}/insider-trades": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Managers' transactions in a company's shares
+         * @description Managers' transactions (MAR article 19) in one listed company's shares and other financial instruments, as the company announces them through Finanstilsynet's OAM – as in »Ledelsens handler« on the company page (tab Capital). Per transaction: submission_id, published_at, holder {name, kind company|person|unknown, cvr when a company} – the person or legal entity that traded, named EXACTLY as published, also natural persons; {kind, hidden: true} instead when the person's objection has been upheld –, position (as published, e.g. »CFO« or »Closely associated person to …«), amendment, instrument, isin, nature (as published), kind (buy, sell, grant, exercise or other), date, volume, price, currency, amount, place, url (the document) and source_url (the submission on Finanstilsynet's API). last_12m sums buys and sells (amounts in DKK only where the currency is DKK) and counts the persons. unparsed_filings counts announcements whose document could not be read (listed only on the company page). insider_trades is null when the company has no such announcement. The figures are read automatically from the announcement's document and may be incomplete; the announcement itself is authoritative. Names are given as published. Source: Finanstilsynet (the Danish FSA), Officially Appointed Mechanism (OAM) – the issuer's own announcements.
+         */
+        get: operations["get_company_insider_trades"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/companies/{cvr}/major-holdings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Major shareholder announcements of a company
+         * @description Major shareholder announcements (Danish Capital Markets Act sections 30 and 38) of one listed company, as the company announces them through Finanstilsynet's OAM – as in »Storaktionærer« on the company page (tab Owners & management). holders – the latest announcement per shareholder in the last three years: holder {name, kind, cvr when a company linked by the stated CVR number or an exact name} named exactly as published, voting_pct, capital_pct, direction (above or below a threshold), threshold, published_at; items – every announcement (headline, published_at, url, source_url) with the holdings read from it. The figures are extracted automatically from free text and may be missing or imprecise – the announcement is authoritative. major_holdings is null when the company has no such announcement. Source: Finanstilsynet (the Danish FSA), Officially Appointed Mechanism (OAM) – the issuer's own announcements.
+         */
+        get: operations["get_company_major_holdings"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/companies/{cvr}/environmental-regulation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Environmental regulation of a company's sites
+         * @description How the Danish environmental authorities regulate one company's sites, from the Danish Environmental Protection Agency's Digital MiljøAdministration (DMA) – as in »Miljøregulering« on the company page (tab Operations). Per site (production unit): p_unit, unit_name and address (from CVR), group (the supervision group), ie (an IE installation under the Industrial Emissions Directive), category (supervision category 1a, 1b or 2), risk and risk_class/risk_tier (a Seveso risk establishment: »Kolonne 2« = lower tier, »Kolonne 3« = upper tier, or »Ikke længere risikovirksomhed«), activity (the main listed activity as published) with activity_code (the list item, e.g. »K 212«, »G 201«, »5.5«) and authority (the supervising municipality or the agency). Counts: ie, risk, risk_upper. Companies only – a farm or business run by a person is never included. environmental_regulation is null when no site of the company is in DMA. Source: Danish Environmental Protection Agency (Miljøstyrelsen), Digital MiljøAdministration (DMA).
+         */
+        get: operations["get_company_environmental_regulation"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/companies/{cvr}/food": {
         parameters: {
             query?: never;
@@ -513,7 +713,7 @@ export interface paths {
         };
         /**
          * Food control (smiley)
-         * @description Fødevarestyrelsen's inspection results (the »smiley« scheme) for the company's food establishments, as in »Fødevarekontrol« on the company page: per establishment its name, trade, postcode and city, the latest inspection results (result 1 no remarks, 2 enforcement notice, 3 order or prohibition, 4 fine, police report or withdrawn authorisation; with dates, newest first) and a link to the report at findsmiley.dk. From Fødevarestyrelsen's official daily file; companies only. Follows the sector rule: applies is true when the company has establishments or when one of its industries (main, secondary or an active production unit's) is on the food list (DB07 10, 11, 46.3, 47.1, 47.2, 56) – then establishments is the list, and an empty list means no establishment is registered to the CVR number. Otherwise applies is false and the response has no establishments field at all (not an empty list): the absence says nothing for that company.
+         * @description Fødevarestyrelsen's inspection results (the »smiley« scheme) for the company's food establishments, as in »Fødevarekontrol« on the company page: per establishment its name, trade, postcode and city, the latest inspection results (result 1 no remarks, 2 enforcement notice, 3 order or prohibition, 4 fine, police report or withdrawn authorisation; with dates, newest first) and a link to the report at findsmiley.dk. From Fødevarestyrelsen's official daily file; companies only. Follows the sector rule: applies is true when the company has establishments or when one of its industries (main, secondary or an active production unit's) is on the food list (DB07 10, 11, 46.3, 47.1, 47.2, 56) – then establishments is the list, and an empty list means no establishment is registered to the CVR number – and totals counts them: establishments, results (the published results of all of them, at most the four latest each – not every inspection ever made), by_result, result_1_pct (the share without remarks), latest (the newest result of all, with its date and establishment) and latest_by_result (each establishment's newest result); results and results_da name the four results in English and in the authority's own Danish words (2 is »Indskærpelse« – a »påbud« is 3). Otherwise applies is false and the response has no establishments field at all (not an empty list): the absence says nothing for that company.
          */
         get: operations["get_company_food_inspections"];
         put?: never;
@@ -533,7 +733,7 @@ export interface paths {
         };
         /**
          * Company announcements
-         * @description The company's own company announcements and press releases, as in »I medierne« on the company page: headline, publication time, kind (company_announcement or press_release), regulatory (Via Ritzau's flag), the feed's short description (at most 300 characters), the issuer for GlobeNewswire items, confidence of the link to the company (sikker or sandsynlig) and a link to the release. Since #461 the listed issuers' regulated announcements also come straight from Finanstilsynet's OAM (source "oam", outlet "Finanstilsynet (OAM)", the link goes to the document at Finanstilsynet); a Via Ritzau copy of the same announcement is left out. Never the release text and never images – read the release at the link. Each item carries its own source line, which the source's terms require alongside it (source_line: »Kilde: Via Ritzau« for source "ritzau", »Kilde: Finanstilsynet (OAM)« for source "oam" – in English »Source: Via Ritzau« / »Source: Danish FSA (OAM)«) and the link. total is every announcement linked to the company (the count in get_company's sections), returned how many are listed (the newest).
+         * @description The company's own company announcements and press releases, as in »I medierne« on the company page: headline, publication time, kind (company_announcement or press_release), regulatory (Via Ritzau's flag), the feed's short description (at most 300 characters), the issuer for GlobeNewswire items, confidence of the link to the company (sikker or sandsynlig) and a link to the release. Since #461 the listed issuers' regulated announcements also come straight from Finanstilsynet's OAM (source "oam", outlet "Finanstilsynet (OAM)", the link goes to the document at Finanstilsynet); a Via Ritzau copy of the same announcement is left out. Never the release text and never images – read the release at the link. Each item carries its own source line, which the source's terms require alongside it (source_line: »Kilde: Via Ritzau« for source "ritzau", »Kilde: Finanstilsynet (OAM)« for source "oam" – in English »Source: Via Ritzau« / »Source: Danish FSA (OAM)«) and the link. total is every announcement linked to the company (the count in get_company's sections), returned how many are listed (the newest, at most 30); total_by_source splits the total into oam (Finanstilsynet's OAM) and ritzau (left out when only the listed ones can be split), listed_by_source the listed ones. Open to every reader and key, also without a plan. statstidende (omitted when the company has none) lists the company's notices in Statstidende, newest first, as on the company page's »Meddelelser i Statstidende«: message_number, published_on, rubric, kind (bankruptcy, compulsory_dissolution, reconstruction, liquidation or other), subkind for the rubrics added 10 December 2026 (general_meeting, capital_change, surplus_fund, merger_plan, valuation_report, fsa_statement, summons, mortification, judgment_service, other_service, movables_auction, voluntary_auction, other_estate – only notices whose party is a company with a CVR number), court, case_no, decree_on, the trustee's role and law firm (never the trustee's name), deadlines and the link to the notice at statstidende.dk – never the notice's text. Source: Statstidende (Civilstyrelsen).
          */
         get: operations["get_company_announcements"];
         put?: never;
@@ -553,7 +753,7 @@ export interface paths {
         };
         /**
          * A company's acquisitions and sales
-         * @description Acquisitions and sales (»Opkøb og salg«) for one company: the stakes it bought (bought), the stakes it sold (sold) and the changes among its own owners (owners) since 2016 – each with date, target, party and counterparty, stake class, CVR bands before and after, flags and the target's size before the deal. Group moves and partner admissions in a P/S are left out unless include_internal / include_partner. Persons are given as {kind: "person"} only, never a name. Pro and Team. Long lists page with limit (default 25, at most 500) and offset; paging gives each list's total, offset, returned and next_offset.
+         * @description Acquisitions and sales (»Opkøb og salg«) for one company: the stakes it bought (bought), the stakes it sold (sold) and the changes among its own owners (owners) since 2016 – each with date, target, party and counterparty, stake class, CVR bands before and after, flags and the target's size before the deal. Group moves and partner admissions in a P/S are left out unless include_internal / include_partner. bought_companies counts what became of the companies it bought: companies, still_owned (owned today by the company itself or by one of its subsidiaries – still_owned_directly and still_owned_through_subsidiaries), ceased (dissolved or merged), sold_on and no_longer_in_owner_register (below 5 %) – never subtract sold from bought. Persons are given as {kind: "person"} only, never a name. Pro and Team. Long lists page with limit (default 25, at most 500) and offset; paging gives each list's total, offset, returned and next_offset.
          */
         get: operations["get_company_ownership_changes"];
         put?: never;
@@ -644,6 +844,86 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/companies/{cvr}/contacts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Contacts from the company's own website
+         * @description The contact details a Danish company publishes on its own website, as in »Kontakt« on the company page (Pro and Team): generic – the switchboard numbers and the function mailboxes (info@, salg@ …), each with channel (phone or email), value, label (the mailbox's name), url (the page on the company's own site it was read from), first_seen and seen (the last read); named – for Pro and Team, the work contacts of persons registered in CVR for the company now: unit_number (the CVR person), name, roles, email, phone (the direct line when the contact card gives one), url and seen; staff – for Pro and Team, other people the company's site names with a work e-mail address: name, title, email, phone, url and seen; named_count, staff_count, locked (true when named is withheld for the plan), domain (the site read) and checked_at (the last read). Contact details the company itself publishes on its own website (the website registered in CVR, else the one in Wikidata, else the domain of its CVR e-mail address when that domain is its name): the home page and at most two of its own contact, about or team pages, read with robots.txt respected and at most one request a second, the most prominent companies re-read every 7–90 days. generic: mailboxes that are a function (info@, salg@, faktura@ …) and the numbers the site links to or labels as its phone number – switchboard numbers first. named: the work e-mail address and, when the same contact card gives one, the direct line of a person registered in CVR for the company now (director, board member, owner …) – kept only when the address matches exactly one such person (first.last-style addresses, or the person's first and last name on the same card); staff: other people the site itself names with a work e-mail address on its own domain (name and title as the site gives them, and the card's direct line) – shown only as part of the company's contacts, never as a person of their own and never searchable by name. Never an address on another domain or a free-mail account, never a guessed address, never a personally owned business (its numbers may be private), never a person with a protected address or an upheld objection, never a contact hidden on request; a contact no longer on the site goes at the next read. Private telephone numbers are never collected. The whole answer needs Pro or Team: others get generic_count, named_count and staff_count only. When a Pro or Team reader asks for a company whose site was read more than 30 days ago, it is read again in the next night's run. Do not use these details for unsolicited marketing by e-mail or SMS (the Danish Marketing Practices Act § 10). Source: the company's own website. Empty lists when the site gives none; null when the company has not been read.
+         */
+        get: operations["get_company_contacts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/companies/{cvr}/possible-buyers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Possible buyers and investors of a company
+         * @description Possible buyers and investors of one Danish company (»Mulige købere og investorer«, as on the company page): Danish companies in three kinds – strategic (operating companies that have bought control before, in the same or an adjacent industry), financial (investors with minority stakes, capital rounds or control buys in the sector) and peer (operating companies in the same industry group – merger partners) – each passing a size check against the company's size, sized by the company's own accounts: the largest of the latest round's post-money within 36 months, the book equity and the gross profit (else the revenue). No price level is given. Answer: target, built_at, counts (buyers, bought_before, same_industry), kinds (the candidates per kind that pass the size check, and too_small – those left out as too small), buyers (cvr, name, kind, rank, score, municipality, employees, advertising_protected, url) and, for Pro and Team, each candidate's reasons (industry match, track record, capacity – equity against the need –, proximity, shared public customers), parts (the score's parts) and figures (the latest statement's gross profit or revenue, EBITDA, EBIT, net profit and equity, capital raised, latest post-money, control buys since 2016 and the latest) plus implied (the size compared with and its source: round, equity, gross_profit or revenue). niche: the list matched on what the company does – method (niche or industry), why, terms (the niche words), counts per kind and buyers (kind, cvr, name, shared – the niche words it shares –, deals in the niche, advertising_protected, url and, for Pro and Team, figures). Free keys and free accounts get the first candidate of each kind without reasons, parts, figures or implied; a visitor without an account gets the counts only. none: holding (a holding company), finance (an investment, finance or insurance company, asset manager or foundation – its value lies in what it owns or manages), industry (no usable industry code) or value (no size to compare with) – then there is no list. pending: the list is being built (within a minute or two) – ask again; a pending answer is not charged. stale: the last built list, served while it is rebuilt. Not found for an unknown company or a personally owned business. The company's size for the size check is the largest of the latest market round's post-money (within 36 months), the book equity and the gross profit (else the revenue) of its latest annual report – read from the company's own accounts; it is a yardstick, not a valuation, and no price level is given. Strategic buyers are operating companies that have taken full ownership or a majority of another company within ten years (CVR's owner register; internal moves and partner admissions do not count) and work in the same industry group, in an adjacent industry with a control buy in the same sector, or in the same industry division when at least two and at least half of their control buys are in the sector; holding and investment companies, banks, insurers, foundations and companies that buy minority stakes more often than control are not strategic buyers; their equity must be at least the company's size. Financial investors have bought minority stakes or invested in capital rounds at least twice in six years, at least once in the same sector – or are a venture fund or family office – or are investment and holding companies that have bought control in the same sector; banks do not count; equity at least a tenth of the company's size. Peers are active operating companies in the same industry group (four digits, main or secondary industry) with revenue or gross profit and no acquisitions behind them – partners for a merger; equity at least half the company's size. Each candidate stands under one kind (strategic before financial before peer), at most 25 per kind, ordered by industry, deal experience, size against the requirement, proximity and shared public customers. Always left out: the company itself and its group, ceased companies, personally owned businesses, private persons and companies without an annual report from the last 30 months. Beside this list from the industry code, niche gives a second list matched on what the company does: its niche words are words that are rare across all Danish annual-report texts but common among the companies whose texts mean the most like its own (an embedding of the latest annual reports); the niche is the companies that use one of those words and are among the 5 % whose texts are closest to the company's; strategic buyers, financial investors and peers are then chosen from the niche (and from those that have bought into it) with the same size check, at most 25 per kind, ordered by how strongly they share the niche words, deals in the niche and closeness. When the text gives no usable niche words, or fewer than three candidates, niche.method is industry and its why says so (no_text, no_niche_words, too_few) – then only the list from the industry code applies. Only Danish companies in CVR – foreign buyers and funds without a Danish company are not included; for large companies they are often the most likely. Source: the CVR register, annual reports filed with the Danish Business Authority and delemin's capital rounds. listed_buyers (only when there are any): the listed companies among the candidates the caller sees, with the value of their listed shares at the end of the latest month as published by Danmarks Nationalbank (cvr, name, month, amount_dkk; sum_of_classes when delemin has added up several share classes) – it does not affect the order.
+         */
+        get: operations["get_possible_buyers"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/companies/{cvr}/credit-profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Credit profile
+         * @description The credit profile of one Danish company – the same content as the credit report and as »Kreditprofil« in the portal: a summary (financial strength, credit score, risk class, probability of bankruptcy, credit limit and payment terms where licensed, key findings, five years of key figures, status and warnings) and the numbered sections (identification and status, credit assessment, accounts and key ratios, ownership and group – persons only as »private owner«, management as counts of changes, never who –, payment behaviour and events such as bankruptcy notices in Statstidende, late accounts, sanctions, method and legal notes). Answer: cvr, credit_profile {title, code, summary {tiles, findings, keyTable, statusTable, use}, sections [{no, title, lead, blocks}]} and use_note. Pro and Team only; the licensed values only for a reader the credit gate lets through, and every look-up is logged as the credit-information licence requires. Adverse facts older than 5 years are left out. 200 credits per look-up; nothing is charged when no profile is delivered.
+         */
+        get: operations["get_credit_profile"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/companies/{cvr}/forced-auctions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Forced auctions of a company's property
+         * @description Forced auctions over real property one company owns, as announced in Statstidende (»Tvangsauktioner: fast ejendom«) since 28 October 2026: count, upcoming and items, upcoming first – each with message_number, published_on, auction_date, auction_time, auction_place, status (upcoming or held), court, case_number, property {bfe, kind, address, cadastre, url}, owner {cvr, name, link – owner_register when the company is a current owner of the property in the Register of Owners, name when found by its exact name in CVR}, value_dkk and land_value_dkk with valuation_date (the public valuation the notice gives), minimum_bid_dkk when the notice gives one and source_url (the notice). Only auctions where every registered owner is a company and no private person owns part of the property; never anything about a private person's property. An auction may be cancelled after the notice. Source: Statstidende. Empty when Statstidende has announced none for the company.
+         */
+        get: operations["get_company_forced_auctions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/companies/{cvr}/momentum": {
         parameters: {
             query?: never;
@@ -673,11 +953,235 @@ export interface paths {
         };
         /**
          * Your follows
-         * @description What the account follows: the followed companies (CVR, name, whether in the portfolio), the followed persons with the companies behind them (current roles and ownership, also through up to two holding levels – the same rule as the alerts – with the holding named in `via`), the number of other follows by kind (sectors, areas, buyers, properties, lists …) and the latest events in all those companies (default the last 30 days, with the followed persons through whom each came in via_people). Persons with a protected address or an upheld objection are never named – they are counted in persons_not_shown. Pass person_id (an id from this answer) for every company behind one person.
+         * @description What the account follows: the followed companies (CVR, name, whether in the portfolio), the followed persons with the companies behind them (current roles and ownership, also through up to two holding levels – the same rule as the alerts – with the holding named in `via`), the number of other follows by kind (sectors, areas, buyers, properties, lists …) and the latest events in all those companies (default the last 30 days, with the followed persons through whom each came in via_people and the same reason in words in `reason` – »Via Anne Eksempel«, »Du følger selskabet · via …«, empty for a plain company follow – exactly as the alert e-mails and chat channels word it). Persons with a protected address or an upheld objection are never named – they are counted in persons_not_shown. Pass person_id (an id from this answer) for every company behind one person.
          */
         get: operations["get_my_follows"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/lists": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Your lists
+         * @description The account's saved lists of companies, as the portal's Lists page shows them: each list's id, name, kind (static – a fixed set of companies – or dynamic – a saved screening, with its filters), the number of companies of a static list, whether it is shared with the team, and when it was made and changed. The list of customers from an accounting program (e-conomic, Billy, Dinero, Business Central) stays in the portal: an API key or a connected program does not get it, and a note says so; it is given, with its source, only when the signed-in reader asks about it on delemin.com. On a Team plan team_lists holds the lists teammates share, with shared_by (the teammate's e-mail) – read-only. caps gives the account's number of lists allowed. Open a list with get_list_members.
+         */
+        get: operations["get_my_lists"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/lists/{list_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A list's companies
+         * @description The companies on one of the account's lists (list_id from get_my_lists; for a teammate's shared list also shared_by from team_lists): for a static list every company in the list's order with CVR, today's name and status, total, limit and offset; for a dynamic list – a saved screening – its filters, with the companies as screen_companies answers for them. The list from an accounting program is not given to an API key or a connected program. Read-only.
+         */
+        get: operations["get_list_members"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/portfolio": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Your portfolio
+         * @description The account's own portfolio, as the portal's Portfolio page holds it: every company marked as a portfolio company with CVR, name and status, the stake in per cent, the amount invested (DKK) and the short note the account wrote on it, its groups and the number of dated notes (get_my_notes gives their text) – plus total, invested_total and the groups with their companies. The portfolio is the account's own; teammates' portfolios are not included. Use get_financials, get_company_events or compare_companies on the CVR numbers for the companies' figures.
+         */
+        get: operations["get_portfolio"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Your notes
+         * @description The account's own notes on companies, as the reader wrote them on the company page or in the portfolio: each note's id, the company's CVR, name and status, the text and when it was written, newest first, with total, companies (how many companies the matching notes are about), limit and offset. Narrow with cvr (one company) and search (every word must be in the note, the company's name or its CVR number). Only the account's own notes – a teammate's notes are never included. A note is the reader's own words, not a register's facts. Read-only.
+         */
+        get: operations["get_my_notes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/segments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Your segments
+         * @description The account's segments – saved screener searches that delemin runs every night and on demand, telling who came in and who left. Each segment has its id, name, the screener filters, the number of companies in it (or the total when it holds more than 5,000 and is not tracked company by company), whether you follow it, the companies that entered and exited the last 7 days and the member count per day for 90 days. Open one with get_segment_members. Pro and Team.
+         */
+        get: operations["list_segments"];
+        put?: never;
+        /**
+         * Create a segment from screener filters
+         * @description Saves screener filters as a segment on the account: the same filters as screen_companies (sectors, verticals, models, classes, ranges such as gross_profit_min, status …). delemin runs it within two minutes – that first run is the baseline – and then every night; with follow (default true) every company that enters or exits reaches the account's alerts, inbox, morning update and webhooks (segment.enter / segment.exit). Pro 10 segments (scaled with the plan tier: ×2 20, ×5 50, ×10 100), Team 50. Returns the segment as list_segments shows it.
+         */
+        post: operations["create_segment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/segments/changes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Your segments' entries and exits
+         * @description The companies that entered or exited the account's segments (all of them, or one with segment_id), newest first: segment, CVR, name, enter or exit, the time, for an exit the status when the company is no longer active, and for an entry `figures` – the company's values for the segment's range filters that it now meets (key, value and, for gross profit and revenue, the previous year's value as prev). since limits the period (default the last 30 days). Pro and Team.
+         */
+        get: operations["get_segment_changes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/segments/{segment_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A segment's companies and changes
+         * @description One segment: the companies in it now (CVR, name, since when; largest gross profit first, paged with limit and offset) and the changes – each company that entered or exited, with the time and, for an exit, the status when the company is no longer active. since limits the changes (default the last 90 days). Pro and Team.
+         */
+        get: operations["get_segment_members"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/pipelines": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Your pipelines
+         * @description The account's pipelines – companies as cards on a board of stages (sales, M&A, investor dealflow or the account's own). Each pipeline has its id, name, template, whether it is shared with the team, its stages (id, name, open/won/lost, probability, the days before a card stands still) with the number of cards in each, and the number of cards. Open one with get_pipeline. Pro and Team.
+         */
+        get: operations["list_pipelines"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/pipelines/{pipeline_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A pipeline's cards and time per stage
+         * @description One pipeline: its stages and every card – company (CVR, name, status), stage, owner, next step and due date, value and probability (the account's own figures), days are counted from moved_at, the number of notes, the company's three latest register events and hot (news since the card was last opened) – plus stage_stats: per stage the cards that entered, the median and average days of the cards that moved on, the cards there now, those standing still (past the stage's rot_days, default 21) and the conversion to a later stage. Financial strength is not on the card (use get_credit_score); notes are not included. Pro and Team.
+         */
+        get: operations["get_pipeline"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/pipelines/{pipeline_id}/move": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Move a card to another stage
+         * @description Moves one card of the account's pipeline to another stage – the card by item_id, or by pipeline_id and the company's cvr; the stage by stage_id or by its name (case ignored). The move is logged on the card and restarts its days in the stage. Use only when the user asks for the change. Returns the card as get_pipeline shows it. Pro and Team.
+         */
+        post: operations["move_pipeline_item"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/pipelines/{pipeline_id}/update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Set a card's next step, due date, value or probability
+         * @description Changes one card of the account's pipeline – the card by item_id, or by pipeline_id and the company's cvr: next_step (at most 200 characters), due_on (YYYY-MM-DD – a due card reaches the owner's morning update and Alarmer), value_dkk (the account's own figure in kroner, never a credit limit) and probability (0–100, overrides the stage's). Only the fields given change; clear lists fields to empty. Use only when the user asks for the change. Returns the card as get_pipeline shows it. Pro and Team.
+         */
+        post: operations["set_pipeline_item"];
         delete?: never;
         options?: never;
         head?: never;
@@ -693,7 +1197,7 @@ export interface paths {
         };
         /**
          * Register facts
-         * @description One company's register facts from CVR: status (with status_group and active, as in get_company), company form, founding date, industry code, municipality, address, phone, e-mail, website, purpose, signing rule, financial year, auditor, employees (with their history by year, quarter and month), production units and listing. The production units (register.p_units, the largest first; p_unit_count says how many there are) page with limit (default 25, at most 500) and offset; paging gives the total, offset, returned and next_offset.
+         * @description One company's register facts from CVR: status (with status_group and active, as in get_company), company form, founding date, industry code, municipality, address, phone, e-mail, website, purpose, signing rule, financial year, auditor, employees (with their history by year, quarter and month), production units and listing. A personally owned business gives no street, and no postcode, city or municipality either when its owner has a protected address in CVR. The production units (register.p_units, the largest first; p_unit_count says how many there are) page with limit (default 25, at most 500) and offset; paging gives the total, offset, returned and next_offset. register.secondary_industries (CVR's bibranche 1–3: code, text, rank) and register.former_names (earlier names with from and to, newest first; omitted where not held or for personally owned businesses) are given as in get_company.
          */
         get: operations["get_company_register"];
         put?: never;
@@ -713,7 +1217,7 @@ export interface paths {
         };
         /**
          * Owners and management
-         * @description Who owns, runs, sits on the board of, founded and audits one Danish company, from CVR: current roles with since-dates, ownership and voting bands (fractions, e.g. 0.25–0.3333), up to 30 former executives, board members and owners, and the registered share capital over time. With as_of (YYYY-MM-DD, paid plans): the roles and owners in force on that day, the share capital then, and changes_since (joined, left, new band or title) up to today. Owners under 5 % and beneficial owners are not in CVR's public data.
+         * @description Who owns, runs, sits on the board of, founded and audits one Danish company, from CVR: current roles with since-dates, ownership and voting bands (fractions, e.g. 0.25–0.3333), up to 30 former executives, board members and owners, and the registered share capital over time. counts gives the totals in different people, not in registrations: executives, board (its deputies included; board_deputies says how many of them are deputies), owners (from 5 %), founders (null when CVR does not say), share_capital_changes (how many times the registered amount has changed since the founding) and changes_24m – who joined and left the board and the executive board since that day (a member who becomes chair has neither joined nor left; at_least when more may have left than the 30 ended roles show). With as_of (YYYY-MM-DD, paid plans): the roles and owners in force on that day, the share capital then, and changes_since (joined, left, new band or title) up to today. Owners under 5 % and beneficial owners are not in CVR's public data.
          */
         get: operations["get_company_people"];
         put?: never;
@@ -733,7 +1237,7 @@ export interface paths {
         };
         /**
          * Ownership chain
-         * @description The ownership chain around a company or a person: who owns it (up to its ultimate registered owner) and what it owns, directly and through holding companies, with each link's ownership band. Pass cvr for a company or person_id for a person.
+         * @description The ownership chain around a company or a person: who owns it (up to its ultimate registered owner) and what it owns, directly and through holding companies, with each link's ownership band. A node reached by several paths (paths > 1) has a band from the largest path's low end to the paths' summed high end (at most 100 %): CVR's owner register may list the same shares both directly and through a holding company, so the paths are not added up. Pass cvr for a company or person_id for a person.
          */
         get: operations["get_ownership"];
         put?: never;
@@ -753,7 +1257,7 @@ export interface paths {
         };
         /**
          * Company valuation and rounds
-         * @description One company's capital rounds from CVR (rules of 18 November 2026). view=rounds (default, »delemin's picture«): the capital rounds, each with its own value – per round the date, tranches, price per DKK 100 nominal, investment, pre- and post-money, step-up in kroner and per cent, annualised growth and estimated stage (stage is an estimate from several signals – amount, money raised before, post-money, round number, the company's age and its latest statement – and null when they disagree; stageKind is stage, bridge, extension or growth – growth: a company 10 years or older, or with 150+ employees, 50m DKK gross profit or 1bn DKK total assets in its latest statement, has no venture stage; stageConfidence high, medium or low; ordinal is the round number, null when earlier rounds may predate the register data), plus ownership by holder group after the latest change. A round is the registrations at the same price (no more than 2 % apart) within 45 days; different prices are separate rounds. pre-money = the capital before the round's first tranche × its price / 100, post-money = pre-money + all its payments. pricePer100 is the registered price; pricePer100Adjusted is the same price on today's nominal base (divided by every later bonus issue, transfer of reserves or capital reduction at par) – priceChangePct and the 2 % rules compare adjusted prices. view=all: every registration – nothing left out for its size – with its type (kapitalrunde: cash or conversion above par, valued; udnyttelse: an exercise of warrants or employee shares at the price of an earlier round, under 0.5 % of the capital, shown with repeatOf and no new value – also a registration under 0.5 % priced below the company's latest earlier round (an older strike, no repeatOf); pari, apport, fondsemission: no value; fusion, nedsaettelse, stiftelse, andet), price, amount, the round it belongs to and, for an unvalued kapitalrunde, the status (in a listed company a registration under 0.5 % of the capital is never a valued round: status listed_small; one under 0.5 % after an earlier round of at least 0.5 % is never the value: status small_after_round). Values are derived, assume one share class and are not a market valuation today. Free keys get the latest round (or registration) and the count. Every answer also carries raised_priced (money raised in the priced rounds: amount_dkk, rounds) and paid_in (every capital paid in according to CVR – cash at any price including par, converted debt, exercised warrants and contributions in kind, never the formation, bonus issues, mergers or reductions: total_dkk, outside_priced_rounds_dkk, registrations_without_reliable_amount and breakdown [{part, label, amount_dkk, registrations}]), the same two figures as the company page's Capital tab.
+         * @description One company's capital rounds from CVR (rules of 18 November 2026). view=rounds (default, »delemin's picture«): the capital rounds, each with its own value – per round the date, tranches, price per DKK 100 nominal, investment, pre- and post-money, step-up in kroner and per cent, annualised growth and estimated stage (stage is an estimate from several signals – amount, money raised before, post-money, round number, the company's age and its latest statement – and null when they disagree; stageKind is stage, bridge, extension or growth – growth: a company 10 years or older, or with 150+ employees, 50m DKK gross profit or 1bn DKK total assets in its latest statement, has no venture stage; stageConfidence high, medium or low; ordinal is the round number, null when earlier rounds may predate the register data), plus ownership by holder group after the latest change. A round is the registrations at the same price (no more than 2 % apart) within 45 days; different prices are separate rounds. pre-money = the capital before the round's first tranche × its price / 100, post-money = pre-money + all its payments. pricePer100 is the registered price; pricePer100Adjusted is the same price on today's nominal base (divided by every later bonus issue, transfer of reserves or capital reduction at par) – priceChangePct and the 2 % rules compare adjusted prices. view=all: every registration – nothing left out for its size – with its type (kapitalrunde: cash or conversion above par, valued; udnyttelse: an exercise of warrants or employee shares at the price of an earlier round, under 0.5 % of the capital, shown with repeatOf and no new value – also a registration under 0.5 % priced below the company's latest earlier round (an older strike, no repeatOf); pari, apport, fondsemission: no value; fusion, nedsaettelse, stiftelse, andet), price, amount, the round it belongs to and, for an unvalued kapitalrunde, the status (in a listed company a registration under 0.5 % of the capital is never a valued round: status listed_small; one under 0.5 % after an earlier round of at least 0.5 % is never the value: status small_after_round). Values are derived, assume one share class and are not a market valuation today. Free keys get the latest round (or registration) and the count. summary gives the growth in value from the first to the latest valued round as a share (1 = 100 %): growthPct and annualisedPct on post-money, growthPctPre and annualisedPctPre on pre-money – the company page's Capital tab shows pre-money until the reader chooses post-money. Every answer also carries raised_priced (money raised in the priced rounds: amount_dkk, rounds) and paid_in (every capital paid in according to CVR – cash at any price including par, converted debt, exercised warrants and contributions in kind, never the formation, bonus issues, mergers or reductions: total_dkk, outside_priced_rounds_dkk, registrations_without_reliable_amount and breakdown [{part, label, amount_dkk, registrations}]), the same two figures as the company page's Capital tab. For a listed company market_value gives the value of its listed shares at the end of the latest month, as published by Danmarks Nationalbank: month, amount_dkk, share_classes [{name, amount_dkk}] and, with Pro and Team, monthly [{month, amount_dkk}] since January 2020; unlisted share classes are not included, a sum of classes is calculated by delemin, and the field is absent for every other company.
          */
         get: operations["get_valuation"];
         put?: never;
@@ -813,7 +1317,7 @@ export interface paths {
         };
         /**
          * Person: roles and holdings
-         * @description One person's current and former roles in Danish companies from CVR – executive, board, owner (with band), founder – with company status and dates. Names and roles only.
+         * @description One person's current and former roles in Danish companies from CVR – executive, board, owner (with band), founder – with company status and dates; listed: true marks a role in a listed company. counts: current and former count the roles, companies the different active companies the person runs, sits on the board of or owns today, and listed_companies how many of those are listed (both left out when they could not be read). Names and roles only – exactly as the person's page on delemin.com shows them: for a person with an upheld objection (limited: true) no founder list and no balance; address_protected: true marks a protected address in CVR. Never an address.
          */
         get: operations["get_person"];
         put?: never;
@@ -833,7 +1337,7 @@ export interface paths {
         };
         /**
          * Person: network
-         * @description Who a person is connected to through shared companies (executive, board, owner and management roles), strongest ties first. Current roles in active companies by default; with include_former also ended roles and dissolved companies where both people held a role in the same period, each item marked current true or false. Paid plans only.
+         * @description Who a person is connected to through shared companies (executive, board, owner and management roles), strongest ties first. Current roles in active companies by default; with include_former also ended roles and dissolved companies where both people held a role in the same period, each item marked current true or false. totals counts the whole network: companies, listed_companies (companies carry listed true or false) and people (different people, at most 250; truncated true means the totals are at least these numbers). Paid plans only.
          */
         get: operations["get_person_network"];
         put?: never;
@@ -853,7 +1357,7 @@ export interface paths {
         };
         /**
          * KYC check: person
-         * @description One person's KYC check, as on the person page in the portal: insolvency history – the companies where the person held a role (owner, executive, board, responsible participant, management) and the bankruptcies, compulsory dissolutions, reconstructions and liquidations there, marked during_role when they fell within the person's time in the role – and possible matches of the person's name on the EU, UN and UK sanctions lists (covered is false when the person has no current role through which the lists are compared). Names and roles only – no addresses, birth dates or CPR numbers from delemin's side. Paid plans only.
+         * @description One person's KYC check, as on the person page in the portal: insolvency history – the companies where the person held a role (owner, executive, board, responsible participant, management) and the bankruptcies, compulsory dissolutions, reconstructions and liquidations there, marked during_role when they fell within the person's time in the role – and possible matches of the person's name on the EU, UN, UK, US (OFAC) and Danish national sanctions lists (covered is false when the person has no current role through which the lists are compared), and bankruptcy_quarantine – a running bankruptcy quarantine (konkurskarantæne) from Erhvervsstyrelsen's register in CVR: {active, scope ordinary|tightened, expires_on, tightened_expires_on, until, source}, {active: false} when none runs, omitted for a person with an upheld objection; only while the quarantine runs, never history. Names and roles only – no addresses, birth dates or CPR numbers from delemin's side. Paid plans only.
          */
         get: operations["get_person_kyc"];
         put?: never;
@@ -933,7 +1437,7 @@ export interface paths {
         };
         /**
          * Person: private properties
-         * @description The properties a CVR person owns PRIVATELY (not through companies), and former ones – exactly what the person page shows under »Ejerskab«: per property bfe, url (/app/ejendom/<BFE>), address (the property's own), municipality, kind, use, area, land area, year built, share in per cent, owned since, co-owners (count), purchase (date, price, mode) and the latest public valuation; former properties with date, price and mode; count and valuation_sum. A CVR person's privately owned properties according to Ejerfortegnelsen (the Danish register of owners, via Datafordeleren, CC BY 4.0) – the properties the person owns personally, not through companies – and former ones, exactly as the person page shows them under »Ejerskab«: address of the PROPERTY, kind, use, area, share, owned since, purchase price and the latest public valuation, each with its page /app/ejendom/<BFE>. Shown only when the owner in Ejerfortegnelsen matches the CVR person exactly on full name and CPR address (an exact, unique match – a person who has moved since or whose name is written differently is not linked: linked false says only that, never that the person owns nothing). Never for a person with a protected address or an upheld objection. A property is never the person's home or address. Takes the person id – never a name (private owners by name: search_private_owners). Pro and Team only. {shown: false} for a person who is not shown (nothing is charged).
+         * @description The properties a CVR person owns PRIVATELY (not through companies), and former ones – exactly what the person page shows under »Ejerskab«: per property bfe, url (/app/ejendom/<BFE>), address (the property's own), municipality, kind, use, area, land area, year built, share in per cent, owned since, co-owners (count), purchase (date, price, mode) and the latest public valuation; former properties with date, price and mode; count and valuation_sum. A CVR person's privately owned properties according to Ejerfortegnelsen (the Danish register of owners, via Datafordeleren, CC BY 4.0) – the properties the person owns personally, not through companies – and former ones, exactly as the person page shows them under »Ejerskab«: address of the PROPERTY, kind, use, area, share, owned since, purchase price and the latest public valuation, each with its page /app/ejendom/<BFE>. Shown only when the owner in Ejerfortegnelsen matches the CVR person exactly on full name and CPR address (an exact, unique match – a person who has moved since or whose name is written differently is not linked: linked false says only that, never that the person owns nothing). Never for a person with a protected address or an upheld objection. Never call a property the person's home or address. Through an API or MCP key it needs 2-step verification on the key owner's account (error two_step_required, no credits charged). Takes the person id – never a name (private owners by name: search_private_owners). Pro and Team only. {shown: false} for a person who is not shown (nothing is charged).
          */
         get: operations["get_person_private_properties"];
         put?: never;
@@ -973,7 +1477,7 @@ export interface paths {
         };
         /**
          * Search private property owners by name
-         * @description Private owners of Danish properties found by name in Ejerfortegnelsen – hits: id (for get_private_owner), name, current and former (number of properties), person_id (when linked to a CVR person – then use get_person_private_properties) and property_addresses (up to two of the properties' own addresses). Private owners in Ejerfortegnelsen found by name, as the portal's search dialog finds them (»Private ejere«): at least two words, one of three letters or more, each word the beginning of a word of the registered name. A hit is the owner's name, how many properties the owner owns now (current) and has owned (former), person_id when the owner is linked exactly to a CVR person, and up to two of the PROPERTIES' own addresses (current first) – never presented as where the person lives. Never persons with a protected address, an upheld objection or a suppressed name; never a complete list. Pro and Team only; at most 60 name searches an hour per user (error rate), and every search is logged with a hash of the query (never the text), kept 12 months.
+         * @description Private owners of Danish properties found by name in Ejerfortegnelsen – hits: id (for get_private_owner), name, current and former (number of properties), person_id (when linked to a CVR person – then use get_person_private_properties) and property_addresses (up to two of the properties' own addresses). Private owners in Ejerfortegnelsen found by name, as the portal's search dialog finds them (»Private ejere«): at least two words, one of three letters or more, each word the beginning of a word of the registered name. A hit is the owner's name, how many properties the owner owns now (current) and has owned (former), person_id when the owner is linked exactly to a CVR person, and up to two of the PROPERTIES' own addresses (current first) – never presented as where the person lives. Never persons with a protected address, an upheld objection or a suppressed name; never a complete list. Pro and Team only; at most 60 name searches an hour and 150 a day per user, and 20 an hour and 100 a day per API key, 20 a day in an account's first 14 days (error rate, with the limit that was reached), and every search is logged with a hash of the query (never the text), kept 12 months. Through an API or MCP key it needs 2-step verification on the key owner's account (error two_step_required, no credits charged).
          */
         get: operations["search_private_owners"];
         put?: never;
@@ -993,9 +1497,29 @@ export interface paths {
         };
         /**
          * Private owner: properties
-         * @description One private owner's properties in Ejerfortegnelsen (id from search_private_owners), as the portal's owner page shows them: the same fields as get_person_private_properties (the properties' own addresses, kind, use, area, share, owned since, purchase and the latest valuation; former ones). An owner linked to a CVR person answers with that person's properties and person_id. Never a person with a protected address, an upheld objection or a suppressed name ({shown: false}, nothing charged). Pro and Team only.
+         * @description One private owner's properties in Ejerfortegnelsen (id from search_private_owners), as the portal's owner page shows them: the same fields as get_person_private_properties (the properties' own addresses, kind, use, area, share, owned since, purchase and the latest valuation; former ones). An owner linked to a CVR person answers with that person's properties and person_id. Never a person with a protected address, an upheld objection or a suppressed name ({shown: false}, nothing charged). Pro and Team only; through an API or MCP key it needs 2-step verification on the key owner's account (error two_step_required, no credits charged).
          */
         get: operations["get_private_owner"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contact-lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Find a company by phone number or e-mail
+         * @description »Who is calling?« – the companies that have a phone number or an e-mail address registered in CVR. Give query: a phone number (e.g. "+45 33 12 34 56" or "33123456") or a whole e-mail address (e.g. "info@firma.dk"). Answers kind (phone or email), query (the number or address as matched), count (all companies with it), shared (true when more than one company has it – a group, an accountant's or an office-hotel number), hits (at most limit, default 10) – each with cvr, name, status, active, company_form, municipality, advertising_protected, current (the company's value in CVR today), valid_from and valid_to (CVR's period for an earlier value), source (cvr, or website for a shared number or mailbox the company shows on its own website, when CVR has none for that company) and url – current values first, then active companies, then the most recent. A number may have been reassigned since a company stopped using it, so an earlier value says only who had it then. Looks up the phone numbers and e-mail addresses that companies have registered OPENLY in CVR – the current value and earlier ones with CVR's dates – never values CVR marks as secret and never the mandatory digital-post address. A Danish phone number is matched on all 8 digits (+45, 0045, spaces and dashes are ignored; a foreign number keeps its country code); an e-mail address on the whole address, case ignored – never on part of a number or on a domain alone. Companies only: sole proprietorships, other personally owned businesses (PMV, I/S, estates) and associations are never stored with contact details and never found. At most 60 look-ups an hour per user; each is logged with a keyed hash of the value and the number of hits, never the value itself, and deleted after 12 months. advertising_protected is CVR's »reklamebeskyttet«: the company has declined direct marketing (Danish Marketing Practices Act) – respect it if you contact the company. Source: CVR and the companies' own websites. Empty hits when no company has the value.
+         */
+        get: operations["find_company_by_contact"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1162,7 +1686,7 @@ export interface paths {
         };
         /**
          * Bankruptcies and closures
-         * @description Danish bankruptcies (konkurser), compulsory dissolutions, reconstructions and liquidations in a period, optionally by sector, municipality and minimum employees, largest companies first, with totals by kind and the coverage of the sources (Statstidende since October 2026; CVR's status history).
+         * @description Danish bankruptcies (konkurser), compulsory dissolutions, reconstructions and liquidations in a period, optionally by sector, municipality and minimum employees, largest companies first, with totals by kind and the coverage of the sources (Statstidende since October 2026; CVR's status history). Personally owned businesses are counted in the totals but never listed; listed is the number of companies that can be paged through.
          */
         get: operations["get_bankruptcies"];
         put?: never;
@@ -1233,6 +1757,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/kyc-screen": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * KYC screening of a list of companies
+         * @description The KYC check of up to 100 companies in one call – for a customer or supplier list. Per company the summary of the same check as get_company_kyc and a saved check in the portal: overall (hit – a confirmed sanctions hit; attention – a possible namesake on a sanctions list, insolvency today, a missing annual report or insolvency in the group; clear – none of these), sanctions (confirmed, possible, clean or pending), the numbers of confirmed and possible matches, insolvency (now, history or none), the LEI's state and the number of open late filings, with a link to the company's full check. found is false for a CVR number delemin does not know. Facts only – no score and never a claim: open the full check (get_company_kyc) before concluding anything. Priced per company screened. Paid plans only.
+         */
+        get: operations["screen_kyc"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/peers": {
         parameters: {
             query?: never;
@@ -1282,7 +1826,7 @@ export interface paths {
         };
         /**
          * Companies by municipality
-         * @description The 98 Danish municipalities with the number of active limited-liability companies, those founded in the last 12 months, companies with recent accounts, total gross profit, employees and median growth in gross profit – for all companies or one sector or vertical, as on delemin's map of Denmark. Paid plans also get funding rounds in the last 12 months, capital raised and latest valuations. Companies are placed by the municipality of their address in the CVR; no addresses are returned.
+         * @description The 98 Danish municipalities with the number of active limited-liability companies, those founded in the last 12 months, companies with recent accounts, total gross profit, employees and median growth in gross profit – for all companies or one sector or vertical, as on delemin's map of Denmark. Paid plans also get funding rounds in the last 12 months, capital raised and latest valuations. Companies are placed by the municipality of their address in the CVR; no addresses are returned. Name one or more with `municipality` to get only their rows.
          */
         get: operations["get_municipalities"];
         put?: never;
@@ -1522,7 +2066,7 @@ export interface paths {
         };
         /**
          * Sector benchmark
-         * @description The distribution of key figures and ratios in one sector (sector_quantiles) and across all companies (all_quantiles): for each of roe (return on equity), growth (gross-profit growth), solvency, cash_share (cash over total assets), ebit_margin and gross_profit, n companies and q – the 5th to the 95th percentile in steps of 5 (q[4] is the 25th, q[9] the median, q[14] the 75th). Ratios as fractions, amounts in DKK. 'Alle' gives all companies. For one company's own place in its industry use get_company_benchmark.
+         * @description The distribution of key figures and ratios in one sector (sector_quantiles) and across all companies (all_quantiles): for each of roe (return on equity), growth (gross-profit growth), solvency, cash_share (cash over total assets), ebit_margin and gross_profit, n companies, the positions by name (p5, p10, p25, median, p75, p90, p95) and q – the 5th to the 95th percentile in steps of 5 (q[4] is the 25th, q[9] the median, q[14] the 75th). basis says which statements the distribution is of (each company's latest annual report within 30 months, refreshed nightly). Ratios as fractions, amounts in DKK. 'Alle' gives all companies. For one company's own place in its industry use get_company_benchmark.
          */
         get: operations["get_sector_benchmark"];
         put?: never;
@@ -1542,7 +2086,7 @@ export interface paths {
         };
         /**
          * Indicative value range
-         * @description An indicative equity value range for a company described by sector and figures (revenue, EBITDA, EBIT or net profit, DKK), from listed sector multiples with a size and liquidity discount, Danish market rounds (post-money over revenue, delemin data) and a DCF; each method's weight is its share of mid (the weights sum to 1). Not a valuation. Gross profit and net debt may be given too: Gross profit is used as the basis when revenue is not known – it is the top line of most Danish annual reports. EV/gross profit = the sector's EV/revenue divided by gross profit's share of revenue, measured nightly in delemin's own data: the latest certain annual report of active companies that report both revenue (at least DKK 1m) and gross profit, per sector (at least 30 companies, otherwise every sector). The share's spread (25th–75th percentile) gives the method its own range. Danish market rounds use their own median of post-money over gross profit, and for companies without a positive operating result the rounds weigh more. When the estimate rests mainly on gross profit the range is at least ±30 % and up to ±45 %. Equity value is enterprise value less net debt (negative net debt = net cash added). Companies that report revenue are mostly class C and D – the share describes them, not every company. Each method then carries its own low–high, and the answer gives enterprise_value and gross_profit_share. Give cvr instead of the figures to have them filled from the company's latest annual report (Pro and Team).
+         * @description An indicative equity value range for a company described by sector and figures (revenue, EBITDA, EBIT or net profit, DKK), from listed sector multiples with a size and liquidity discount, Danish market rounds (post-money over revenue, delemin data) and a DCF; each method's weight is its share of mid (the weights sum to 1). Growth moves the listed multiples by up to ±25 % (each percentage point above or below 5 % by about 0.6 %) and is where the DCF's growth starts. Not a valuation. Gross profit and net debt may be given too: Gross profit is used as the basis when revenue is not known – it is the top line of most Danish annual reports. EV/gross profit = the sector's EV/revenue divided by gross profit's share of revenue, measured nightly in delemin's own data: the latest certain annual report of active companies that report both revenue (at least DKK 1m) and gross profit, per sector (at least 30 companies, otherwise every sector). The share's spread (25th–75th percentile) gives the method its own range. Danish market rounds use their own median of post-money over gross profit, and for companies without a positive operating result the rounds weigh more. When the estimate rests mainly on gross profit the range is at least ±30 % and up to ±45 %. Equity value is enterprise value less net debt (negative net debt = net cash added). Companies that report revenue are mostly class C and D – the share describes them, not every company. Each method then carries its own low–high, and the answer gives enterprise_value and gross_profit_share. Give cvr instead of the figures to have them filled from the company's latest annual report (Pro and Team).
          */
         get: operations["estimate_value"];
         put?: never;
@@ -1623,7 +2167,7 @@ export interface paths {
         };
         /**
          * Screen companies
-         * @description Screen all Danish companies with filed accounts by sector, vertical, model, reporting class and financial ranges – and, with purpose_query, by what the companies do in your own words. Returns total matches and one page of rows.
+         * @description Screen all Danish companies with filed accounts by sector, vertical, model, reporting class and financial ranges – and, with purpose_query, by what the companies do in your own words. Returns total matches and one page of rows. A filter marked »Pro and Team« is not applied on a free key: filters_not_applied names it, and total and rows are without it.
          */
         get: operations["screen_companies"];
         put?: never;
@@ -1684,7 +2228,7 @@ export interface paths {
         };
         /**
          * Salary per employee (Lønscreener)
-         * @description Staff costs per employee from Danish annual reports – the best-paying companies, or averages and medians per municipality, industry or sector. view companies (default): cvr, name, municipality_code, industry_code, industry_text, sectors, employees (average headcount), staff_costs, salary_per_employee (DKK a year), period_end, class and url, sorted by salary (or employees, staff_costs) – filter by municipality (official code), industry (CVR main industry code or its first 2–6 digits), sector, employees_min (at least 5), salary_min and query (one company by its CVR number or name); summary gives count, median, p25, p75, mean and weighted_mean (all staff costs ÷ all employees) of the filtered companies. view municipalities, industries or sectors: one row per group with at least 5 companies (key, companies, employees, median, p25, p75, mean, weighted_mean), highest median first. Staff costs per employee = the staff costs in the company's latest annual report (wages, pensions and social security) divided by the average number of employees in the same report. Only class B, C and D reports in DKK, not marked uncertain, ending within the last 30 months, of active companies that are not personally owned; at least 5 employees on average; results under 100,000 kr. or over 3,000,000 kr. a year are left out as implausible (typically a headcount or an amount in the wrong unit, or staff hired through a group company). Part-time staff count as whole persons, so the figure is not a gross salary and is low in trades with much part-time work. Groups (municipalities, industries, sectors) need at least 5 companies; median, p25/p75, the plain mean of the companies and the weighted mean (all staff costs ÷ all employees). Rebuilt nightly. Source: annual reports filed with the Danish Business Authority.
+         * @description Staff costs per employee from Danish annual reports – the best-paying companies, or averages and medians per municipality, industry or sector. view companies (default): cvr, name, municipality_code, industry_code, industry_text, sectors, employees (average headcount), staff_costs, salary_per_employee (DKK a year), period_end, class and url, sorted by salary (or employees, staff_costs) – filter by municipality (official code), industry (CVR main industry code or its first 2–6 digits), sector, employees_min (default 1), salary_min and query (one company by its CVR number or name); summary gives count, median, p25, p75, mean and weighted_mean (all staff costs ÷ all employees) of the filtered companies. view municipalities, industries or sectors: one row per group with at least 5 companies (key, companies, employees, median, p25, p75, mean, weighted_mean), highest median first. Staff costs per employee = the staff costs in the company's latest annual report (wages, pensions and social security) divided by the average number of employees in the same report. Only class B, C and D reports in DKK, not marked uncertain, ending within the last 30 months, of active companies that are not personally owned; at least 1 employee on average (the minimum-employees filter raises it); results under 100,000 kr. or over 3,000,000 kr. a year – over 1,500,000 kr. for a group report – are left out as implausible (typically a headcount or an amount in the wrong unit, staff hired through a group company, or a group report whose headcount covers only part of the group). Part-time staff count as whole persons, so the figure is not a gross salary and is low in trades with much part-time work. Groups (municipalities, industries, sectors) need at least 5 companies; median, p25/p75, the plain mean of the companies and the weighted mean (all staff costs ÷ all employees). Rebuilt nightly. Source: annual reports filed with the Danish Business Authority.
          */
         get: operations["screen_salaries"];
         put?: never;
@@ -1884,7 +2428,7 @@ export interface paths {
         };
         /**
          * API usage
-         * @description Calls used this month by the current API key, by tool and by day. Free.
+         * @description Calls used this month by the current API key, by tool and by day, and the account's credits as Konto → Forbrug shows them (credits: plan, included_left, balance, available, allowance, used_this_month, used_by_key_this_month, renews_on, shared). monthly_limit is null on Pro and Team: there the credits decide. Free.
          */
         get: operations["get_usage"];
         put?: never;
@@ -1902,7 +2446,7 @@ export interface components {
         Error: {
             error: {
                 /** @enum {string} */
-                code: "invalid_argument" | "invalid_json" | "missing_key" | "invalid_key" | "pool_empty" | "cap_reached" | "not_found" | "method_not_allowed" | "rate_limited" | "quota_exceeded" | "daily_quota_exceeded" | "heavy_quota_exceeded" | "auth_unavailable" | "upstream_error" | "internal_error";
+                code: "invalid_argument" | "invalid_json" | "missing_key" | "invalid_key" | "pool_empty" | "cap_reached" | "trial_cap" | "not_found" | "method_not_allowed" | "rate_limited" | "quota_exceeded" | "daily_quota_exceeded" | "heavy_quota_exceeded" | "auth_unavailable" | "upstream_error" | "internal_error";
                 /** @description What went wrong and what to do – plain English. */
                 message: string;
             };
@@ -1998,23 +2542,139 @@ export interface components {
                     revenue_reported?: boolean;
                     uncertain?: boolean;
                     items?: {
+                        revenue?: number;
                         gross_profit?: number;
                         employee_expenses?: number;
+                        depreciation?: number;
                         ebit?: number;
+                        profit_before_tax?: number;
+                        tax?: number;
                         net_profit?: number;
+                        noncurrent_assets?: number;
+                        current_assets?: number;
+                        cash?: number;
                         total_assets?: number;
                         equity?: number;
-                        cash?: number;
+                        share_capital?: number;
+                        provisions?: number;
+                        longterm_liabilities?: number;
+                        shortterm_liabilities?: number;
                         employees?: number;
+                        intangible_assets?: number;
                         property_plant_equipment?: number;
+                        financial_noncurrent_assets?: number;
+                        inventories?: number;
                         receivables?: number;
                         trade_receivables?: number;
+                        securities?: number;
+                        prepayments?: number;
                         trade_payables?: number;
+                        payables_group?: number;
+                        dividend_proposed?: number;
+                        dividend_paid?: number;
+                        cf_operating?: number;
+                        cf_investing?: number;
+                        cf_financing?: number;
+                        investments_group?: number;
+                        investments_associates?: number;
+                        goodwill?: number;
+                        income_group?: number;
+                        income_associates?: number;
+                        income_group_associates?: number;
+                        gain_disposal_investments?: number;
+                        acquisitions_paid?: number;
+                        disposals_received?: number;
+                        acquisition_cost?: number;
+                        acquisition_goodwill?: number;
+                        acquisition_net_assets?: number;
+                        additions_investments_group?: number;
+                        additions_investments_associates?: number;
+                        disposals_investments_group?: number;
+                        disposals_investments_associates?: number;
                     };
                     document_url?: string;
                     audit?: unknown;
                     parent_items?: unknown;
                 }[];
+            };
+            meta: components["schemas"]["Meta"];
+        };
+        /** @description The answer of get_companies: data as in the example on the operation's reference page; fields may be added (never removed without notice). */
+        get_companies_response: {
+            data: {
+                companies?: {
+                    cvr?: string;
+                    name?: string;
+                    company_form?: string;
+                    status?: string;
+                    status_group?: string;
+                    active?: boolean;
+                    industry_code?: string;
+                    secondary_industries?: {
+                        code?: string;
+                        text?: string;
+                        rank?: number;
+                    }[];
+                    former_names?: {
+                        name?: string;
+                        from?: string;
+                        to?: string;
+                    }[];
+                    sections?: unknown[];
+                }[];
+                not_found?: string[];
+                count?: number;
+            };
+            meta: components["schemas"]["Meta"];
+        };
+        /** @description The answer of get_production_unit: data as in the example on the operation's reference page; fields may be added (never removed without notice). */
+        get_production_unit_response: {
+            data: {
+                p_number?: string;
+                name?: string;
+                status?: string;
+                address?: {
+                    street?: string;
+                    postcode?: string;
+                    city?: string;
+                    municipality?: string;
+                };
+                industry_code?: string;
+                industry_text?: string;
+                employees?: number;
+                employees_band?: string;
+                company?: {
+                    cvr?: string;
+                    name?: string;
+                    status?: string;
+                    active?: boolean;
+                    company_form?: string;
+                    personal?: boolean;
+                    p_unit_count?: number;
+                    url?: string;
+                };
+                source?: string;
+            };
+            meta: components["schemas"]["Meta"];
+        };
+        /** @description The answer of get_company_by_lei: data as in the example on the operation's reference page; fields may be added (never removed without notice). */
+        get_company_by_lei_response: {
+            data: {
+                matched_lei?: {
+                    lei?: string;
+                    legal_name?: string;
+                    registration_status?: string;
+                    entity_status?: string;
+                    primary?: boolean;
+                };
+                cvr?: string;
+                name?: string;
+                company_form?: string;
+                status?: string;
+                status_group?: string;
+                active?: boolean;
+                industry_code?: string;
+                sections?: unknown[];
             };
             meta: components["schemas"]["Meta"];
         };
@@ -2031,18 +2691,55 @@ export interface components {
                     revenue_reported?: boolean;
                     uncertain?: boolean;
                     items?: {
+                        revenue?: number;
                         gross_profit?: number;
                         employee_expenses?: number;
+                        depreciation?: number;
                         ebit?: number;
+                        profit_before_tax?: number;
+                        tax?: number;
                         net_profit?: number;
+                        noncurrent_assets?: number;
+                        current_assets?: number;
+                        cash?: number;
                         total_assets?: number;
                         equity?: number;
-                        cash?: number;
+                        share_capital?: number;
+                        provisions?: number;
+                        longterm_liabilities?: number;
+                        shortterm_liabilities?: number;
                         employees?: number;
+                        intangible_assets?: number;
                         property_plant_equipment?: number;
+                        financial_noncurrent_assets?: number;
+                        inventories?: number;
                         receivables?: number;
                         trade_receivables?: number;
+                        securities?: number;
+                        prepayments?: number;
                         trade_payables?: number;
+                        payables_group?: number;
+                        dividend_proposed?: number;
+                        dividend_paid?: number;
+                        cf_operating?: number;
+                        cf_investing?: number;
+                        cf_financing?: number;
+                        investments_group?: number;
+                        investments_associates?: number;
+                        goodwill?: number;
+                        income_group?: number;
+                        income_associates?: number;
+                        income_group_associates?: number;
+                        gain_disposal_investments?: number;
+                        acquisitions_paid?: number;
+                        disposals_received?: number;
+                        acquisition_cost?: number;
+                        acquisition_goodwill?: number;
+                        acquisition_net_assets?: number;
+                        additions_investments_group?: number;
+                        additions_investments_associates?: number;
+                        disposals_investments_group?: number;
+                        disposals_investments_associates?: number;
                     };
                     ebitda?: number;
                     top_line?: number;
@@ -2056,6 +2753,11 @@ export interface components {
                     previous_year?: string;
                     growth_pct?: {
                         gross_profit?: number;
+                        revenue?: number;
+                        top_line?: number;
+                        ebit?: number;
+                        equity?: number;
+                        employees?: number;
                         total_assets?: number;
                         cash?: number;
                     };
@@ -2071,6 +2773,12 @@ export interface components {
                             to_year?: string;
                             statements?: number;
                             years_of_growth?: number;
+                            top_line_kind?: string;
+                        };
+                        gross_profit_3y?: {
+                            pct?: number;
+                            from_year?: string;
+                            to_year?: string;
                         };
                     };
                     margin_pct?: {
@@ -2096,6 +2804,7 @@ export interface components {
                         year?: string;
                         vs?: string;
                         gross_profit_growth_pct?: number;
+                        top_line_growth_pct?: number;
                         equity_change?: number;
                     }[];
                 };
@@ -2228,7 +2937,7 @@ export interface components {
                     totals?: {
                         awards?: number;
                         buyers?: number;
-                        buyers_cvr?: string;
+                        buyers_cvr?: number;
                         own_awards?: number;
                         shared_awards?: number;
                         own_dkk?: number;
@@ -2764,6 +3473,16 @@ export interface components {
                     };
                     address_changes?: number;
                     address_history_held?: boolean;
+                    people?: {
+                        board?: {
+                            joined?: number;
+                            left?: number;
+                        };
+                        executives?: {
+                            joined?: number;
+                            left?: number;
+                        };
+                    };
                 };
                 late?: {
                     open?: unknown[];
@@ -2967,6 +3686,47 @@ export interface components {
             };
             meta: components["schemas"]["Meta"];
         };
+        /** @description The answer of get_company_flood_risk: data as in the example on the operation's reference page; fields may be added (never removed without notice). */
+        get_company_flood_risk_response: {
+            data: {
+                cvr?: string;
+                source?: string;
+                licence?: string;
+                licence_url?: string;
+                changes?: string;
+                flood_risk?: {
+                    count?: number;
+                    flood?: number;
+                    erosion?: number;
+                    by_cause?: {
+                        rain?: number;
+                    };
+                    owned?: number;
+                    matched_by?: string;
+                    checked_at?: string;
+                    source?: string;
+                    licence?: string;
+                    licence_url?: string;
+                    items?: {
+                        bfe?: string;
+                        address?: string;
+                        municipality_code?: string;
+                        causes?: string[];
+                        areas?: {
+                            kind?: string;
+                            causes?: string[];
+                            remark?: string;
+                            municipality_code?: string;
+                            plan_nr?: string;
+                            adopted_on?: string;
+                            in_force_on?: string;
+                            url?: string;
+                        }[];
+                    }[];
+                };
+            };
+            meta: components["schemas"]["Meta"];
+        };
         /** @description The answer of get_property_plan: data as in the example on the operation's reference page; fields may be added (never removed without notice). */
         get_property_plan_response: {
             data: {
@@ -3000,10 +3760,271 @@ export interface components {
             };
             meta: components["schemas"]["Meta"];
         };
+        /** @description The answer of get_company_patents: data as in the example on the operation's reference page; fields may be added (never removed without notice). */
+        get_company_patents_response: {
+            data: {
+                cvr?: string;
+                source?: string;
+                attribution?: {
+                    text?: string;
+                    url?: string;
+                };
+                patents?: {
+                    families?: number;
+                    publications?: number;
+                    granted_families?: number;
+                    last_published?: string;
+                    cpc_top?: {
+                        subclass?: string;
+                        families?: number;
+                    }[];
+                    items?: {
+                        family_id?: string;
+                        title?: string;
+                        title_lang?: string;
+                        priority_date?: string;
+                        first_published?: string;
+                        last_published?: string;
+                        granted?: boolean;
+                        cpc?: string[];
+                        publications?: {
+                            pub_id?: string;
+                            country?: string;
+                            kind?: string;
+                            published?: string;
+                            filed?: string;
+                            granted?: boolean;
+                            url?: string;
+                        }[];
+                    }[];
+                    note?: string;
+                    source?: string;
+                    attribution?: {
+                        text?: string;
+                        url?: string;
+                    };
+                    matching?: number;
+                    matching_by_year?: {
+                        year?: number;
+                        families?: number;
+                        granted?: number;
+                    }[];
+                    status_counts?: {
+                        all?: number;
+                        granted?: number;
+                        applied?: number;
+                    };
+                };
+                paging?: {
+                    "patents.items"?: {
+                        total?: number;
+                        offset?: number;
+                        returned?: number;
+                        next_offset?: unknown;
+                    };
+                };
+            };
+            meta: components["schemas"]["Meta"];
+        };
+        /** @description The answer of get_company_eu_lobby: data as in the example on the operation's reference page; fields may be added (never removed without notice). */
+        get_company_eu_lobby_response: {
+            data: {
+                cvr?: string;
+                eu_lobby?: {
+                    count?: number;
+                    checked_at?: string;
+                    export_date?: string;
+                    items?: {
+                        id?: string;
+                        name?: string;
+                        category?: string;
+                        entity_form?: string;
+                        interest_represented?: string;
+                        website?: string;
+                        head_country?: string;
+                        eu_office_country?: string;
+                        city?: string;
+                        registered_on?: string;
+                        updated_on?: string;
+                        goals?: string;
+                        proposals?: string;
+                        interests?: string[];
+                        levels?: string[];
+                        persons?: number;
+                        fte?: number;
+                        ep_accredited?: number;
+                        financial_year?: {
+                            start?: string;
+                            end?: string;
+                        };
+                        lobbying_costs_eur?: {
+                            min?: number;
+                            max?: number;
+                        };
+                        matched_by?: string;
+                        url?: string;
+                    }[];
+                };
+                source?: string;
+                source_url?: string;
+                licence?: string;
+                licence_url?: string;
+                credit?: string;
+                changes?: string;
+                method?: string;
+            };
+            meta: components["schemas"]["Meta"];
+        };
+        /** @description The answer of get_company_insider_trades: data as in the example on the operation's reference page; fields may be added (never removed without notice). */
+        get_company_insider_trades_response: {
+            data: {
+                cvr?: string;
+                insider_trades?: {
+                    count?: number;
+                    filings?: number;
+                    unparsed_filings?: number;
+                    latest?: string;
+                    last_12m?: {
+                        buys?: number;
+                        sells?: number;
+                        buy_amount_dkk?: number;
+                        persons?: number;
+                    };
+                    items?: {
+                        submission_id?: string;
+                        published_at?: string;
+                        holder?: {
+                            name?: string;
+                            kind?: string;
+                            cvr?: string;
+                        };
+                        position?: string;
+                        instrument?: string;
+                        isin?: string;
+                        nature?: string;
+                        kind?: string;
+                        date?: string;
+                        volume?: number;
+                        price?: number;
+                        currency?: string;
+                        amount?: number;
+                        place?: string;
+                        url?: string;
+                        source_url?: string;
+                    }[];
+                };
+                source?: string;
+                note?: string;
+                method?: string;
+            };
+            meta: components["schemas"]["Meta"];
+        };
+        /** @description The answer of get_company_major_holdings: data as in the example on the operation's reference page; fields may be added (never removed without notice). */
+        get_company_major_holdings_response: {
+            data: {
+                cvr?: string;
+                major_holdings?: {
+                    count?: number;
+                    parsed?: number;
+                    latest?: string;
+                    holders?: {
+                        holder?: {
+                            name?: string;
+                            kind?: string;
+                        };
+                        voting_pct?: number;
+                        capital_pct?: number;
+                        direction?: string;
+                        threshold?: number;
+                        published_at?: string;
+                        submission_id?: string;
+                    }[];
+                    items?: {
+                        submission_id?: string;
+                        published_at?: string;
+                        headline?: string;
+                        url?: string;
+                        source_url?: string;
+                        holdings?: {
+                            holder?: {
+                                name?: string;
+                                kind?: string;
+                            };
+                            voting_pct?: number;
+                            capital_pct?: number;
+                            direction?: string;
+                            threshold?: number;
+                        }[];
+                    }[];
+                };
+                source?: string;
+                note?: string;
+                method?: string;
+            };
+            meta: components["schemas"]["Meta"];
+        };
+        /** @description The answer of get_company_environmental_regulation: data as in the example on the operation's reference page; fields may be added (never removed without notice). */
+        get_company_environmental_regulation_response: {
+            data: {
+                cvr?: string;
+                environmental_regulation?: {
+                    count?: number;
+                    ie?: number;
+                    risk?: number;
+                    risk_upper?: number;
+                    authorities?: string[];
+                    checked_at?: string;
+                    items?: {
+                        p_unit?: string;
+                        unit_name?: string;
+                        address?: string;
+                        group?: string;
+                        ie?: boolean;
+                        category?: string;
+                        risk?: boolean;
+                        risk_class?: string;
+                        risk_tier?: string;
+                        activity?: string;
+                        activity_code?: string;
+                        authority?: string;
+                    }[];
+                };
+                source?: string;
+                source_url?: string;
+                method?: string;
+            };
+            meta: components["schemas"]["Meta"];
+        };
         /** @description The answer of get_company_food_inspections: data as in the example on the operation's reference page; fields may be added (never removed without notice). */
         get_company_food_inspections_response: {
             data: {
                 cvr?: string;
+                applies?: boolean;
+                totals?: {
+                    establishments?: number;
+                    results?: number;
+                    by_result?: {
+                        1?: number;
+                        2?: number;
+                        3?: number;
+                        4?: number;
+                    };
+                    result_1_pct?: number;
+                    latest?: {
+                        result?: number;
+                        date?: string;
+                        name?: string;
+                        city?: string;
+                        same_day?: number;
+                    };
+                    latest_by_result?: {
+                        1?: number;
+                        2?: number;
+                        3?: number;
+                        4?: number;
+                    };
+                    note?: string;
+                };
                 establishments?: {
                     id?: string;
                     name?: string;
@@ -3018,6 +4039,12 @@ export interface components {
                     loaded_at?: string;
                 }[];
                 results?: {
+                    1?: string;
+                    2?: string;
+                    3?: string;
+                    4?: string;
+                };
+                results_da?: {
                     1?: string;
                     2?: string;
                     3?: string;
@@ -3091,6 +4118,16 @@ export interface components {
                 }[];
                 sold?: unknown[];
                 owners?: unknown[];
+                bought_companies?: {
+                    companies?: number;
+                    still_owned?: number;
+                    still_owned_directly?: number;
+                    still_owned_through_subsidiaries?: number;
+                    ceased?: number;
+                    sold_on?: number;
+                    no_longer_in_owner_register?: number;
+                    since?: string;
+                };
                 method?: string;
             };
             meta: components["schemas"]["Meta"];
@@ -3313,6 +4350,192 @@ export interface components {
             };
             meta: components["schemas"]["Meta"];
         };
+        /** @description The answer of get_company_contacts: data as in the example on the operation's reference page; fields may be added (never removed without notice). */
+        get_company_contacts_response: {
+            data: {
+                cvr?: string;
+                contacts?: {
+                    cvr?: string;
+                    generic?: {
+                        channel?: string;
+                        value?: string;
+                        label?: unknown;
+                        url?: string;
+                        first_seen?: string;
+                        seen?: string;
+                    }[];
+                    named?: {
+                        unit_number?: string;
+                        name?: string;
+                        roles?: string[];
+                        email?: string;
+                        phone?: string;
+                        url?: string;
+                        seen?: string;
+                    }[];
+                    named_count?: number;
+                    locked?: boolean;
+                    domain?: string;
+                    checked_at?: string;
+                };
+                method?: string;
+                source?: string;
+            };
+            meta: components["schemas"]["Meta"];
+        };
+        /** @description The answer of get_possible_buyers: data as in the example on the operation's reference page; fields may be added (never removed without notice). */
+        get_possible_buyers_response: {
+            data: {
+                cvr?: string;
+                target?: string;
+                built_at?: string;
+                counts?: {
+                    buyers?: number;
+                    bought_before?: number;
+                    same_industry?: number;
+                };
+                kinds?: {
+                    strategic?: number;
+                    financial?: number;
+                    peer?: number;
+                    too_small?: {
+                        strategic?: number;
+                    };
+                };
+                implied?: {
+                    value?: number;
+                    source?: string;
+                    equity?: number;
+                    period_end?: string;
+                };
+                buyers?: {
+                    cvr?: string;
+                    name?: string;
+                    kind?: string;
+                    rank?: number;
+                    score?: number;
+                    municipality?: string;
+                    employees?: number;
+                    reasons?: {
+                        kind?: string;
+                        industry?: {
+                            code?: string;
+                            match?: string;
+                        };
+                        track?: {
+                            control?: number;
+                            control_latest?: string;
+                        };
+                        capacity?: {
+                            equity?: number;
+                            period_end?: string;
+                            ratio?: number;
+                            need?: number;
+                        };
+                    };
+                    figures?: {
+                        period_end?: string;
+                        gross_profit?: number;
+                        ebit?: number;
+                        net_profit?: number;
+                        equity?: number;
+                        acquisitions?: number;
+                        acquisition_latest?: string;
+                    };
+                    url?: string;
+                }[];
+                access?: string;
+                listed_buyers?: {
+                    cvr?: string;
+                    name?: string;
+                    month?: string;
+                    amount_dkk?: number;
+                    source?: string;
+                }[];
+                method?: string;
+            };
+            meta: components["schemas"]["Meta"];
+        };
+        /** @description The answer of get_credit_profile: data as in the example on the operation's reference page; fields may be added (never removed without notice). */
+        get_credit_profile_response: {
+            data: {
+                cvr?: string;
+                credit_profile?: {
+                    title?: string;
+                    code?: string;
+                    summary?: {
+                        title?: string;
+                        tiles?: {
+                            label?: string;
+                            value?: string;
+                            sub?: string;
+                        }[];
+                        findings?: string[];
+                        keyTable?: {
+                            no?: string;
+                            title?: string;
+                            head?: string[];
+                            rows?: {
+                                cells?: string[];
+                            }[];
+                        };
+                    };
+                    sections?: {
+                        no?: string;
+                        title?: string;
+                        lead?: string;
+                        blocks?: {
+                            k?: string;
+                            no?: string;
+                            text?: string;
+                        }[];
+                    }[];
+                };
+                use_note?: string;
+            };
+            meta: components["schemas"]["Meta"];
+        };
+        /** @description The answer of get_company_forced_auctions: data as in the example on the operation's reference page; fields may be added (never removed without notice). */
+        get_company_forced_auctions_response: {
+            data: {
+                cvr?: string;
+                count?: number;
+                upcoming?: number;
+                items?: {
+                    message_number?: string;
+                    published_on?: string;
+                    auction_date?: string;
+                    auction_time?: string;
+                    auction_place?: string;
+                    status?: string;
+                    court?: string;
+                    case_number?: string;
+                    property?: {
+                        bfe?: string;
+                        kind?: string;
+                        address?: string;
+                        cadastre?: string;
+                        url?: string;
+                    };
+                    owner?: {
+                        cvr?: string;
+                        name?: string;
+                        link?: string;
+                    };
+                    value_dkk?: number;
+                    land_value_dkk?: number;
+                    valuation_date?: string;
+                    source_url?: string;
+                }[];
+                source?: {
+                    name?: string;
+                    url?: string;
+                };
+                coverage_from?: string;
+                method?: string;
+            };
+            meta: components["schemas"]["Meta"];
+        };
         /** @description The answer of get_company_momentum: data as in the example on the operation's reference page; fields may be added (never removed without notice). */
         get_company_momentum_response: {
             data: {
@@ -3392,6 +4615,422 @@ export interface components {
             };
             meta: components["schemas"]["Meta"];
         };
+        /** @description The answer of get_my_lists: data as in the example on the operation's reference page; fields may be added (never removed without notice). */
+        get_my_lists_response: {
+            data: {
+                lists?: {
+                    id?: string;
+                    name?: string;
+                    kind?: string;
+                    companies?: number;
+                    shared?: boolean;
+                    created_at?: string;
+                    updated_at?: string;
+                }[];
+                team_lists?: unknown[];
+                caps?: {
+                    plan?: string;
+                    lists?: number;
+                };
+            };
+            meta: components["schemas"]["Meta"];
+        };
+        /** @description The answer of get_list_members: data as in the example on the operation's reference page; fields may be added (never removed without notice). */
+        get_list_members_response: {
+            data: {
+                id?: string;
+                name?: string;
+                kind?: string;
+                companies?: number;
+                shared?: boolean;
+                total?: number;
+                limit?: number;
+                offset?: number;
+                members?: {
+                    cvr?: string;
+                    name?: string;
+                    status?: string;
+                }[];
+            };
+            meta: components["schemas"]["Meta"];
+        };
+        /** @description The answer of get_portfolio: data as in the example on the operation's reference page; fields may be added (never removed without notice). */
+        get_portfolio_response: {
+            data: {
+                total?: number;
+                invested_total?: number;
+                groups?: {
+                    id?: string;
+                    name?: string;
+                    cvrs?: string[];
+                }[];
+                companies?: {
+                    cvr?: string;
+                    name?: string;
+                    status?: string;
+                    stake_pct?: number;
+                    invested?: number;
+                    note?: string;
+                    followed_at?: string;
+                    groups?: string[];
+                    notes?: number;
+                }[];
+            };
+            meta: components["schemas"]["Meta"];
+        };
+        /** @description The answer of get_my_notes: data as in the example on the operation's reference page; fields may be added (never removed without notice). */
+        get_my_notes_response: {
+            data: {
+                notes?: {
+                    id?: string;
+                    cvr?: string;
+                    name?: string;
+                    status?: string;
+                    text?: string;
+                    written_at?: string;
+                }[];
+                total?: number;
+                companies?: number;
+                limit?: number;
+                offset?: number;
+            };
+            meta: components["schemas"]["Meta"];
+        };
+        /** @description The answer of list_segments: data as in the example on the operation's reference page; fields may be added (never removed without notice). */
+        list_segments_response: {
+            data: {
+                locked?: boolean;
+                caps?: {
+                    segments?: number;
+                    members?: number;
+                };
+                segments?: {
+                    id?: string;
+                    name?: string;
+                    filters?: {
+                        sectors?: string[];
+                        gross_profit_min?: number;
+                        growth_min?: number;
+                    };
+                    shared?: boolean;
+                    mine?: boolean;
+                    owner?: unknown;
+                    from_list?: unknown;
+                    members?: number;
+                    total?: number;
+                    capped?: boolean;
+                    recomputed_at?: string;
+                    pending?: boolean;
+                    created_at?: string;
+                    updated_at?: string;
+                    followed?: boolean;
+                    week?: {
+                        entered?: number;
+                        exited?: number;
+                    };
+                    series?: {
+                        day?: string;
+                        members?: number;
+                        entered?: number;
+                        exited?: number;
+                    }[];
+                }[];
+            };
+            meta: components["schemas"]["Meta"];
+        };
+        /** @description The answer of create_segment: data as in the example on the operation's reference page; fields may be added (never removed without notice). */
+        create_segment_response: {
+            data: {
+                id?: string;
+                name?: string;
+                filters?: {
+                    sectors?: string[];
+                    gross_profit_min?: number;
+                    growth_min?: number;
+                };
+                shared?: boolean;
+                mine?: boolean;
+                owner?: unknown;
+                from_list?: unknown;
+                members?: number;
+                total?: number;
+                capped?: boolean;
+                recomputed_at?: string;
+                pending?: boolean;
+                created_at?: string;
+                updated_at?: string;
+                followed?: boolean;
+                week?: {
+                    entered?: number;
+                    exited?: number;
+                };
+                series?: {
+                    day?: string;
+                    members?: number;
+                    entered?: number;
+                    exited?: number;
+                }[];
+            };
+            meta: components["schemas"]["Meta"];
+        };
+        /** @description The answer of get_segment_changes: data as in the example on the operation's reference page; fields may be added (never removed without notice). */
+        get_segment_changes_response: {
+            data: {
+                since?: string;
+                changes?: {
+                    segment_id?: string;
+                    segment?: string;
+                    cvr?: string;
+                    name?: string;
+                    kind?: string;
+                    at?: string;
+                    figures?: {
+                        key?: string;
+                        value?: number;
+                        prev?: number;
+                    }[];
+                }[];
+            };
+            meta: components["schemas"]["Meta"];
+        };
+        /** @description The answer of get_segment_members: data as in the example on the operation's reference page; fields may be added (never removed without notice). */
+        get_segment_members_response: {
+            data: {
+                id?: string;
+                name?: string;
+                filters?: {
+                    sectors?: string[];
+                    gross_profit_min?: number;
+                    growth_min?: number;
+                };
+                shared?: boolean;
+                mine?: boolean;
+                owner?: unknown;
+                from_list?: unknown;
+                members?: number;
+                total?: number;
+                capped?: boolean;
+                recomputed_at?: string;
+                pending?: boolean;
+                created_at?: string;
+                updated_at?: string;
+                followed?: boolean;
+                week?: {
+                    entered?: number;
+                    exited?: number;
+                };
+                series?: {
+                    day?: string;
+                    members?: number;
+                    entered?: number;
+                    exited?: number;
+                }[];
+                items?: {
+                    cvr?: string;
+                    name?: string;
+                    since?: string;
+                }[];
+                changes?: {
+                    cvr?: string;
+                    name?: string;
+                    kind?: string;
+                    at?: string;
+                    status?: unknown;
+                }[];
+                paging?: {
+                    offset?: number;
+                    limit?: number;
+                    returned?: number;
+                };
+            };
+            meta: components["schemas"]["Meta"];
+        };
+        /** @description The answer of list_pipelines: data as in the example on the operation's reference page; fields may be added (never removed without notice). */
+        list_pipelines_response: {
+            data: {
+                locked?: boolean;
+                caps?: {
+                    pipelines?: number;
+                    cards?: number;
+                    stages?: number;
+                    team?: boolean;
+                };
+                pipelines?: {
+                    id?: string;
+                    name?: string;
+                    template?: string;
+                    shared?: boolean;
+                    mine?: boolean;
+                    owner?: unknown;
+                    created_at?: string;
+                    updated_at?: string;
+                    stages?: {
+                        id?: string;
+                        name?: string;
+                        outcome?: string;
+                        position?: number;
+                        probability?: number;
+                        rot_days?: unknown;
+                        count?: number;
+                    }[];
+                    cards?: number;
+                }[];
+            };
+            meta: components["schemas"]["Meta"];
+        };
+        /** @description The answer of get_pipeline: data as in the example on the operation's reference page; fields may be added (never removed without notice). */
+        get_pipeline_response: {
+            data: {
+                id?: string;
+                name?: string;
+                template?: string;
+                shared?: boolean;
+                mine?: boolean;
+                owner?: unknown;
+                created_at?: string;
+                updated_at?: string;
+                stages?: {
+                    id?: string;
+                    name?: string;
+                    outcome?: string;
+                    position?: number;
+                    probability?: number;
+                    rot_days?: unknown;
+                    count?: number;
+                }[];
+                cards?: number;
+                people?: unknown[];
+                items?: {
+                    id?: string;
+                    cvr?: string;
+                    name?: string;
+                    status?: string;
+                    stage_id?: string;
+                    assignee?: unknown;
+                    assignee_email?: unknown;
+                    next_step?: string;
+                    due_on?: string;
+                    position?: number;
+                    source?: string;
+                    added_at?: string;
+                    moved_at?: string;
+                    seen_at?: string;
+                    value_dkk?: number;
+                    probability?: number;
+                    contact?: {
+                        name?: unknown;
+                        role?: unknown;
+                        email?: unknown;
+                        phone?: unknown;
+                    };
+                    notes?: number;
+                    events?: {
+                        kind?: string;
+                        title?: string;
+                        date?: string;
+                        weight?: number;
+                    }[];
+                    hot?: boolean;
+                }[];
+                stage_stats?: {
+                    moves?: number;
+                    since?: string;
+                    rot_days_default?: number;
+                    stages?: {
+                        stage_id?: string;
+                        entered?: number;
+                        exited?: number;
+                        avg_days?: number;
+                        median_days?: number;
+                        now?: number;
+                        now_median_days?: number;
+                        stale?: number;
+                        rot_days?: number;
+                        converted?: number;
+                        conversion?: number;
+                    }[];
+                };
+            };
+            meta: components["schemas"]["Meta"];
+        };
+        /** @description The answer of move_pipeline_item: data as in the example on the operation's reference page; fields may be added (never removed without notice). */
+        move_pipeline_item_response: {
+            data: {
+                ok?: boolean;
+                card?: {
+                    id?: string;
+                    cvr?: string;
+                    name?: string;
+                    status?: string;
+                    stage_id?: string;
+                    assignee?: unknown;
+                    assignee_email?: unknown;
+                    next_step?: string;
+                    due_on?: string;
+                    position?: number;
+                    source?: string;
+                    added_at?: string;
+                    moved_at?: string;
+                    seen_at?: string;
+                    value_dkk?: number;
+                    probability?: number;
+                    contact?: {
+                        name?: unknown;
+                        role?: unknown;
+                        email?: unknown;
+                        phone?: unknown;
+                    };
+                    notes?: number;
+                    events?: {
+                        kind?: string;
+                        title?: string;
+                        date?: string;
+                        weight?: number;
+                    }[];
+                    hot?: boolean;
+                };
+            };
+            meta: components["schemas"]["Meta"];
+        };
+        /** @description The answer of set_pipeline_item: data as in the example on the operation's reference page; fields may be added (never removed without notice). */
+        set_pipeline_item_response: {
+            data: {
+                ok?: boolean;
+                card?: {
+                    id?: string;
+                    cvr?: string;
+                    name?: string;
+                    status?: string;
+                    stage_id?: string;
+                    assignee?: unknown;
+                    assignee_email?: unknown;
+                    next_step?: string;
+                    due_on?: string;
+                    position?: number;
+                    source?: string;
+                    added_at?: string;
+                    moved_at?: string;
+                    seen_at?: string;
+                    value_dkk?: number;
+                    probability?: number;
+                    contact?: {
+                        name?: unknown;
+                        role?: unknown;
+                        email?: unknown;
+                        phone?: unknown;
+                    };
+                    notes?: number;
+                    events?: {
+                        kind?: string;
+                        title?: string;
+                        date?: string;
+                        weight?: number;
+                    }[];
+                    hot?: boolean;
+                };
+            };
+            meta: components["schemas"]["Meta"];
+        };
         /** @description The answer of get_company_register: data as in the example on the operation's reference page; fields may be added (never removed without notice). */
         get_company_register_response: {
             data: {
@@ -3436,6 +5075,25 @@ export interface components {
         get_company_people_response: {
             data: {
                 cvr?: string;
+                counts?: {
+                    executives?: number;
+                    board?: number;
+                    board_deputies?: number;
+                    owners?: number;
+                    founders?: number;
+                    share_capital_changes?: number;
+                    changes_24m?: {
+                        since?: string;
+                        board?: {
+                            joined?: number;
+                            left?: number;
+                        };
+                        executives?: {
+                            joined?: number;
+                            left?: number;
+                        };
+                    };
+                };
                 current?: {
                     name?: string;
                     kind?: string;
@@ -3498,14 +5156,39 @@ export interface components {
                 cvr?: string;
                 rounds_count?: number;
                 latest_round?: {
-                    effective_on?: string;
+                    no?: number;
+                    ordinal?: number;
+                    from?: string;
+                    to?: string;
+                    tranches?: number;
+                    kind?: string;
                     investment?: number;
-                    pre_money?: number;
-                    post_money?: number;
-                    price_per_100?: number;
+                    pre?: number;
+                    post?: number;
+                    pricePer100?: number;
+                    pricePer100Adjusted?: number;
+                    stage?: string;
+                    stageKind?: string;
+                    stageConfidence?: string;
+                    newSharePct?: number;
+                    stepUpKr?: number;
+                    stepUpPct?: number;
+                    priceChangePct?: number;
+                    monthsSincePrevious?: number;
+                    annualisedPct?: number;
                 };
                 summary?: {
+                    rounds?: number;
                     raised?: number;
+                    firstPost?: number;
+                    latestPost?: number;
+                    latestOn?: string;
+                    growthPct?: number;
+                    annualisedPct?: number;
+                    firstPre?: number;
+                    latestPre?: number;
+                    growthPctPre?: number;
+                    annualisedPctPre?: number;
                 };
                 raised_priced?: {
                     amount_dkk?: number;
@@ -3522,8 +5205,47 @@ export interface components {
                         registrations?: number;
                     }[];
                 };
-                rounds?: unknown[];
-                ownership_now?: unknown[];
+                rounds?: {
+                    no?: number;
+                    ordinal?: number;
+                    from?: string;
+                    to?: string;
+                    tranches?: number;
+                    kind?: string;
+                    investment?: number;
+                    pre?: number;
+                    post?: number;
+                    pricePer100?: number;
+                    pricePer100Adjusted?: number;
+                    stage?: string;
+                    stageKind?: string;
+                    stageConfidence?: string;
+                    newSharePct?: number;
+                    stepUpKr?: number;
+                    stepUpPct?: number;
+                    priceChangePct?: number;
+                    monthsSincePrevious?: number;
+                    annualisedPct?: number;
+                }[];
+                ownership_now?: {
+                    key?: string;
+                    label?: string;
+                    nominal?: number;
+                    pct?: number;
+                }[];
+                market_value?: {
+                    month?: string;
+                    amount_dkk?: number;
+                    share_classes?: {
+                        name?: string;
+                        amount_dkk?: number;
+                    }[];
+                    monthly?: {
+                        month?: string;
+                        amount_dkk?: number;
+                    }[];
+                    source?: string;
+                };
                 note?: string;
             };
             meta: components["schemas"]["Meta"];
@@ -3531,13 +5253,14 @@ export interface components {
         /** @description The answer of get_peers: data as in the example on the operation's reference page; fields may be added (never removed without notice). */
         get_peers_response: {
             data: {
-                basis?: {
-                    tag?: unknown;
+                cvr?: string;
+                method?: string;
+                basis?: string;
+                basis_detail?: {
+                    method?: string;
+                    level?: number;
                     code?: string;
                     text?: string;
-                    level?: number;
-                    by_vertical?: boolean;
-                    head_office?: boolean;
                 };
                 peers?: {
                     cvr?: string;
@@ -3555,6 +5278,7 @@ export interface components {
                     total_assets?: number;
                     solvency?: number;
                     employees?: number;
+                    reason?: string;
                 }[];
             };
             meta: components["schemas"]["Meta"];
@@ -3567,7 +5291,11 @@ export interface components {
                     name?: string;
                     exact?: boolean;
                     current_roles?: number;
-                    top_roles?: string[];
+                    top_roles?: {
+                        company?: string;
+                        cvr?: string;
+                        role?: string;
+                    }[];
                 }[];
             };
             meta: components["schemas"]["Meta"];
@@ -3593,6 +5321,8 @@ export interface components {
                 counts?: {
                     current?: number;
                     former?: number;
+                    companies?: number;
+                    listed_companies?: number;
                 };
             };
             meta: components["schemas"]["Meta"];
@@ -3604,15 +5334,28 @@ export interface components {
                     id?: string;
                     name?: string;
                 };
+                totals?: {
+                    companies?: number;
+                    listed_companies?: number;
+                    people?: number;
+                };
                 companies?: {
                     cvr?: string;
                     name?: string;
+                    roles?: string[];
+                    people?: number;
+                    listed?: boolean;
+                    current?: boolean;
                 }[];
                 people?: {
                     id?: string;
                     name?: string;
+                    shared?: number;
+                    cvrs?: string[];
+                    current?: boolean;
                 }[];
                 truncated?: boolean;
+                note?: string;
             };
             meta: components["schemas"]["Meta"];
         };
@@ -3674,7 +5417,7 @@ export interface components {
                     current?: {
                         roles?: number;
                         companies?: number;
-                        owner?: string;
+                        owner?: number;
                         executive?: number;
                         board?: number;
                     };
@@ -3682,15 +5425,33 @@ export interface components {
                 };
                 balance?: {
                     locked?: boolean;
-                    low?: number;
-                    high?: number;
-                    companies?: {
+                    asof?: string;
+                    companies?: number;
+                    direct?: number;
+                    via_holding?: number;
+                    equity_low?: number;
+                    equity_high?: number;
+                    assets_low?: number;
+                    assets_high?: number;
+                    liabilities_low?: number;
+                    liabilities_high?: number;
+                    items?: {
                         cvr?: string;
                         name?: string;
+                        form?: string;
+                        direct?: boolean;
+                        depth?: number;
                         share_low?: number;
                         share_high?: number;
-                        equity?: number;
+                        scope?: string;
+                        currency?: string;
                         period_end?: string;
+                        equity_total?: number;
+                        equity_low?: number;
+                        equity_high?: number;
+                        assets?: number;
+                        liabilities?: number;
+                        net_profit?: number;
                     }[];
                 };
                 person_page?: string;
@@ -3738,10 +5499,13 @@ export interface components {
                     share_low?: number;
                     share_high?: number;
                     year?: number;
-                    source?: string;
-                    tonnes?: number;
+                    direct?: boolean;
+                    depth?: number;
+                    verified_t?: number;
+                    prev_t?: number;
                     weighted_low?: number;
                     weighted_high?: number;
+                    unknown_share?: boolean;
                 }[];
                 management?: unknown[];
                 owned_total?: number;
@@ -3881,6 +5645,31 @@ export interface components {
             };
             meta: components["schemas"]["Meta"];
         };
+        /** @description The answer of find_company_by_contact: data as in the example on the operation's reference page; fields may be added (never removed without notice). */
+        find_company_by_contact_response: {
+            data: {
+                kind?: string;
+                query?: string;
+                count?: number;
+                shared?: boolean;
+                hits?: {
+                    cvr?: string;
+                    name?: string;
+                    status?: string;
+                    active?: boolean;
+                    company_form?: string;
+                    municipality?: string;
+                    advertising_protected?: boolean;
+                    current?: boolean;
+                    valid_from?: string;
+                    valid_to?: unknown;
+                    url?: string;
+                }[];
+                method?: string;
+                source?: string;
+            };
+            meta: components["schemas"]["Meta"];
+        };
         /** @description The answer of get_person_path: data as in the example on the operation's reference page; fields may be added (never removed without notice). */
         get_person_path_response: {
             data: {
@@ -3943,7 +5732,10 @@ export interface components {
                     invested?: number;
                     median_ticket?: number;
                     latest?: string;
-                    sectors?: string[];
+                    sectors?: {
+                        tag?: string;
+                        deals?: number;
+                    }[];
                 }[];
                 method?: string;
             };
@@ -3974,7 +5766,7 @@ export interface components {
                         companies?: number;
                         deals?: number;
                         invested?: number;
-                        owner?: string;
+                        owner?: number;
                         out?: number;
                         bankrupt?: number;
                         closed?: number;
@@ -4117,18 +5909,55 @@ export interface components {
                         revenue_reported?: boolean;
                         uncertain?: boolean;
                         items?: {
+                            revenue?: number;
                             gross_profit?: number;
                             employee_expenses?: number;
+                            depreciation?: number;
                             ebit?: number;
+                            profit_before_tax?: number;
+                            tax?: number;
                             net_profit?: number;
+                            noncurrent_assets?: number;
+                            current_assets?: number;
+                            cash?: number;
                             total_assets?: number;
                             equity?: number;
-                            cash?: number;
+                            share_capital?: number;
+                            provisions?: number;
+                            longterm_liabilities?: number;
+                            shortterm_liabilities?: number;
                             employees?: number;
+                            intangible_assets?: number;
                             property_plant_equipment?: number;
+                            financial_noncurrent_assets?: number;
+                            inventories?: number;
                             receivables?: number;
                             trade_receivables?: number;
+                            securities?: number;
+                            prepayments?: number;
                             trade_payables?: number;
+                            payables_group?: number;
+                            dividend_proposed?: number;
+                            dividend_paid?: number;
+                            cf_operating?: number;
+                            cf_investing?: number;
+                            cf_financing?: number;
+                            investments_group?: number;
+                            investments_associates?: number;
+                            goodwill?: number;
+                            income_group?: number;
+                            income_associates?: number;
+                            income_group_associates?: number;
+                            gain_disposal_investments?: number;
+                            acquisitions_paid?: number;
+                            disposals_received?: number;
+                            acquisition_cost?: number;
+                            acquisition_goodwill?: number;
+                            acquisition_net_assets?: number;
+                            additions_investments_group?: number;
+                            additions_investments_associates?: number;
+                            disposals_investments_group?: number;
+                            disposals_investments_associates?: number;
                         };
                         top_line?: number;
                         top_line_kind?: string;
@@ -4144,18 +5973,55 @@ export interface components {
                         revenue_reported?: boolean;
                         uncertain?: boolean;
                         items?: {
+                            revenue?: number;
                             gross_profit?: number;
                             employee_expenses?: number;
+                            depreciation?: number;
                             ebit?: number;
+                            profit_before_tax?: number;
+                            tax?: number;
                             net_profit?: number;
+                            noncurrent_assets?: number;
+                            current_assets?: number;
+                            cash?: number;
                             total_assets?: number;
                             equity?: number;
-                            cash?: number;
+                            share_capital?: number;
+                            provisions?: number;
+                            longterm_liabilities?: number;
+                            shortterm_liabilities?: number;
                             employees?: number;
+                            intangible_assets?: number;
                             property_plant_equipment?: number;
+                            financial_noncurrent_assets?: number;
+                            inventories?: number;
                             receivables?: number;
                             trade_receivables?: number;
+                            securities?: number;
+                            prepayments?: number;
                             trade_payables?: number;
+                            payables_group?: number;
+                            dividend_proposed?: number;
+                            dividend_paid?: number;
+                            cf_operating?: number;
+                            cf_investing?: number;
+                            cf_financing?: number;
+                            investments_group?: number;
+                            investments_associates?: number;
+                            goodwill?: number;
+                            income_group?: number;
+                            income_associates?: number;
+                            income_group_associates?: number;
+                            gain_disposal_investments?: number;
+                            acquisitions_paid?: number;
+                            disposals_received?: number;
+                            acquisition_cost?: number;
+                            acquisition_goodwill?: number;
+                            acquisition_net_assets?: number;
+                            additions_investments_group?: number;
+                            additions_investments_associates?: number;
+                            disposals_investments_group?: number;
+                            disposals_investments_associates?: number;
                         };
                         top_line?: number;
                         top_line_kind?: string;
@@ -4163,6 +6029,32 @@ export interface components {
                         growth_basis?: unknown;
                     }[];
                 };
+            };
+            meta: components["schemas"]["Meta"];
+        };
+        /** @description The answer of screen_kyc: data as in the example on the operation's reference page; fields may be added (never removed without notice). */
+        screen_kyc_response: {
+            data: {
+                checked_at?: string;
+                count?: number;
+                hit?: number;
+                attention?: number;
+                clear?: number;
+                not_found?: number;
+                companies?: {
+                    cvr?: string;
+                    found?: boolean;
+                    name?: string;
+                    overall?: string;
+                    sanctions?: string;
+                    confirmed?: number;
+                    possible?: number;
+                    insolvency?: string;
+                    lei?: string;
+                    late_open?: number;
+                    url?: string;
+                }[];
+                note?: string;
             };
             meta: components["schemas"]["Meta"];
         };
@@ -4902,15 +6794,30 @@ export interface components {
                 sector_quantiles?: {
                     solvency?: {
                         n?: number;
+                        p5?: number;
+                        p10?: number;
+                        p25?: number;
+                        median?: number;
+                        p75?: number;
+                        p90?: number;
+                        p95?: number;
                         q?: number[];
                     };
                 };
                 all_quantiles?: {
                     solvency?: {
                         n?: number;
+                        p5?: number;
+                        p10?: number;
+                        p25?: number;
+                        median?: number;
+                        p75?: number;
+                        p90?: number;
+                        p95?: number;
                         q?: number[];
                     };
                 };
+                basis?: string;
             };
             meta: components["schemas"]["Meta"];
         };
@@ -4928,7 +6835,21 @@ export interface components {
                     equity?: number;
                     weight?: number;
                 }[];
+                danish_rounds?: {
+                    sector?: string;
+                    rounds?: number;
+                    median_post_money_to_revenue?: number;
+                    p25?: number;
+                    p75?: number;
+                };
+                enterprise_value?: number;
+                dcf?: {
+                    discount_rate?: number;
+                    terminal_growth?: number;
+                    enterprise?: number;
+                };
                 source?: string;
+                note?: string;
             };
             meta: components["schemas"]["Meta"];
         };
@@ -4969,6 +6890,9 @@ export interface components {
         /** @description The answer of find_similar_companies: data as in the example on the operation's reference page; fields may be added (never removed without notice). */
         find_similar_companies_response: {
             data: {
+                basis?: string;
+                version?: number;
+                match_size?: boolean;
                 built_at?: string;
                 compared?: number;
                 missing?: unknown[];
@@ -4983,27 +6907,14 @@ export interface components {
                     founded_year?: number;
                     tags?: string[];
                     municipality?: string;
+                    has_vector?: boolean;
                 }[];
-                profile?: {
-                    n?: number;
-                    gross_profit?: number;
-                    growth?: number;
-                    employees?: number;
-                    founded_year?: number;
-                    industries?: {
-                        code?: string;
-                        text?: string;
-                        n?: number;
-                    }[];
-                    tags?: string[];
-                };
                 weights?: {
+                    text?: number;
                     industry?: number;
+                    keywords?: number;
+                    tags?: number;
                     size?: number;
-                    growth?: number;
-                    employees?: number;
-                    age?: number;
-                    model?: number;
                 };
                 rows?: {
                     cvr?: string;
@@ -5016,33 +6927,44 @@ export interface components {
                     growth?: number;
                     employees?: number;
                     similarity?: number;
+                    activity?: number;
+                    basis?: string;
+                    text_similarity?: number;
+                    shared_keywords?: string[];
+                    because?: {
+                        industry?: {
+                            level?: number;
+                            via?: string;
+                            code?: string;
+                            text?: unknown;
+                        };
+                        keywords?: string[];
+                        tags?: string[];
+                    };
+                    reason?: string;
                     parts?: {
+                        text?: {
+                            points?: number;
+                            max?: number;
+                            cosine?: number;
+                        };
                         industry?: {
                             points?: number;
                             max?: number;
                             match?: string;
-                            same?: number;
+                            via?: string;
+                        };
+                        keywords?: {
+                            points?: number;
+                            max?: number;
+                        };
+                        tags?: {
+                            points?: number;
+                            max?: number;
                         };
                         size?: {
                             points?: number;
                             max?: number;
-                        };
-                        growth?: {
-                            points?: number;
-                            max?: number;
-                        };
-                        employees?: {
-                            points?: number;
-                            max?: number;
-                        };
-                        age?: {
-                            points?: number;
-                            max?: number;
-                        };
-                        model?: {
-                            points?: number;
-                            max?: number;
-                            tags?: string[];
                         };
                     };
                 }[];
@@ -5580,6 +7502,17 @@ export interface components {
                 by_day?: {
                     "2026-10-17"?: number;
                 };
+                credits?: {
+                    plan?: string;
+                    included_left?: number;
+                    balance?: number;
+                    available?: number;
+                    allowance?: number;
+                    used_this_month?: number;
+                    used_by_key_this_month?: number;
+                    renews_on?: string;
+                    shared?: boolean;
+                };
             };
             meta: components["schemas"]["Meta"];
         };
@@ -5612,8 +7545,14 @@ export interface operations {
         };
         requestBody: {
             content: {
+                /**
+                 * @example {
+                 *       "question": "SaaS med vækst over 25 % uden holding",
+                 *       "limit": 5
+                 *     }
+                 */
                 "application/json": {
-                    /** @description The question in Danish. */
+                    /** @description The question in Danish or English (the answer follows its language). */
                     question: string;
                     /** @description Rows to return (default: what the question asks for, else 10). */
                     limit?: number;
@@ -5651,6 +7590,20 @@ export interface operations {
                         /** @description The turn's text. */
                         content: string;
                     }[];
+                    /** @description The page's entity the question is about – exactly like the context chip in deleminASK: the answer is locked to it, and »selskabet«, »hun« or »de« in the question mean it. {kind: company, cvr} | {kind: person, person_id} | {kind: municipality, code}. The name is looked up by delemin (never taken from the caller). A person with an upheld objection is refused (400). Leave it out to ask broadly. */
+                    subject?: {
+                        /**
+                         * @description company, person or municipality.
+                         * @enum {string}
+                         */
+                        kind: "company" | "person" | "municipality";
+                        /** @description With kind company: the company's CVR number (8 digits). */
+                        cvr?: string;
+                        /** @description With kind person: the person id from search_people. */
+                        person_id?: number;
+                        /** @description With kind municipality: the official municipality code (101–860). */
+                        code?: number;
+                    };
                 };
             };
         };
@@ -5736,7 +7689,10 @@ export interface operations {
     lookup: {
         parameters: {
             query?: {
-                /** @description CVR number (8 digits). */
+                /**
+                 * @description CVR number (8 digits).
+                 * @example 17741519
+                 */
                 cvr?: string;
                 /** @description Company name (best match) – used when cvr is not given. */
                 q?: string;
@@ -5770,14 +7726,132 @@ export interface operations {
             };
         };
     };
+    cvrapi_compat: {
+        parameters: {
+            query?: {
+                /** @description CVR number (8 digits), P-number (10 digits) or a company name. */
+                search?: string;
+                /**
+                 * @description CVR number (8 digits).
+                 * @example 59388517
+                 */
+                vat?: string;
+                /** @description Company name – the best match. */
+                name?: string;
+                /** @description P-number of a production unit (10 digits). */
+                produ?: string;
+                /** @description A whole phone number registered openly in CVR (companies only). */
+                phone?: string;
+                /**
+                 * @description dk (default). Norway (no) is not covered.
+                 * @example dk
+                 */
+                country?: "dk";
+                /** @description json (default) or xml. */
+                format?: "json" | "xml";
+                /** @description Accepted and ignored – the answer always carries version 6's fields. */
+                version?: string;
+                /** @description Your delemin key, as cvrapi.dk's token parameter (a header is preferred). */
+                token?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One company in cvrapi.dk's version-6 shape */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        vat: number;
+                        name: string | null;
+                        address?: string | null;
+                        zipcode?: string | null;
+                        city?: string | null;
+                        cityname?: null;
+                        protected?: boolean | null;
+                        phone?: string | null;
+                        email?: string | null;
+                        fax?: null;
+                        /** @description dd/mm - yyyy */
+                        startdate?: string | null;
+                        enddate?: string | null;
+                        employees?: string | null;
+                        addressco?: null;
+                        industrycode?: number | null;
+                        industrydesc?: string | null;
+                        companycode?: number | null;
+                        companydesc?: string | null;
+                        creditstartdate?: string | null;
+                        creditbankrupt?: boolean;
+                        /** @enum {integer|null} */
+                        creditstatus?: 1 | 3 | null;
+                        owners?: {
+                            name?: string;
+                        }[] | null;
+                        productionunits?: Record<string, never>[] | null;
+                        t?: null;
+                        /** @enum {integer} */
+                        version: 6;
+                    };
+                    "application/xml": string;
+                };
+            };
+            /** @description INVALID_VAT, INVALID_SEARCH, TOO_MANY_OPTIONS or UNSUPPORTED_COUNTRY */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description MISSING_KEY or INVALID_KEY */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description NO_CREDITS */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description NOT_FOUND – not charged */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description QUOTA_EXCEEDED */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     search_companies: {
         parameters: {
             query: {
-                /** @description Company name, CVR number, ISIN, BIC, GLN or an address (street name and house number, optionally postcode and town). */
+                /**
+                 * @description Company name, CVR number, ISIN, BIC, GLN, LEI, P-number or an address (street name and house number, optionally postcode and town).
+                 * @example Radius Elnet
+                 */
                 q: string;
                 /** @description auto (default): name search, plus address search when the query looks like an address; name: name search only; address: address search only. */
                 mode?: "auto" | "name" | "address";
-                /** @description Maximum results (default 10), for results and addresses each. */
+                /**
+                 * @description Maximum results (default 10), for results and addresses each.
+                 * @example 5
+                 */
                 limit?: number;
             };
             header?: never;
@@ -5862,7 +7936,10 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too). */
+                /**
+                 * @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too).
+                 * @example 59388517
+                 */
                 cvr: string;
             };
             cookie?: never;
@@ -5940,12 +8017,273 @@ export interface operations {
             };
         };
     };
+    get_companies: {
+        parameters: {
+            query: {
+                /**
+                 * @description CVR numbers (8 digits each), at most 25; duplicates count once. REST: comma-separated.
+                 * @example 59388517,31858356
+                 */
+                cvrs: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Credits the call cost (also as x-delemin-kreditter for older clients). */
+                    "x-delemin-credits"?: number;
+                    /** @description Calls allowed this month on the key. */
+                    "x-ratelimit-limit"?: number;
+                    /** @description Calls left this month. */
+                    "x-ratelimit-remaining"?: number;
+                    /** @description Free keys: calls allowed today. */
+                    "x-ratelimit-daily-limit"?: number;
+                    /** @description Free keys: calls left today. */
+                    "x-ratelimit-daily-remaining"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["get_companies_response"];
+                };
+            };
+            /** @description Invalid argument or JSON body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Missing or invalid key */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Credits used up or the monthly cap reached */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Rate limited or quota exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authorisation temporarily unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    get_production_unit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /**
+                 * @description The production unit's P-number, 10 digits, e.g. "1003130335" (an integer is accepted too).
+                 * @example 1003130335
+                 */
+                p_number: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Credits the call cost (also as x-delemin-kreditter for older clients). */
+                    "x-delemin-credits"?: number;
+                    /** @description Calls allowed this month on the key. */
+                    "x-ratelimit-limit"?: number;
+                    /** @description Calls left this month. */
+                    "x-ratelimit-remaining"?: number;
+                    /** @description Free keys: calls allowed today. */
+                    "x-ratelimit-daily-limit"?: number;
+                    /** @description Free keys: calls left today. */
+                    "x-ratelimit-daily-remaining"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["get_production_unit_response"];
+                };
+            };
+            /** @description Invalid argument or JSON body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Missing or invalid key */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Credits used up or the monthly cap reached */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Rate limited or quota exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authorisation temporarily unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    get_company_by_lei: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /**
+                 * @description The LEI, 20 characters (18 letters or digits and 2 check digits), e.g. "529900ER3GY618XIUJ54"; case and spaces are ignored.
+                 * @example 529900ER3GY618XIUJ54
+                 */
+                lei: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Credits the call cost (also as x-delemin-kreditter for older clients). */
+                    "x-delemin-credits"?: number;
+                    /** @description Calls allowed this month on the key. */
+                    "x-ratelimit-limit"?: number;
+                    /** @description Calls left this month. */
+                    "x-ratelimit-remaining"?: number;
+                    /** @description Free keys: calls allowed today. */
+                    "x-ratelimit-daily-limit"?: number;
+                    /** @description Free keys: calls left today. */
+                    "x-ratelimit-daily-remaining"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["get_company_by_lei_response"];
+                };
+            };
+            /** @description Invalid argument or JSON body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Missing or invalid key */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Credits used up or the monthly cap reached */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Rate limited or quota exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authorisation temporarily unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
     get_financials: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                /** @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too). */
+                /**
+                 * @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too).
+                 * @example 59388517
+                 */
                 cvr: string;
             };
             cookie?: never;
@@ -6028,7 +8366,10 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too). */
+                /**
+                 * @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too).
+                 * @example 59388517
+                 */
                 cvr: string;
             };
             cookie?: never;
@@ -6109,14 +8450,23 @@ export interface operations {
     get_company_events: {
         parameters: {
             query?: {
-                /** @description Rows of each list to return (default 25, at most 500); paging gives the total. */
+                /**
+                 * @description Rows of each list to return (default 25, at most 500); paging gives the total.
+                 * @example 10
+                 */
                 limit?: number;
-                /** @description Rows to skip in each list (default 0). */
+                /**
+                 * @description Rows to skip in each list (default 0).
+                 * @example 0
+                 */
                 offset?: number;
             };
             header?: never;
             path: {
-                /** @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too). */
+                /**
+                 * @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too).
+                 * @example 59388517
+                 */
                 cvr: string;
             };
             cookie?: never;
@@ -6199,16 +8549,35 @@ export interface operations {
             query?: {
                 /** @description Only one group of kinds. */
                 type?: "regnskab" | "kapital" | "ledelse" | "ejere" | "opkoeb" | "register" | "statstidende" | "kontrakter" | "tilskud" | "sanktioner" | "medier" | "lei" | "klima" | "energi" | "ejendomshandler";
-                /** @description Paging: next.date from the previous page (YYYY-MM-DD). */
+                /**
+                 * @description Only items from this day on (YYYY-MM-DD) – counts and total cover the same period.
+                 * @example 2026-01-01
+                 */
+                since?: string;
+                /**
+                 * @description Only items up to and including this day (YYYY-MM-DD) – counts and total cover the same period.
+                 * @example 2026-12-31
+                 */
+                until?: string;
+                /**
+                 * @description Paging: next.date from the previous page (YYYY-MM-DD).
+                 * @example 2026-12-31
+                 */
                 before_date?: string;
                 /** @description Paging: next.id from the previous page. */
                 before_id?: string;
-                /** @description Items per page (default 30). */
+                /**
+                 * @description Items per page (default 30).
+                 * @example 10
+                 */
                 limit?: number;
             };
             header?: never;
             path: {
-                /** @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too). */
+                /**
+                 * @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too).
+                 * @example 59388517
+                 */
                 cvr: string;
             };
             cookie?: never;
@@ -6291,7 +8660,10 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too). */
+                /**
+                 * @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too).
+                 * @example 59388517
+                 */
                 cvr: string;
             };
             cookie?: never;
@@ -6372,16 +8744,28 @@ export interface operations {
     get_company_public_customers: {
         parameters: {
             query?: {
-                /** @description First award date (YYYY-MM-DD). */
+                /**
+                 * @description First award date (YYYY-MM-DD).
+                 * @example 2026-01-01
+                 */
                 from?: string;
-                /** @description Last award date (YYYY-MM-DD). */
+                /**
+                 * @description Last award date (YYYY-MM-DD).
+                 * @example 2026-12-31
+                 */
                 to?: string;
-                /** @description Rows (default 200). */
+                /**
+                 * @description Rows (default 200).
+                 * @example 5
+                 */
                 limit?: number;
             };
             header?: never;
             path: {
-                /** @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too). */
+                /**
+                 * @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too).
+                 * @example 25511484
+                 */
                 cvr: string;
             };
             cookie?: never;
@@ -6462,18 +8846,33 @@ export interface operations {
     get_buyer_suppliers: {
         parameters: {
             query?: {
-                /** @description First award date (YYYY-MM-DD). */
+                /**
+                 * @description First award date (YYYY-MM-DD).
+                 * @example 2026-01-01
+                 */
                 from?: string;
-                /** @description Last award date (YYYY-MM-DD). */
+                /**
+                 * @description Last award date (YYYY-MM-DD).
+                 * @example 2026-12-31
+                 */
                 to?: string;
-                /** @description A CPV division, two digits (e.g. 45, 72). */
+                /**
+                 * @description A CPV division, two digits (e.g. 45, 72).
+                 * @example 72
+                 */
                 division?: string;
-                /** @description Rows (default 200). */
+                /**
+                 * @description Rows (default 200).
+                 * @example 5
+                 */
                 limit?: number;
             };
             header?: never;
             path: {
-                /** @description The public buyer's CVR number (8 digits). */
+                /**
+                 * @description The public buyer's CVR number (8 digits).
+                 * @example 19501817
+                 */
                 cvr: string;
             };
             cookie?: never;
@@ -6554,14 +8953,23 @@ export interface operations {
     get_company_funding: {
         parameters: {
             query?: {
-                /** @description Rows of each list to return (default 25, at most 500); paging gives the total. */
+                /**
+                 * @description Rows of each list to return (default 25, at most 500); paging gives the total.
+                 * @example 10
+                 */
                 limit?: number;
-                /** @description Rows to skip in each list (default 0). */
+                /**
+                 * @description Rows to skip in each list (default 0).
+                 * @example 0
+                 */
                 offset?: number;
             };
             header?: never;
             path: {
-                /** @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too). */
+                /**
+                 * @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too).
+                 * @example 59388517
+                 */
                 cvr: string;
             };
             cookie?: never;
@@ -6644,10 +9052,15 @@ export interface operations {
             query?: {
                 /** @description A key from options (sector, DB:<industry code> or Alle). */
                 compare_with?: string;
+                /** @description The comparison group: sector (default – the industry benchmark by year), municipality or postcode (the company's CVR address today). */
+                scope?: "sector" | "municipality" | "postcode";
             };
             header?: never;
             path: {
-                /** @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too). */
+                /**
+                 * @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too).
+                 * @example 38531646
+                 */
                 cvr: string;
             };
             cookie?: never;
@@ -6728,7 +9141,10 @@ export interface operations {
     match_open_tenders: {
         parameters: {
             query?: {
-                /** @description Instead of cvr: CPV codes or prefixes (2–8 digits, up to 10, comma-separated). */
+                /**
+                 * @description Instead of cvr: CPV codes or prefixes (2–8 digits, up to 10, comma-separated).
+                 * @example 72
+                 */
                 cpv?: string;
                 /** @description Lowest score (default 50). */
                 min?: number;
@@ -6736,12 +9152,18 @@ export interface operations {
                 kind?: "kommune" | "region" | "stat" | "uddannelse" | "sundhed" | "transport" | "forsyning" | "bolig" | "indkoeb" | "andet";
                 /** @description Region of performance. */
                 region?: "hovedstaden" | "sjaelland" | "syddanmark" | "midtjylland" | "nordjylland";
-                /** @description Deadline at least this many days ahead. */
+                /**
+                 * @description Deadline at least this many days ahead.
+                 * @example 30
+                 */
                 days?: number;
             };
             header?: never;
             path: {
-                /** @description The company whose won tenders the matching uses (8 digits). */
+                /**
+                 * @description The company whose won tenders the matching uses (8 digits).
+                 * @example 28689276
+                 */
                 cvr: string;
             };
             cookie?: never;
@@ -6822,21 +9244,33 @@ export interface operations {
     list_open_tenders: {
         parameters: {
             query?: {
-                /** @description CPV prefixes, 2–8 digits, comma-separated (e.g. 9091,72). */
+                /**
+                 * @description CPV prefixes, 2–8 digits, comma-separated (e.g. 9091,72).
+                 * @example 9091
+                 */
                 cpv?: string;
                 /** @description Buyer type. */
                 kind?: "kommune" | "region" | "stat" | "uddannelse" | "sundhed" | "transport" | "forsyning" | "bolig" | "indkoeb" | "andet";
                 /** @description Region of performance. */
                 region?: "hovedstaden" | "sjaelland" | "syddanmark" | "midtjylland" | "nordjylland";
-                /** @description Deadline at least this many days ahead. */
+                /**
+                 * @description Deadline at least this many days ahead.
+                 * @example 30
+                 */
                 days?: number;
                 /** @description Estimated value at least (DKK). */
                 value_min?: number;
                 /** @description Words in the title or the buyer's name. */
                 q?: string;
-                /** @description Rows (default 50). */
+                /**
+                 * @description Rows (default 50).
+                 * @example 5
+                 */
                 limit?: number;
-                /** @description Rows to skip. */
+                /**
+                 * @description Rows to skip.
+                 * @example 0
+                 */
                 offset?: number;
             };
             header?: never;
@@ -6921,7 +9355,10 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too). */
+                /**
+                 * @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too).
+                 * @example 59388517
+                 */
                 cvr: string;
             };
             cookie?: never;
@@ -7002,14 +9439,23 @@ export interface operations {
     get_company_identifiers: {
         parameters: {
             query?: {
-                /** @description Rows of each list to return (default 25, at most 500); paging gives the total. */
+                /**
+                 * @description Rows of each list to return (default 25, at most 500); paging gives the total.
+                 * @example 10
+                 */
                 limit?: number;
-                /** @description Rows to skip in each list (default 0). */
+                /**
+                 * @description Rows to skip in each list (default 0).
+                 * @example 0
+                 */
                 offset?: number;
             };
             header?: never;
             path: {
-                /** @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too). */
+                /**
+                 * @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too).
+                 * @example 59388517
+                 */
                 cvr: string;
             };
             cookie?: never;
@@ -7092,7 +9538,10 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too). */
+                /**
+                 * @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too).
+                 * @example 27446469
+                 */
                 cvr: string;
             };
             cookie?: never;
@@ -7175,7 +9624,10 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too). */
+                /**
+                 * @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too).
+                 * @example 25481984
+                 */
                 cvr: string;
             };
             cookie?: never;
@@ -7258,7 +9710,10 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too). */
+                /**
+                 * @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too).
+                 * @example 59388517
+                 */
                 cvr: string;
             };
             cookie?: never;
@@ -7341,7 +9796,10 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too). */
+                /**
+                 * @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too).
+                 * @example 59388517
+                 */
                 cvr: string;
             };
             cookie?: never;
@@ -7422,14 +9880,23 @@ export interface operations {
     get_company_owned_properties: {
         parameters: {
             query?: {
-                /** @description Rows of each list to return (default 25, at most 500); paging gives the total. */
+                /**
+                 * @description Rows of each list to return (default 25, at most 500); paging gives the total.
+                 * @example 10
+                 */
                 limit?: number;
-                /** @description Rows to skip in each list (default 0). */
+                /**
+                 * @description Rows to skip in each list (default 0).
+                 * @example 0
+                 */
                 offset?: number;
             };
             header?: never;
             path: {
-                /** @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too). */
+                /**
+                 * @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too).
+                 * @example 59388517
+                 */
                 cvr: string;
             };
             cookie?: never;
@@ -7510,14 +9977,23 @@ export interface operations {
     get_company_energy_labels: {
         parameters: {
             query?: {
-                /** @description Rows of each list to return (default 25, at most 500); paging gives the total. */
+                /**
+                 * @description Rows of each list to return (default 25, at most 500); paging gives the total.
+                 * @example 10
+                 */
                 limit?: number;
-                /** @description Rows to skip in each list (default 0). */
+                /**
+                 * @description Rows to skip in each list (default 0).
+                 * @example 0
+                 */
                 offset?: number;
             };
             header?: never;
             path: {
-                /** @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too). */
+                /**
+                 * @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too).
+                 * @example 59388517
+                 */
                 cvr: string;
             };
             cookie?: never;
@@ -7598,14 +10074,23 @@ export interface operations {
     get_company_soil_contamination: {
         parameters: {
             query?: {
-                /** @description Rows of each list to return (default 25, at most 500); paging gives the total. */
+                /**
+                 * @description Rows of each list to return (default 25, at most 500); paging gives the total.
+                 * @example 10
+                 */
                 limit?: number;
-                /** @description Rows to skip in each list (default 0). */
+                /**
+                 * @description Rows to skip in each list (default 0).
+                 * @example 0
+                 */
                 offset?: number;
             };
             header?: never;
             path: {
-                /** @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too). */
+                /**
+                 * @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too).
+                 * @example 59388517
+                 */
                 cvr: string;
             };
             cookie?: never;
@@ -7683,12 +10168,112 @@ export interface operations {
             };
         };
     };
+    get_company_flood_risk: {
+        parameters: {
+            query?: {
+                /**
+                 * @description Rows of each list to return (default 25, at most 500); paging gives the total.
+                 * @example 10
+                 */
+                limit?: number;
+                /**
+                 * @description Rows to skip in each list (default 0).
+                 * @example 0
+                 */
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                /**
+                 * @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too).
+                 * @example 59388517
+                 */
+                cvr: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Credits the call cost (also as x-delemin-kreditter for older clients). */
+                    "x-delemin-credits"?: number;
+                    /** @description Calls allowed this month on the key. */
+                    "x-ratelimit-limit"?: number;
+                    /** @description Calls left this month. */
+                    "x-ratelimit-remaining"?: number;
+                    /** @description Free keys: calls allowed today. */
+                    "x-ratelimit-daily-limit"?: number;
+                    /** @description Free keys: calls left today. */
+                    "x-ratelimit-daily-remaining"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["get_company_flood_risk_response"];
+                };
+            };
+            /** @description Invalid argument or JSON body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Missing or invalid key */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Credits used up or the monthly cap reached */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Rate limited or quota exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authorisation temporarily unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
     get_property_plan: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                /** @description BFE number of the property (Bestemt Fast Ejendom), as in https://delemin.com/ejendom/<BFE> and the bfe of get_company_owned_properties. */
+                /**
+                 * @description BFE number of the property (Bestemt Fast Ejendom), as in https://delemin.com/ejendom/<BFE> and the bfe of get_company_owned_properties.
+                 * @example 8983297
+                 */
                 bfe: number;
             };
             cookie?: never;
@@ -7766,12 +10351,467 @@ export interface operations {
             };
         };
     };
+    get_company_patents: {
+        parameters: {
+            query?: {
+                /** @description Only granted families (a granted publication exists – EP B or DK B, C or T) or only families applied for without a grant (default: all). */
+                status?: "granted" | "applied";
+                /**
+                 * @description Only families first published in this year (as overview.by_year counts them).
+                 * @example 2025
+                 */
+                year?: number;
+                /** @description Only families whose own main subject is one of these CPC main groups (»F03D 7«) or falls in this subclass (»F03D«) or class (»F03«); comma-separated for several – the groups of overview.by_group. */
+                technology?: string;
+                /** @description Title search: every word must begin a word of the family's title (case and accents ignored). */
+                q?: string;
+                /**
+                 * @description Families to return (default 25, at most 500); paging gives the total.
+                 * @example 10
+                 */
+                limit?: number;
+                /**
+                 * @description Families to skip – the next page starts at next_offset (default 0).
+                 * @example 0
+                 */
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                /**
+                 * @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too).
+                 * @example 59388517
+                 */
+                cvr: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Credits the call cost (also as x-delemin-kreditter for older clients). */
+                    "x-delemin-credits"?: number;
+                    /** @description Calls allowed this month on the key. */
+                    "x-ratelimit-limit"?: number;
+                    /** @description Calls left this month. */
+                    "x-ratelimit-remaining"?: number;
+                    /** @description Free keys: calls allowed today. */
+                    "x-ratelimit-daily-limit"?: number;
+                    /** @description Free keys: calls left today. */
+                    "x-ratelimit-daily-remaining"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["get_company_patents_response"];
+                };
+            };
+            /** @description Invalid argument or JSON body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Missing or invalid key */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Credits used up or the monthly cap reached */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Rate limited or quota exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authorisation temporarily unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    get_company_eu_lobby: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /**
+                 * @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too).
+                 * @example 25508343
+                 */
+                cvr: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Credits the call cost (also as x-delemin-kreditter for older clients). */
+                    "x-delemin-credits"?: number;
+                    /** @description Calls allowed this month on the key. */
+                    "x-ratelimit-limit"?: number;
+                    /** @description Calls left this month. */
+                    "x-ratelimit-remaining"?: number;
+                    /** @description Free keys: calls allowed today. */
+                    "x-ratelimit-daily-limit"?: number;
+                    /** @description Free keys: calls left today. */
+                    "x-ratelimit-daily-remaining"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["get_company_eu_lobby_response"];
+                };
+            };
+            /** @description Invalid argument or JSON body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Missing or invalid key */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Credits used up or the monthly cap reached */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Rate limited or quota exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authorisation temporarily unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    get_company_insider_trades: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /**
+                 * @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too).
+                 * @example 38998870
+                 */
+                cvr: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Credits the call cost (also as x-delemin-kreditter for older clients). */
+                    "x-delemin-credits"?: number;
+                    /** @description Calls allowed this month on the key. */
+                    "x-ratelimit-limit"?: number;
+                    /** @description Calls left this month. */
+                    "x-ratelimit-remaining"?: number;
+                    /** @description Free keys: calls allowed today. */
+                    "x-ratelimit-daily-limit"?: number;
+                    /** @description Free keys: calls left today. */
+                    "x-ratelimit-daily-remaining"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["get_company_insider_trades_response"];
+                };
+            };
+            /** @description Invalid argument or JSON body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Missing or invalid key */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Credits used up or the monthly cap reached */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Rate limited or quota exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authorisation temporarily unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    get_company_major_holdings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /**
+                 * @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too).
+                 * @example 38998870
+                 */
+                cvr: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Credits the call cost (also as x-delemin-kreditter for older clients). */
+                    "x-delemin-credits"?: number;
+                    /** @description Calls allowed this month on the key. */
+                    "x-ratelimit-limit"?: number;
+                    /** @description Calls left this month. */
+                    "x-ratelimit-remaining"?: number;
+                    /** @description Free keys: calls allowed today. */
+                    "x-ratelimit-daily-limit"?: number;
+                    /** @description Free keys: calls left today. */
+                    "x-ratelimit-daily-remaining"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["get_company_major_holdings_response"];
+                };
+            };
+            /** @description Invalid argument or JSON body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Missing or invalid key */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Credits used up or the monthly cap reached */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Rate limited or quota exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authorisation temporarily unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    get_company_environmental_regulation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /**
+                 * @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too).
+                 * @example 59388517
+                 */
+                cvr: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Credits the call cost (also as x-delemin-kreditter for older clients). */
+                    "x-delemin-credits"?: number;
+                    /** @description Calls allowed this month on the key. */
+                    "x-ratelimit-limit"?: number;
+                    /** @description Calls left this month. */
+                    "x-ratelimit-remaining"?: number;
+                    /** @description Free keys: calls allowed today. */
+                    "x-ratelimit-daily-limit"?: number;
+                    /** @description Free keys: calls left today. */
+                    "x-ratelimit-daily-remaining"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["get_company_environmental_regulation_response"];
+                };
+            };
+            /** @description Invalid argument or JSON body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Missing or invalid key */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Credits used up or the monthly cap reached */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Rate limited or quota exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authorisation temporarily unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
     get_company_food_inspections: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                /** @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too). */
+                /**
+                 * @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too).
+                 * @example 59388517
+                 */
                 cvr: string;
             };
             cookie?: never;
@@ -7854,7 +10894,10 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too). */
+                /**
+                 * @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too).
+                 * @example 59388517
+                 */
                 cvr: string;
             };
             cookie?: never;
@@ -7939,14 +10982,23 @@ export interface operations {
                 include_internal?: boolean;
                 /** @description Also partner admissions in a P/S (default false). */
                 include_partner?: boolean;
-                /** @description Rows of each list to return (default 25, at most 500); paging gives the total. */
+                /**
+                 * @description Rows of each list to return (default 25, at most 500); paging gives the total.
+                 * @example 10
+                 */
                 limit?: number;
-                /** @description Rows to skip in each list (default 0). */
+                /**
+                 * @description Rows to skip in each list (default 0).
+                 * @example 0
+                 */
                 offset?: number;
             };
             header?: never;
             path: {
-                /** @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too). */
+                /**
+                 * @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too).
+                 * @example 59388517
+                 */
                 cvr: string;
             };
             cookie?: never;
@@ -8029,7 +11081,10 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too). */
+                /**
+                 * @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too).
+                 * @example 59388517
+                 */
                 cvr: string;
             };
             cookie?: never;
@@ -8112,7 +11167,10 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too). */
+                /**
+                 * @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too).
+                 * @example 15505281
+                 */
                 cvr: string;
             };
             cookie?: never;
@@ -8195,7 +11253,10 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too). */
+                /**
+                 * @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too).
+                 * @example 21459313
+                 */
                 cvr: string;
             };
             cookie?: never;
@@ -8278,7 +11339,10 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too). */
+                /**
+                 * @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too).
+                 * @example 59388517
+                 */
                 cvr: string;
             };
             cookie?: never;
@@ -8356,12 +11420,359 @@ export interface operations {
             };
         };
     };
+    get_company_contacts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /**
+                 * @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too).
+                 * @example 59388517
+                 */
+                cvr: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Credits the call cost (also as x-delemin-kreditter for older clients). */
+                    "x-delemin-credits"?: number;
+                    /** @description Calls allowed this month on the key. */
+                    "x-ratelimit-limit"?: number;
+                    /** @description Calls left this month. */
+                    "x-ratelimit-remaining"?: number;
+                    /** @description Free keys: calls allowed today. */
+                    "x-ratelimit-daily-limit"?: number;
+                    /** @description Free keys: calls left today. */
+                    "x-ratelimit-daily-remaining"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["get_company_contacts_response"];
+                };
+            };
+            /** @description Invalid argument or JSON body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Missing or invalid key */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Credits used up or the monthly cap reached */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Rate limited or quota exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authorisation temporarily unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    get_possible_buyers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /**
+                 * @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too).
+                 * @example 59388517
+                 */
+                cvr: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Credits the call cost (also as x-delemin-kreditter for older clients). */
+                    "x-delemin-credits"?: number;
+                    /** @description Calls allowed this month on the key. */
+                    "x-ratelimit-limit"?: number;
+                    /** @description Calls left this month. */
+                    "x-ratelimit-remaining"?: number;
+                    /** @description Free keys: calls allowed today. */
+                    "x-ratelimit-daily-limit"?: number;
+                    /** @description Free keys: calls left today. */
+                    "x-ratelimit-daily-remaining"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["get_possible_buyers_response"];
+                };
+            };
+            /** @description Invalid argument or JSON body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Missing or invalid key */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Credits used up or the monthly cap reached */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Rate limited or quota exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authorisation temporarily unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    get_credit_profile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /**
+                 * @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too).
+                 * @example 59388517
+                 */
+                cvr: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Credits the call cost (also as x-delemin-kreditter for older clients). */
+                    "x-delemin-credits"?: number;
+                    /** @description Calls allowed this month on the key. */
+                    "x-ratelimit-limit"?: number;
+                    /** @description Calls left this month. */
+                    "x-ratelimit-remaining"?: number;
+                    /** @description Free keys: calls allowed today. */
+                    "x-ratelimit-daily-limit"?: number;
+                    /** @description Free keys: calls left today. */
+                    "x-ratelimit-daily-remaining"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["get_credit_profile_response"];
+                };
+            };
+            /** @description Invalid argument or JSON body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Missing or invalid key */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Credits used up or the monthly cap reached */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Rate limited or quota exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authorisation temporarily unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    get_company_forced_auctions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /**
+                 * @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too).
+                 * @example 59388517
+                 */
+                cvr: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Credits the call cost (also as x-delemin-kreditter for older clients). */
+                    "x-delemin-credits"?: number;
+                    /** @description Calls allowed this month on the key. */
+                    "x-ratelimit-limit"?: number;
+                    /** @description Calls left this month. */
+                    "x-ratelimit-remaining"?: number;
+                    /** @description Free keys: calls allowed today. */
+                    "x-ratelimit-daily-limit"?: number;
+                    /** @description Free keys: calls left today. */
+                    "x-ratelimit-daily-remaining"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["get_company_forced_auctions_response"];
+                };
+            };
+            /** @description Invalid argument or JSON body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Missing or invalid key */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Credits used up or the monthly cap reached */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Rate limited or quota exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authorisation temporarily unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
     get_company_momentum: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                /** @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too). */
+                /**
+                 * @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too).
+                 * @example 43151517
+                 */
                 cvr: string;
             };
             cookie?: never;
@@ -8442,7 +11853,10 @@ export interface operations {
     get_my_follows: {
         parameters: {
             query?: {
-                /** @description Events from the last N days (default 30). */
+                /**
+                 * @description Events from the last N days (default 30).
+                 * @example 30
+                 */
                 days?: number;
                 /** @description One followed person's id (from this answer) – then that person's companies in full. */
                 person_id?: string;
@@ -8524,17 +11938,1276 @@ export interface operations {
             };
         };
     };
-    get_company_register: {
+    get_my_lists: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Credits the call cost (also as x-delemin-kreditter for older clients). */
+                    "x-delemin-credits"?: number;
+                    /** @description Calls allowed this month on the key. */
+                    "x-ratelimit-limit"?: number;
+                    /** @description Calls left this month. */
+                    "x-ratelimit-remaining"?: number;
+                    /** @description Free keys: calls allowed today. */
+                    "x-ratelimit-daily-limit"?: number;
+                    /** @description Free keys: calls left today. */
+                    "x-ratelimit-daily-remaining"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["get_my_lists_response"];
+                };
+            };
+            /** @description Invalid argument or JSON body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Missing or invalid key */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Credits used up or the monthly cap reached */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Rate limited or quota exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authorisation temporarily unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    get_list_members: {
         parameters: {
             query?: {
-                /** @description Rows of each list to return (default 25, at most 500); paging gives the total. */
+                /** @description For a teammate's shared list: shared_by from get_my_lists' team_lists (the teammate's e-mail). */
+                shared_by?: string;
+                /**
+                 * @description Companies to return (default 200, at most 1000).
+                 * @example 10
+                 */
                 limit?: number;
-                /** @description Rows to skip in each list (default 0). */
+                /**
+                 * @description Companies to skip (for paging).
+                 * @example 0
+                 */
                 offset?: number;
             };
             header?: never;
             path: {
-                /** @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too). */
+                /** @description The list's id from get_my_lists. */
+                list_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Credits the call cost (also as x-delemin-kreditter for older clients). */
+                    "x-delemin-credits"?: number;
+                    /** @description Calls allowed this month on the key. */
+                    "x-ratelimit-limit"?: number;
+                    /** @description Calls left this month. */
+                    "x-ratelimit-remaining"?: number;
+                    /** @description Free keys: calls allowed today. */
+                    "x-ratelimit-daily-limit"?: number;
+                    /** @description Free keys: calls left today. */
+                    "x-ratelimit-daily-remaining"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["get_list_members_response"];
+                };
+            };
+            /** @description Invalid argument or JSON body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Missing or invalid key */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Credits used up or the monthly cap reached */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Rate limited or quota exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authorisation temporarily unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    get_portfolio: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Credits the call cost (also as x-delemin-kreditter for older clients). */
+                    "x-delemin-credits"?: number;
+                    /** @description Calls allowed this month on the key. */
+                    "x-ratelimit-limit"?: number;
+                    /** @description Calls left this month. */
+                    "x-ratelimit-remaining"?: number;
+                    /** @description Free keys: calls allowed today. */
+                    "x-ratelimit-daily-limit"?: number;
+                    /** @description Free keys: calls left today. */
+                    "x-ratelimit-daily-remaining"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["get_portfolio_response"];
+                };
+            };
+            /** @description Invalid argument or JSON body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Missing or invalid key */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Credits used up or the monthly cap reached */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Rate limited or quota exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authorisation temporarily unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    get_my_notes: {
+        parameters: {
+            query?: {
+                /** @description Only the notes on this company (CVR number). */
+                cvr?: string;
+                /** @description Words to look for in the notes; every word must be there. */
+                search?: string;
+                /**
+                 * @description Notes to return (default 50, at most 500).
+                 * @example 10
+                 */
+                limit?: number;
+                /**
+                 * @description Notes to skip (for paging).
+                 * @example 0
+                 */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Credits the call cost (also as x-delemin-kreditter for older clients). */
+                    "x-delemin-credits"?: number;
+                    /** @description Calls allowed this month on the key. */
+                    "x-ratelimit-limit"?: number;
+                    /** @description Calls left this month. */
+                    "x-ratelimit-remaining"?: number;
+                    /** @description Free keys: calls allowed today. */
+                    "x-ratelimit-daily-limit"?: number;
+                    /** @description Free keys: calls left today. */
+                    "x-ratelimit-daily-remaining"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["get_my_notes_response"];
+                };
+            };
+            /** @description Invalid argument or JSON body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Missing or invalid key */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Credits used up or the monthly cap reached */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Rate limited or quota exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authorisation temporarily unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    list_segments: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Credits the call cost (also as x-delemin-kreditter for older clients). */
+                    "x-delemin-credits"?: number;
+                    /** @description Calls allowed this month on the key. */
+                    "x-ratelimit-limit"?: number;
+                    /** @description Calls left this month. */
+                    "x-ratelimit-remaining"?: number;
+                    /** @description Free keys: calls allowed today. */
+                    "x-ratelimit-daily-limit"?: number;
+                    /** @description Free keys: calls left today. */
+                    "x-ratelimit-daily-remaining"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["list_segments_response"];
+                };
+            };
+            /** @description Invalid argument or JSON body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Missing or invalid key */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Credits used up or the monthly cap reached */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Rate limited or quota exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authorisation temporarily unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    create_segment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description The segment's name. */
+                    name: string;
+                    /** @description Screener filters – the arguments of screen_companies (limit, offset and sort are ignored). */
+                    filters: {
+                        /** @description Any of these sectors. */
+                        sectors?: ("Teknologi" | "Life science" | "Fast ejendom" | "Energi" | "Finans" | "Forbrug" | "Industri" | "Byggeri" | "Transport" | "Rådgivning" | "Landbrug")[];
+                        /** @description Any of these verticals. */
+                        verticals?: ("SaaS" | "Fintech" | "Medtech" | "Biotech" | "Pharma" | "Proptech" | "Legaltech" | "Cleantech" | "Foodtech" | "Gaming" | "E-handel")[];
+                        /** @description Any of these verticals of the vertical model (codes, e.g. "offshore_wind", "quantum"; see get_company's verticals). Verticals open in waves once a manual sample shows at least 90 % precision; a code that is not yet open matches no company. An open vertical replaces the older tag of the same name in verticals. */
+                        vertical_codes?: ("saas" | "ai_data" | "cybersecurity" | "gaming" | "edtech" | "legaltech" | "deeptech" | "martech" | "hrtech" | "iot" | "space" | "quantum" | "govtech" | "fintech" | "medtech" | "biotech" | "pharma" | "healthtech" | "ingredients" | "lifesci_services" | "ptx" | "offshore_wind" | "solar" | "energy_storage" | "ev_charging" | "ccs" | "bioenergy" | "heat_efficiency" | "nuclear" | "grid" | "ecommerce" | "foodtech" | "traveltech" | "media" | "sports_wellness" | "fashion" | "petcare" | "agritech" | "proptech" | "contech" | "mobility" | "maritime" | "aviation_drones" | "robotics" | "circular" | "watertech" | "defence" | "advanced_mfg" | "esg")[];
+                        /** @description Any of these business models. */
+                        models?: ("Holding" | "B2B" | "B2C" | "Marketplace")[];
+                        /** @description Exclude companies with these models, e.g. ["Holding"]. Holding covers holding companies, foundations (commercial foundations and foundations) and pure investment companies (main industry 64.3 or 64.99, a holding secondary industry, or a purpose clause that names only investment or holding activity). */
+                        exclude_models?: ("Holding" | "B2B" | "B2C" | "Marketplace")[];
+                        /** @description Reporting classes under the Danish Financial Statements Act. */
+                        classes?: ("dk_gaap_b_micro" | "dk_gaap_b" | "dk_gaap_c" | "dk_gaap_c_large" | "dk_gaap_d")[];
+                        /**
+                         * @description Company status in CVR: active (default), not_ceased (also under bankruptcy, liquidation or compulsory dissolution) or all (also ceased companies – limited-liability companies that ceased within the last ten years).
+                         * @enum {string}
+                         */
+                        status?: "active" | "not_ceased" | "all";
+                        /** @description Only companies whose latest statement ends in or after this year. */
+                        latest_year_min?: number;
+                        /**
+                         * @description Has a current legal owner of this kind in CVR: a person, a company, or other (foreign or unregistered).
+                         * @enum {string}
+                         */
+                        owner_kind?: "person" | "company" | "other";
+                        /** @description A single person owns at least this share (fraction, lower CVR band), e.g. 0.5 for person-controlled companies. */
+                        owner_person_min?: number;
+                        /** @description A new executive or board member registered within this many months. */
+                        management_change_months?: number;
+                        /** @description At least this many current board members. */
+                        board_min?: number;
+                        /** @description At most this many current board members; 0 = no current board member at all (companies without a board). */
+                        board_max?: number;
+                        /** @description Only companies whose annual report is confirmed late: at least this many days past the filing deadline (1 = any late filer; 31 = more than 30 days). */
+                        late_filing_days_min?: number;
+                        /** @description Only companies that registered new articles of association in CVR within this many months (from CVR's registration texts, the same as the event articles_changed). */
+                        articles_changed_months?: number;
+                        /** @description Only companies with an active LEI (GLEIF registration status ISSUED, PENDING_TRANSFER or PENDING_ARCHIVAL). */
+                        lei_active?: boolean;
+                        /** @description Only companies that have issued a security with an ISIN (GLEIF's ISIN-to-LEI file with ANNA, through the company's LEI). */
+                        has_isin?: boolean;
+                        /** @description Only companies registered in the Peppol Directory (can receive e-invoices over Peppol). */
+                        peppol?: boolean;
+                        /** @description Only unlisted companies: leaves out every company whose own shares are admitted to trading – on a regulated market (CVR's listing attribute; a partnership, a limited partnership or a company 100 % owned by one owner never counts as listed) or, on the company's own request, on an MTF such as Nasdaq First North or Spotlight (ESMA FIRDS). Companies with only bonds on an exchange, and the owners and subsidiaries of listed companies, are unlisted. Rebuilt nightly. Only true filters; false or absent includes every company. */
+                        unlisted?: boolean;
+                        /** @description Only listed companies – those whose own shares are admitted to trading on a regulated market (CVR's listing attribute) or, on the company's own request, on an MTF such as Nasdaq First North or Spotlight (ESMA FIRDS); never bond-only issuers, owners or subsidiaries. Only true filters; false or absent includes every company. */
+                        listed?: boolean;
+                        /**
+                         * @description Where the company's own shares trade: regulated – a regulated market (CVR's listing attribute, e.g. Nasdaq Copenhagen); mtf – admitted on the company's own request to a multilateral trading facility such as Nasdaq First North Growth Market or Spotlight Stock Market (ESMA FIRDS, weekly); none – listed on neither.
+                         * @enum {string}
+                         */
+                        listing?: "regulated" | "mtf" | "none";
+                        /** @description Pro and Team: only companies that have received grants (EU FTS, CORDIS, EU structural funds, State aid from TAM) of at least this many kroner in all (0 = any grant); State aid amounts that fail the plausibility test are not counted. */
+                        funding_min_dkk?: number;
+                        /** @description Only companies where this person (unit number from search_people) has a current role. */
+                        person_id?: number;
+                        /** @description What the companies do, in your own words (Danish or English, e.g. "vindmøllevinger" or "software til tandlæger") – combined with every other filter. The phrase selects exactly the companies search_companies_semantic finds for it: those whose own texts (CVR's purpose and the annual report's main activity) or name contain every word of the phrase as the start of a word, plus those the ranking by meaning scores at least 15 (0–100) – at most 1,000 companies, best first. The answer's purpose states matches (how many companies the phrase matches in all – the same number as search_companies_semantic's total), complete (false when more match than the screen can take) and basis (meaning, or words when the language model was unavailable – then only the texts' words and names); total is how many of them also pass the other filters. Each row carries match_score and matched_text. Use sort "match" to keep the ranking by meaning; any other sort orders the matching companies by that figure. */
+                        purpose_query?: string;
+                        /**
+                         * @description Sort key (default gross_profit). "size" = gross profit, else revenue ÷ 5 – one order for companies that report different figures. "match" = best match first (only with purpose_query; otherwise the default).
+                         * @enum {string}
+                         */
+                        sort?: "size" | "gross_profit" | "revenue" | "ebit" | "net_profit" | "equity" | "solvency" | "growth" | "employees" | "cash" | "total_assets" | "revenue_growth" | "equity_growth" | "growth_3y" | "name" | "match";
+                        /**
+                         * @description Sort direction (default desc).
+                         * @enum {string}
+                         */
+                        direction?: "asc" | "desc";
+                        /** @description Rows to return (default 25). */
+                        limit?: number;
+                        /** @description Rows to skip, for paging. */
+                        offset?: number;
+                        /** @description Pro and Team: minimum raised in total in market rounds (DKK). */
+                        raised_min?: number;
+                        /** @description Pro and Team: maximum raised in total in market rounds (DKK). */
+                        raised_max?: number;
+                        /** @description Pro and Team: minimum latest post-money valuation (DKK). */
+                        post_money_min?: number;
+                        /** @description Pro and Team: maximum latest post-money valuation (DKK). */
+                        post_money_max?: number;
+                        /** @description Pro and Team: minimum step-up in value in the latest round (pre-money over the previous post-money) (fraction, 0.5 = 50 %). */
+                        step_up_min?: number;
+                        /** @description Pro and Team: maximum step-up in value in the latest round (pre-money over the previous post-money) (fraction, 0.5 = 50 %). */
+                        step_up_max?: number;
+                        /** @description Pro and Team: minimum step-up in value in the latest round in kroner (DKK). */
+                        step_up_kr_min?: number;
+                        /** @description Pro and Team: maximum step-up in value in the latest round in kroner (DKK). */
+                        step_up_kr_max?: number;
+                        /** @description Pro and Team: minimum annual value growth between the last two rounds (fraction). */
+                        step_up_annual_min?: number;
+                        /** @description Pro and Team: maximum annual value growth between the last two rounds (fraction). */
+                        step_up_annual_max?: number;
+                        /** @description Only companies that own at least one property today in the Register of Owners (Ejerfortegnelsen; the company's current ownership, rebuilt nightly). */
+                        owns_property?: boolean;
+                        /** @description Only companies that own a property with a valid energy label in class D, E, F or G (Energistyrelsen's EMOData; properties owned only by companies). */
+                        energy_dg?: boolean;
+                        /** @description Only companies that own a property in one of these planning zones (Plandata.dk's zone map at the property's address point: byzone, landzone, sommerhusomraade). */
+                        property_zones?: ("byzone" | "landzone" | "sommerhusomraade")[];
+                        /** @description Only companies whose owned properties have at least this many m² of buildings in all (BBR, buildings in use; a flat counts its own area). */
+                        property_area_min?: number;
+                        /** @description Only companies that own a property on a parcel mapped for soil contamination on V1 or V2 (DKJord at Danmarks Miljøportal; properties owned only by companies). */
+                        soil_contaminated?: boolean;
+                        /** @description Only companies whose staff costs per employee in the latest annual report are at least this (DKK a year; at least 1 employee; see screen_salaries). Each row then carries salary_per_employee. */
+                        salary_min?: number;
+                        /** @description Only companies whose staff costs per employee are at most this (DKK a year). */
+                        salary_max?: number;
+                        /** @description Pro and Team: at least this many market rounds. */
+                        rounds_min?: number;
+                        /** @description Pro and Team: a market round within this many months. */
+                        last_round_months?: number;
+                        /** @description Official municipality codes as strings (e.g. "101" (Copenhagen), "751" (Aarhus)), by the municipality of the company's address in the CVR; at most 50. */
+                        municipalities?: ("101" | "147" | "151" | "153" | "155" | "157" | "159" | "161" | "163" | "165" | "167" | "169" | "173" | "175" | "183" | "185" | "187" | "190" | "201" | "210" | "217" | "219" | "223" | "230" | "240" | "250" | "253" | "259" | "260" | "265" | "269" | "270" | "306" | "316" | "320" | "326" | "329" | "330" | "336" | "340" | "350" | "360" | "370" | "376" | "390" | "400" | "410" | "420" | "430" | "440" | "450" | "461" | "479" | "480" | "482" | "492" | "510" | "530" | "540" | "550" | "561" | "563" | "573" | "575" | "580" | "607" | "615" | "621" | "630" | "657" | "661" | "665" | "671" | "706" | "707" | "710" | "727" | "730" | "740" | "741" | "746" | "751" | "756" | "760" | "766" | "773" | "779" | "787" | "791" | "810" | "813" | "820" | "825" | "840" | "846" | "849" | "851" | "860")[];
+                        /**
+                         * @description Only companies whose CVR address lies in this region (its municipalities). municipalities, when given too, is narrower and wins.
+                         * @enum {string}
+                         */
+                        region?: "hovedstaden" | "midtjylland" | "syddanmark" | "sjaelland" | "nordjylland";
+                        /** @description Pro and Team: financial-strength grades to include (A strong, B average, C weak). Rows then carry scores (strength_score and grade). */
+                        grades?: ("A" | "B" | "C")[];
+                        /** @description Minimum gross profit (DKK). */
+                        gross_profit_min?: number;
+                        /** @description Maximum gross profit (DKK). */
+                        gross_profit_max?: number;
+                        /** @description Minimum revenue (DKK). */
+                        revenue_min?: number;
+                        /** @description Maximum revenue (DKK). */
+                        revenue_max?: number;
+                        /** @description Minimum ebit (DKK). */
+                        ebit_min?: number;
+                        /** @description Maximum ebit (DKK). */
+                        ebit_max?: number;
+                        /** @description Minimum net profit (DKK). */
+                        net_profit_min?: number;
+                        /** @description Maximum net profit (DKK). */
+                        net_profit_max?: number;
+                        /** @description Minimum equity (DKK). */
+                        equity_min?: number;
+                        /** @description Maximum equity (DKK). */
+                        equity_max?: number;
+                        /** @description Minimum solvency (fraction, 0.25 = 25 %). */
+                        solvency_min?: number;
+                        /** @description Maximum solvency (fraction, 0.25 = 25 %). */
+                        solvency_max?: number;
+                        /** @description Minimum growth (fraction, 0.25 = 25 %). */
+                        growth_min?: number;
+                        /** @description Maximum growth (fraction, 0.25 = 25 %). */
+                        growth_max?: number;
+                        /** @description Minimum employees (headcount). */
+                        employees_min?: number;
+                        /** @description Maximum employees (headcount). */
+                        employees_max?: number;
+                        /** @description Minimum cash (DKK). */
+                        cash_min?: number;
+                        /** @description Maximum cash (DKK). */
+                        cash_max?: number;
+                        /** @description Minimum total assets (DKK). */
+                        total_assets_min?: number;
+                        /** @description Maximum total assets (DKK). */
+                        total_assets_max?: number;
+                        /** @description Minimum revenue growth (fraction, 0.25 = 25 %). */
+                        revenue_growth_min?: number;
+                        /** @description Maximum revenue growth (fraction, 0.25 = 25 %). */
+                        revenue_growth_max?: number;
+                        /** @description Minimum equity growth (fraction, 0.25 = 25 %). */
+                        equity_growth_min?: number;
+                        /** @description Maximum equity growth (fraction, 0.25 = 25 %). */
+                        equity_growth_max?: number;
+                        /** @description Minimum gross-profit growth per year over three years (CAGR) (fraction, 0.25 = 25 %). */
+                        growth_3y_min?: number;
+                        /** @description Maximum gross-profit growth per year over three years (CAGR) (fraction, 0.25 = 25 %). */
+                        growth_3y_max?: number;
+                    };
+                    /** @description Alert on companies entering and exiting (default true). */
+                    follow?: boolean;
+                    /** @description Share with the account's team (Team plan). */
+                    shared?: boolean;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Credits the call cost (also as x-delemin-kreditter for older clients). */
+                    "x-delemin-credits"?: number;
+                    /** @description Calls allowed this month on the key. */
+                    "x-ratelimit-limit"?: number;
+                    /** @description Calls left this month. */
+                    "x-ratelimit-remaining"?: number;
+                    /** @description Free keys: calls allowed today. */
+                    "x-ratelimit-daily-limit"?: number;
+                    /** @description Free keys: calls left today. */
+                    "x-ratelimit-daily-remaining"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["create_segment_response"];
+                };
+            };
+            /** @description Invalid filters or the plan's number of segments is reached */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing or invalid key */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Credits used up or the monthly cap reached */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Rate limited or quota exceeded */
+            429: {
+                headers: {
+                    /** @description Seconds to wait. */
+                    "retry-after"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Authorisation temporarily unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    get_segment_changes: {
+        parameters: {
+            query?: {
+                /** @description One segment's id from list_segments (default all of the account's segments). */
+                segment_id?: string;
+                /**
+                 * @description Changes from this day (YYYY-MM-DD; default 30 days back).
+                 * @example 2026-01-01
+                 */
+                since?: string;
+                /**
+                 * @description Changes to return (default 200, at most 500).
+                 * @example 10
+                 */
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Credits the call cost (also as x-delemin-kreditter for older clients). */
+                    "x-delemin-credits"?: number;
+                    /** @description Calls allowed this month on the key. */
+                    "x-ratelimit-limit"?: number;
+                    /** @description Calls left this month. */
+                    "x-ratelimit-remaining"?: number;
+                    /** @description Free keys: calls allowed today. */
+                    "x-ratelimit-daily-limit"?: number;
+                    /** @description Free keys: calls left today. */
+                    "x-ratelimit-daily-remaining"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["get_segment_changes_response"];
+                };
+            };
+            /** @description Invalid argument or JSON body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Missing or invalid key */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Credits used up or the monthly cap reached */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Rate limited or quota exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authorisation temporarily unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    get_segment_members: {
+        parameters: {
+            query?: {
+                /**
+                 * @description Changes from this day (YYYY-MM-DD; default 90 days back).
+                 * @example 2026-01-01
+                 */
+                since?: string;
+                /**
+                 * @description Companies to return (default 100, at most 1,000).
+                 * @example 10
+                 */
+                limit?: number;
+                /**
+                 * @description Companies to skip.
+                 * @example 0
+                 */
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                /** @description The segment's id from list_segments. */
+                segment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Credits the call cost (also as x-delemin-kreditter for older clients). */
+                    "x-delemin-credits"?: number;
+                    /** @description Calls allowed this month on the key. */
+                    "x-ratelimit-limit"?: number;
+                    /** @description Calls left this month. */
+                    "x-ratelimit-remaining"?: number;
+                    /** @description Free keys: calls allowed today. */
+                    "x-ratelimit-daily-limit"?: number;
+                    /** @description Free keys: calls left today. */
+                    "x-ratelimit-daily-remaining"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["get_segment_members_response"];
+                };
+            };
+            /** @description Invalid argument or JSON body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Missing or invalid key */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Credits used up or the monthly cap reached */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Rate limited or quota exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authorisation temporarily unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    list_pipelines: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Credits the call cost (also as x-delemin-kreditter for older clients). */
+                    "x-delemin-credits"?: number;
+                    /** @description Calls allowed this month on the key. */
+                    "x-ratelimit-limit"?: number;
+                    /** @description Calls left this month. */
+                    "x-ratelimit-remaining"?: number;
+                    /** @description Free keys: calls allowed today. */
+                    "x-ratelimit-daily-limit"?: number;
+                    /** @description Free keys: calls left today. */
+                    "x-ratelimit-daily-remaining"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["list_pipelines_response"];
+                };
+            };
+            /** @description Invalid argument or JSON body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Missing or invalid key */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Credits used up or the monthly cap reached */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Rate limited or quota exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authorisation temporarily unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    get_pipeline: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The pipeline's id from list_pipelines. */
+                pipeline_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Credits the call cost (also as x-delemin-kreditter for older clients). */
+                    "x-delemin-credits"?: number;
+                    /** @description Calls allowed this month on the key. */
+                    "x-ratelimit-limit"?: number;
+                    /** @description Calls left this month. */
+                    "x-ratelimit-remaining"?: number;
+                    /** @description Free keys: calls allowed today. */
+                    "x-ratelimit-daily-limit"?: number;
+                    /** @description Free keys: calls left today. */
+                    "x-ratelimit-daily-remaining"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["get_pipeline_response"];
+                };
+            };
+            /** @description Invalid argument or JSON body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Missing or invalid key */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Credits used up or the monthly cap reached */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Rate limited or quota exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authorisation temporarily unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    move_pipeline_item: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The pipeline's id (with cvr, or to check the card's pipeline). */
+                pipeline_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description The card's id from get_pipeline. */
+                    item_id?: string;
+                    /** @description The company's CVR number, with pipeline_id, instead of item_id. */
+                    cvr?: number;
+                    /** @description The new stage's id from get_pipeline. */
+                    stage_id?: string;
+                    /** @description The new stage's name (instead of stage_id), e.g. »Møde«. */
+                    stage?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Credits the call cost (also as x-delemin-kreditter for older clients). */
+                    "x-delemin-credits"?: number;
+                    /** @description Calls allowed this month on the key. */
+                    "x-ratelimit-limit"?: number;
+                    /** @description Calls left this month. */
+                    "x-ratelimit-remaining"?: number;
+                    /** @description Free keys: calls allowed today. */
+                    "x-ratelimit-daily-limit"?: number;
+                    /** @description Free keys: calls left today. */
+                    "x-ratelimit-daily-remaining"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["move_pipeline_item_response"];
+                };
+            };
+            /** @description Unknown card or stage */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing or invalid key */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Credits used up or the monthly cap reached */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description No such pipeline or card on this account */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Rate limited or quota exceeded */
+            429: {
+                headers: {
+                    /** @description Seconds to wait. */
+                    "retry-after"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Authorisation temporarily unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    set_pipeline_item: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The pipeline's id (with cvr). */
+                pipeline_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description The card's id from get_pipeline. */
+                    item_id?: string;
+                    /** @description The company's CVR number, with pipeline_id, instead of item_id. */
+                    cvr?: number;
+                    /** @description The next step, e.g. »Ring til direktøren«. */
+                    next_step?: string;
+                    /** @description The due date as YYYY-MM-DD. */
+                    due_on?: string;
+                    /** @description The card's value in kroner – the account's own figure. */
+                    value_dkk?: number;
+                    /** @description Probability in per cent (0–100), instead of the stage's. */
+                    probability?: number;
+                    /** @description Fields to empty: next_step, due_on, value_dkk, probability (probability then follows the stage again). */
+                    clear?: ("next_step" | "due_on" | "value_dkk" | "probability")[];
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Credits the call cost (also as x-delemin-kreditter for older clients). */
+                    "x-delemin-credits"?: number;
+                    /** @description Calls allowed this month on the key. */
+                    "x-ratelimit-limit"?: number;
+                    /** @description Calls left this month. */
+                    "x-ratelimit-remaining"?: number;
+                    /** @description Free keys: calls allowed today. */
+                    "x-ratelimit-daily-limit"?: number;
+                    /** @description Free keys: calls left today. */
+                    "x-ratelimit-daily-remaining"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["set_pipeline_item_response"];
+                };
+            };
+            /** @description Unknown card or nothing to change */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing or invalid key */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Credits used up or the monthly cap reached */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description No such pipeline or card on this account */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Rate limited or quota exceeded */
+            429: {
+                headers: {
+                    /** @description Seconds to wait. */
+                    "retry-after"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Authorisation temporarily unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    get_company_register: {
+        parameters: {
+            query?: {
+                /**
+                 * @description Rows of each list to return (default 25, at most 500); paging gives the total.
+                 * @example 10
+                 */
+                limit?: number;
+                /**
+                 * @description Rows to skip in each list (default 0).
+                 * @example 0
+                 */
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                /**
+                 * @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too).
+                 * @example 59388517
+                 */
                 cvr: string;
             };
             cookie?: never;
@@ -8615,12 +13288,18 @@ export interface operations {
     get_company_people: {
         parameters: {
             query?: {
-                /** @description A past day, YYYY-MM-DD (paid plans): the roles and owners in force on that day, with changes_since up to today. */
+                /**
+                 * @description A past day, YYYY-MM-DD (paid plans): the roles and owners in force on that day, with changes_since up to today.
+                 * @example 2025-12-31
+                 */
                 as_of?: string;
             };
             header?: never;
             path: {
-                /** @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too). */
+                /**
+                 * @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too).
+                 * @example 59388517
+                 */
                 cvr: string;
             };
             cookie?: never;
@@ -8703,16 +13382,25 @@ export interface operations {
             query?: {
                 /** @description Person id from search_people. */
                 person_id?: number;
-                /** @description Levels to follow (default 3). */
+                /**
+                 * @description Levels to follow (default 3).
+                 * @example 2
+                 */
                 depth?: number;
                 /** @description Also ended direct ownerships and companies since dissolved, marked current false with the date ended. Default false. */
                 include_former?: boolean;
-                /** @description A past day, YYYY-MM-DD (companies only, paid plans): the direct owners and directly owned companies in force on that day, with changes_since up to today. The chain beyond one link is returned for today only. */
+                /**
+                 * @description A past day, YYYY-MM-DD (companies only, paid plans): the direct owners and directly owned companies in force on that day, with changes_since up to today. The chain beyond one link is returned for today only.
+                 * @example 2025-12-31
+                 */
                 as_of?: string;
             };
             header?: never;
             path: {
-                /** @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too). */
+                /**
+                 * @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too).
+                 * @example 59388517
+                 */
                 cvr: string;
             };
             cookie?: never;
@@ -8798,7 +13486,10 @@ export interface operations {
             };
             header?: never;
             path: {
-                /** @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too). */
+                /**
+                 * @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too).
+                 * @example 59388517
+                 */
                 cvr: string;
             };
             cookie?: never;
@@ -8884,7 +13575,10 @@ export interface operations {
             };
             header?: never;
             path: {
-                /** @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too). */
+                /**
+                 * @description Danish CVR number, 8 digits as a string, e.g. "59388517" (an integer is accepted too).
+                 * @example 29915458
+                 */
                 cvr: string;
             };
             cookie?: never;
@@ -8965,9 +13659,15 @@ export interface operations {
     search_people: {
         parameters: {
             query: {
-                /** @description The person's name. */
+                /**
+                 * @description The person's name.
+                 * @example Hansen
+                 */
                 q: string;
-                /** @description Maximum results (default 8). */
+                /**
+                 * @description Maximum results (default 8).
+                 * @example 5
+                 */
                 limit?: number;
             };
             header?: never;
@@ -9634,7 +14334,10 @@ export interface operations {
     find_properties_at_address: {
         parameters: {
             query?: {
-                /** @description Street name and house number, optionally floor/door, postcode and town – e.g. »Vesterbrogade 3, 1620 København V«. */
+                /**
+                 * @description Street name and house number, optionally floor/door, postcode and town – e.g. »Vesterbrogade 3, 1620 København V«.
+                 * @example Nils Foss Allé 1, 3400 Hillerød
+                 */
                 address?: string;
                 /** @description One property's BFE number instead of an address (from a link /ejendom/<BFE> or another tool). */
                 bfe?: number;
@@ -9882,6 +14585,97 @@ export interface operations {
             };
         };
     };
+    find_company_by_contact: {
+        parameters: {
+            query: {
+                /**
+                 * @description A phone number (8 digits for a Danish one, +45 optional) or a whole e-mail address.
+                 * @example +45 44 44 88 88
+                 */
+                q: string;
+                /**
+                 * @description Companies to return (default 10, at most 25).
+                 * @example 10
+                 */
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Credits the call cost (also as x-delemin-kreditter for older clients). */
+                    "x-delemin-credits"?: number;
+                    /** @description Calls allowed this month on the key. */
+                    "x-ratelimit-limit"?: number;
+                    /** @description Calls left this month. */
+                    "x-ratelimit-remaining"?: number;
+                    /** @description Free keys: calls allowed today. */
+                    "x-ratelimit-daily-limit"?: number;
+                    /** @description Free keys: calls left today. */
+                    "x-ratelimit-daily-remaining"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["find_company_by_contact_response"];
+                };
+            };
+            /** @description Invalid argument or JSON body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Missing or invalid key */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Credits used up or the monthly cap reached */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Rate limited or quota exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authorisation temporarily unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
     get_person_path: {
         parameters: {
             query: {
@@ -9985,6 +14779,13 @@ export interface operations {
                 };
                 content?: never;
             };
+            /** @description Missing or invalid key */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
         };
     };
     subscribe_hook: {
@@ -9996,6 +14797,11 @@ export interface operations {
         };
         requestBody?: {
             content: {
+                /**
+                 * @example {
+                 *       "event": "company.annual_report"
+                 *     }
+                 */
                 "application/json": {
                     /**
                      * Format: uri
@@ -10015,15 +14821,22 @@ export interface operations {
                 };
                 content?: never;
             };
-            /** @description Invalid URL */
+            /** @description Invalid URL, unknown event type, or the plan's number of webhooks is reached */
             400: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content?: never;
             };
-            /** @description Plan limit */
-            403: {
+            /** @description Missing or invalid key */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Webhooks need Pro or Team */
+            402: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -10049,12 +14862,29 @@ export interface operations {
                 };
                 content?: never;
             };
+            /** @description Missing or invalid key */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description No such webhook for this key's account */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
         };
     };
     sample_hook_events: {
         parameters: {
             query?: {
-                /** @description One event kind (e.g. bankruptcy or company.bankruptcy): that kind's sample only. */
+                /**
+                 * @description One event kind (e.g. bankruptcy or company.bankruptcy): that kind's sample only.
+                 * @example bankruptcy
+                 */
                 event?: string;
             };
             header?: never;
@@ -10077,6 +14907,13 @@ export interface operations {
                 };
                 content?: never;
             };
+            /** @description Missing or invalid key */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
         };
     };
     test_hook_event: {
@@ -10090,6 +14927,11 @@ export interface operations {
         };
         requestBody?: {
             content: {
+                /**
+                 * @example {
+                 *       "event": "capital_injection"
+                 *     }
+                 */
                 "application/json": {
                     /** @description The event kind, e.g. bankruptcy, capital_injection or acquired (default capital_injection). */
                     event?: string;
@@ -10106,6 +14948,13 @@ export interface operations {
             };
             /** @description Unknown event kind, or a chat channel */
             400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing or invalid key */
+            401: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -10130,17 +14979,32 @@ export interface operations {
     list_valuation_rounds: {
         parameters: {
             query?: {
-                /** @description Only this sector. */
+                /**
+                 * @description Only this sector.
+                 * @example Teknologi
+                 */
                 sector?: "Teknologi" | "Life science" | "Fast ejendom" | "Energi" | "Finans" | "Forbrug" | "Industri" | "Byggeri" | "Transport" | "Rådgivning" | "Landbrug";
-                /** @description Only this year. */
+                /**
+                 * @description Only this year.
+                 * @example 2025
+                 */
                 year?: number;
                 /** @description Minimum investment (DKK). */
                 min_investment?: number;
-                /** @description Order (default date). */
+                /**
+                 * @description Order (default date).
+                 * @example date
+                 */
                 sort?: "date" | "investment" | "post_money";
-                /** @description Rows (default 15). */
+                /**
+                 * @description Rows (default 15).
+                 * @example 5
+                 */
                 limit?: number;
-                /** @description Rows to skip. */
+                /**
+                 * @description Rows to skip.
+                 * @example 0
+                 */
                 offset?: number;
                 /** @description rounds (default): the capital rounds, each with its own value (»delemin's picture«); all: every capital registration with its type, price and amount (»All registrations«). */
                 view?: "rounds" | "all";
@@ -10225,17 +15089,29 @@ export interface operations {
     get_investors: {
         parameters: {
             query?: {
-                /** @description Look-back in months (default 24). */
+                /**
+                 * @description Look-back in months (default 24).
+                 * @example 24
+                 */
                 months?: number;
                 /** @description Only this investor type. */
                 kind?: "Business angel" | "Venturefond" | "Family office" | "Holdingselskab" | "Corporate" | "Udenlandsk investor";
                 /** @description Only deals in this sector or vertical. */
                 sector?: "Teknologi" | "Life science" | "Fast ejendom" | "Energi" | "Finans" | "Forbrug" | "Industri" | "Byggeri" | "Transport" | "Rådgivning" | "Landbrug" | "SaaS" | "Fintech" | "Medtech" | "Biotech" | "Pharma" | "Proptech" | "Legaltech" | "Cleantech" | "Foodtech" | "Gaming" | "E-handel";
-                /** @description Order (default deals). */
+                /**
+                 * @description Order (default deals).
+                 * @example deals
+                 */
                 sort?: "deals" | "invested" | "median_ticket" | "latest";
-                /** @description Rows (default 25). */
+                /**
+                 * @description Rows (default 25).
+                 * @example 5
+                 */
                 limit?: number;
-                /** @description Rows to skip. */
+                /**
+                 * @description Rows to skip.
+                 * @example 0
+                 */
                 offset?: number;
             };
             header?: never;
@@ -10320,7 +15196,10 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description person, company or other. */
+                /**
+                 * @description person, company or other.
+                 * @example company
+                 */
                 party_kind: "person" | "company" | "other";
                 /** @description The investor's id (CVR for companies). */
                 party_id: number;
@@ -10403,21 +15282,39 @@ export interface operations {
     get_bankruptcies: {
         parameters: {
             query?: {
-                /** @description Kinds (default all four). */
+                /**
+                 * @description Kinds (default all four).
+                 * @example bankruptcy
+                 */
                 kinds?: string;
-                /** @description From date, YYYY-MM-DD (default 30 days ago). */
+                /**
+                 * @description From date, YYYY-MM-DD (default 30 days ago).
+                 * @example 2026-01-01
+                 */
                 from?: string;
-                /** @description To date, YYYY-MM-DD (default today). */
+                /**
+                 * @description To date, YYYY-MM-DD (default today).
+                 * @example 2026-12-31
+                 */
                 to?: string;
                 /** @description Only this sector or vertical. */
                 sector?: "Teknologi" | "Life science" | "Fast ejendom" | "Energi" | "Finans" | "Forbrug" | "Industri" | "Byggeri" | "Transport" | "Rådgivning" | "Landbrug" | "SaaS" | "Fintech" | "Medtech" | "Biotech" | "Pharma" | "Proptech" | "Legaltech" | "Cleantech" | "Foodtech" | "Gaming" | "E-handel";
-                /** @description Only this municipality, e.g. København. */
+                /**
+                 * @description Only this municipality, e.g. København.
+                 * @example 101
+                 */
                 municipality?: string;
                 /** @description Only companies with at least this many employees. */
                 min_employees?: number;
-                /** @description Rows (default 25). */
+                /**
+                 * @description Rows (default 25).
+                 * @example 5
+                 */
                 limit?: number;
-                /** @description Rows to skip, for paging through total. */
+                /**
+                 * @description Rows to skip, for paging through total.
+                 * @example 0
+                 */
                 offset?: number;
             };
             header?: never;
@@ -10500,21 +15397,42 @@ export interface operations {
     list_new_companies: {
         parameters: {
             query?: {
-                /** @description Founded on or after, YYYY-MM-DD (default the first day of the month of to). */
+                /**
+                 * @description Founded on or after, YYYY-MM-DD (default the first day of the month of to).
+                 * @example 2026-01-01
+                 */
                 from?: string;
-                /** @description Founded on or before, YYYY-MM-DD (default today). */
+                /**
+                 * @description Founded on or before, YYYY-MM-DD (default today).
+                 * @example 2026-12-31
+                 */
                 to?: string;
-                /** @description Only this municipality by name, e.g. Aarhus or København. */
+                /**
+                 * @description Only this municipality by name, e.g. Aarhus or København.
+                 * @example Aarhus
+                 */
                 municipality?: string;
-                /** @description Only this municipality by its official code, e.g. 101 for Copenhagen. */
+                /**
+                 * @description Only this municipality by its official code, e.g. 101 for Copenhagen.
+                 * @example 101
+                 */
                 municipality_code?: number;
-                /** @description Only industry codes starting with these digits (DB25, 2–6 digits). */
+                /**
+                 * @description Only industry codes starting with these digits (DB25, 2–6 digits).
+                 * @example 62
+                 */
                 industry?: string;
                 /** @description Only these forms: aps, as, ivs, other (the other limited forms). */
                 forms?: string;
-                /** @description Rows (default 25). */
+                /**
+                 * @description Rows (default 25).
+                 * @example 5
+                 */
                 limit?: number;
-                /** @description Rows to skip, for paging through total. */
+                /**
+                 * @description Rows to skip, for paging through total.
+                 * @example 0
+                 */
                 offset?: number;
             };
             header?: never;
@@ -10599,17 +15517,35 @@ export interface operations {
             query?: {
                 /** @description Only this company (8 digits). Required on free keys. */
                 cvr?: string;
-                /** @description Kinds (default all). */
+                /**
+                 * @description Kinds (default all).
+                 * @example claims_meeting
+                 */
                 kinds?: string;
-                /** @description From date, YYYY-MM-DD (default today). */
+                /**
+                 * @description From date, YYYY-MM-DD (default today).
+                 * @example 2026-01-01
+                 */
                 from?: string;
-                /** @description To date, YYYY-MM-DD (default 90 days ahead; at most 366 on Pro and Team, 30 on free keys). */
+                /**
+                 * @description To date, YYYY-MM-DD (default 90 days ahead; at most 366 on Pro and Team, 30 on free keys).
+                 * @example 2026-12-31
+                 */
                 to?: string;
-                /** @description Only companies in this municipality (official three-digit code, e.g. 101 for Copenhagen). */
+                /**
+                 * @description Only companies in this municipality (official three-digit code, e.g. 101 for Copenhagen).
+                 * @example 101
+                 */
                 municipality_code?: string;
-                /** @description Only this industry section (NACE/DB25 letter A–V, e.g. C manufacturing, F construction). */
+                /**
+                 * @description Only this industry section (NACE/DB25 letter A–V, e.g. C manufacturing, F construction).
+                 * @example J
+                 */
                 section?: string;
-                /** @description Rows (default 100). */
+                /**
+                 * @description Rows (default 100).
+                 * @example 5
+                 */
                 limit?: number;
             };
             header?: never;
@@ -10692,7 +15628,10 @@ export interface operations {
     compare_companies: {
         parameters: {
             query: {
-                /** @description CVR numbers (8 digits). */
+                /**
+                 * @description CVR numbers (8 digits).
+                 * @example 59388517,29915458
+                 */
                 cvrs: string;
             };
             header?: never;
@@ -10772,12 +15711,104 @@ export interface operations {
             };
         };
     };
+    screen_kyc: {
+        parameters: {
+            query: {
+                /**
+                 * @description CVR numbers (8 digits), at most 100.
+                 * @example 59388517,29915458
+                 */
+                cvrs: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Credits the call cost (also as x-delemin-kreditter for older clients). */
+                    "x-delemin-credits"?: number;
+                    /** @description Calls allowed this month on the key. */
+                    "x-ratelimit-limit"?: number;
+                    /** @description Calls left this month. */
+                    "x-ratelimit-remaining"?: number;
+                    /** @description Free keys: calls allowed today. */
+                    "x-ratelimit-daily-limit"?: number;
+                    /** @description Free keys: calls left today. */
+                    "x-ratelimit-daily-remaining"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["screen_kyc_response"];
+                };
+            };
+            /** @description Invalid argument or JSON body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Missing or invalid key */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Credits used up or the monthly cap reached */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Rate limited or quota exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authorisation temporarily unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
     get_peer_set: {
         parameters: {
             query: {
-                /** @description CVR numbers (8 digits), the focus company first. */
+                /**
+                 * @description CVR numbers (8 digits), the focus company first.
+                 * @example 32658083,17889699,36704608,25357469,17512692
+                 */
                 cvrs: string;
-                /** @description Reference date YYYY-12-31 (default the latest 31 December). */
+                /**
+                 * @description Reference date YYYY-12-31 (default 31 December last year; before 1 July the year before, as most reports are filed by then).
+                 * @example 2025-12-31
+                 */
                 reference_date?: string;
             };
             header?: never;
@@ -10860,7 +15891,10 @@ export interface operations {
     get_capital_flows: {
         parameters: {
             query?: {
-                /** @description Group by sectors (default) or verticals. */
+                /**
+                 * @description Group by sectors (default) or verticals.
+                 * @example sectors
+                 */
                 by?: "sectors" | "verticals";
                 /** @description Leave holding companies out (default true). */
                 exclude_holding?: "true" | "false";
@@ -10945,10 +15979,18 @@ export interface operations {
     get_municipalities: {
         parameters: {
             query?: {
-                /** @description Only companies in this sector (as in get_screen_facets). */
+                /**
+                 * @description Only companies in this sector (as in get_screen_facets).
+                 * @example Teknologi
+                 */
                 sector?: string;
                 /** @description Only companies in this vertical. */
                 vertical?: string;
+                /**
+                 * @description One municipality, or several separated by commas – by name (»Brønderslev«) or official code (»810«). Leave it out for all 98.
+                 * @example 101
+                 */
+                municipality?: string;
             };
             header?: never;
             path?: never;
@@ -11030,9 +16072,15 @@ export interface operations {
     get_trending: {
         parameters: {
             query?: {
-                /** @description week (default): the last finished Monday–Sunday week; rolling: the last 7 complete days. */
+                /**
+                 * @description week (default): the last finished Monday–Sunday week; rolling: the last 7 complete days.
+                 * @example week
+                 */
                 scope?: "week" | "rolling";
-                /** @description Rows (default 20). */
+                /**
+                 * @description Rows (default 20).
+                 * @example 5
+                 */
                 limit?: number;
             };
             header?: never;
@@ -11195,11 +16243,17 @@ export interface operations {
     get_property_overview: {
         parameters: {
             query?: {
-                /** @description Official municipality code, e.g. 101 (Copenhagen), 751 (Aarhus). */
+                /**
+                 * @description Official municipality code, e.g. 101 (Copenhagen), 751 (Aarhus).
+                 * @example 751
+                 */
                 municipality?: number;
                 /** @description Only companies in this sector. */
                 sector?: "Teknologi" | "Life science" | "Fast ejendom" | "Energi" | "Finans" | "Forbrug" | "Industri" | "Byggeri" | "Transport" | "Rådgivning" | "Landbrug";
-                /** @description Building-use group (BBR use code group): 100 housing, 210 agriculture, 220 industry, 230 energy and utilities, 310 transport and garages, 320 office, trade and storage, 330 hotel, restaurant and service, 410 culture, 420 education and research, 430 health, 440 institutions, 510 holiday homes, 530 sport, 900 garages and outbuildings, none = no buildings in BBR (and the 90s for other). */
+                /**
+                 * @description Building-use group (BBR use code group): 100 housing, 210 agriculture, 220 industry, 230 energy and utilities, 310 transport and garages, 320 office, trade and storage, 330 hotel, restaurant and service, 410 culture, 420 education and research, 430 health, 440 institutions, 510 holiday homes, 530 sport, 900 garages and outbuildings, none = no buildings in BBR (and the 90s for other).
+                 * @example 320
+                 */
                 use?: "100" | "210" | "220" | "230" | "290" | "310" | "320" | "330" | "390" | "410" | "420" | "430" | "440" | "490" | "510" | "520" | "530" | "540" | "590" | "900" | "none";
                 /** @description Main building built in or after this year. */
                 built_from?: number;
@@ -11211,7 +16265,10 @@ export interface operations {
                 value_max?: number;
                 /** @description Company size by employees: s1 under 10, s2 10–49, s3 50–199, s4 200 or more. */
                 size?: "s1" | "s2" | "s3" | "s4";
-                /** @description Rows in each of the three lists (default 25). */
+                /**
+                 * @description Rows in each of the three lists (default 25).
+                 * @example 5
+                 */
                 limit?: number;
             };
             header?: never;
@@ -11294,7 +16351,10 @@ export interface operations {
     get_property_trades: {
         parameters: {
             query?: {
-                /** @description Trades and owners to return (default 50). */
+                /**
+                 * @description Trades and owners to return (default 50).
+                 * @example 5
+                 */
                 limit?: number;
             };
             header?: never;
@@ -11377,9 +16437,15 @@ export interface operations {
     get_announcements: {
         parameters: {
             query?: {
-                /** @description company_announcement or press_release (default both). */
+                /**
+                 * @description company_announcement or press_release (default both).
+                 * @example company_announcement
+                 */
                 type?: "company_announcement" | "press_release";
-                /** @description Period in days: 7 or 30 (default 30); 90 or 365 with Pro or Team. */
+                /**
+                 * @description Period in days: 7 or 30 (default 30); 90 or 365 with Pro or Team.
+                 * @example 30
+                 */
                 days?: number;
                 /** @description Also senders that are not matched to a company in CVR (default false). */
                 all?: boolean;
@@ -11387,9 +16453,15 @@ export interface operations {
                 cvr?: string;
                 /** @description Pro and Team: search the headlines. */
                 q?: string;
-                /** @description Pro and Team: page (40 items a page). */
+                /**
+                 * @description Pro and Team: page (40 items a page).
+                 * @example 1
+                 */
                 page?: number;
-                /** @description Items to return from the page (default 40, at most 40); paging gives the total and the next page. */
+                /**
+                 * @description Items to return from the page (default 40, at most 40); paging gives the total and the next page.
+                 * @example 10
+                 */
                 limit?: number;
             };
             header?: never;
@@ -11472,11 +16544,20 @@ export interface operations {
     list_ownership_changes: {
         parameters: {
             query?: {
-                /** @description 3m, 12m (default), 3y or all (from 2016). */
+                /**
+                 * @description 3m, 12m (default), 3y or all (from 2016).
+                 * @example 3m
+                 */
                 period?: "3m" | "12m" | "3y" | "all";
-                /** @description One calendar year instead of a period, e.g. 2024. */
+                /**
+                 * @description One calendar year instead of a period, e.g. 2024.
+                 * @example 2025
+                 */
                 year?: number;
-                /** @description Only these stake classes (after the buy). */
+                /**
+                 * @description Only these stake classes (after the buy).
+                 * @example full
+                 */
                 stake?: string;
                 /** @description new (a new owner) and/or increase (an owner that bought more). */
                 movement?: string;
@@ -11488,7 +16569,10 @@ export interface operations {
                 vertical?: "SaaS" | "Fintech" | "Medtech" | "Biotech" | "Pharma" | "Proptech" | "Legaltech" | "Cleantech" | "Foodtech" | "Gaming" | "E-handel";
                 /** @description Only targets with their CVR address in this region. */
                 region?: "hovedstaden" | "midtjylland" | "syddanmark" | "sjaelland" | "nordjylland";
-                /** @description Official municipality code of the target's CVR address, e.g. 101 (Copenhagen), 751 (Aarhus). */
+                /**
+                 * @description Official municipality code of the target's CVR address, e.g. 101 (Copenhagen), 751 (Aarhus).
+                 * @example 101
+                 */
                 municipality?: number;
                 /** @description Target's gross profit before the deal: lt1 (under DKK 1m), 1-5, 5-25, 25-100, 100+ (DKK m) or none (no statement). */
                 size?: "lt1" | "1-5" | "5-25" | "25-100" | "100+" | "none";
@@ -11500,9 +16584,15 @@ export interface operations {
                 include_partner?: boolean;
                 /** @description date (newest first, default) or size (largest target first). */
                 order?: "date" | "size";
-                /** @description Rows (default 50). */
+                /**
+                 * @description Rows (default 50).
+                 * @example 5
+                 */
                 limit?: number;
-                /** @description Rows to skip. */
+                /**
+                 * @description Rows to skip.
+                 * @example 0
+                 */
                 offset?: number;
             };
             header?: never;
@@ -11587,11 +16677,20 @@ export interface operations {
             query?: {
                 /** @description buy (default) or sell. */
                 side?: "buy" | "sell";
-                /** @description 3m, 12m (default), 3y or all (from 2016). */
+                /**
+                 * @description 3m, 12m (default), 3y or all (from 2016).
+                 * @example 12m
+                 */
                 period?: "3m" | "12m" | "3y" | "all";
-                /** @description One calendar year instead of a period, e.g. 2024. */
+                /**
+                 * @description One calendar year instead of a period, e.g. 2024.
+                 * @example 2025
+                 */
                 year?: number;
-                /** @description Order (default count). */
+                /**
+                 * @description Order (default count).
+                 * @example count
+                 */
                 rank?: "count" | "size" | "full" | "majority" | "exits";
                 /** @description Only these stake classes. */
                 stake?: string;
@@ -11603,7 +16702,10 @@ export interface operations {
                 vertical?: "SaaS" | "Fintech" | "Medtech" | "Biotech" | "Pharma" | "Proptech" | "Legaltech" | "Cleantech" | "Foodtech" | "Gaming" | "E-handel";
                 /** @description Only targets with their CVR address in this region. */
                 region?: "hovedstaden" | "midtjylland" | "syddanmark" | "sjaelland" | "nordjylland";
-                /** @description Official municipality code of the target's CVR address. */
+                /**
+                 * @description Official municipality code of the target's CVR address.
+                 * @example 101
+                 */
                 municipality?: number;
                 /** @description Target's gross profit before the deal (DKK m bands, or none). */
                 size?: "lt1" | "1-5" | "5-25" | "25-100" | "100+" | "none";
@@ -11613,7 +16715,10 @@ export interface operations {
                 include_internal?: boolean;
                 /** @description Also partner admissions in a P/S (default false). */
                 include_partner?: boolean;
-                /** @description Rows (default 25; free keys 10). */
+                /**
+                 * @description Rows (default 25; free keys 10).
+                 * @example 5
+                 */
                 limit?: number;
             };
             header?: never;
@@ -11696,9 +16801,15 @@ export interface operations {
     list_momentum: {
         parameters: {
             query?: {
-                /** @description Only companies with this sector tag. */
+                /**
+                 * @description Only companies with this sector tag.
+                 * @example Teknologi
+                 */
                 sector?: "Teknologi" | "Life science" | "Fast ejendom" | "Energi" | "Finans" | "Forbrug" | "Industri" | "Byggeri" | "Transport" | "Rådgivning" | "Landbrug";
-                /** @description Official municipality code of the CVR address, e.g. 101 (Copenhagen), 751 (Aarhus). */
+                /**
+                 * @description Official municipality code of the CVR address, e.g. 101 (Copenhagen), 751 (Aarhus).
+                 * @example 101
+                 */
                 municipality?: number;
                 /** @description At least this many employees a year before (default 10; the page offers 10, 25, 50, 100 and 250). */
                 min_employees?: number;
@@ -11706,9 +16817,15 @@ export interface operations {
                 signals?: string;
                 /** @description Count employee growth by merger uncapped (default false: at most 20 points). */
                 include_merger?: boolean;
-                /** @description Rows (default 50; free keys 3). */
+                /**
+                 * @description Rows (default 50; free keys 3).
+                 * @example 5
+                 */
                 limit?: number;
-                /** @description Rows to skip. */
+                /**
+                 * @description Rows to skip.
+                 * @example 0
+                 */
                 offset?: number;
             };
             header?: never;
@@ -11791,11 +16908,20 @@ export interface operations {
     list_allowance_ranking: {
         parameters: {
             query?: {
-                /** @description First year (default 2013). */
+                /**
+                 * @description First year (default 2013).
+                 * @example 2024
+                 */
                 from?: number;
-                /** @description Last year (default: the latest full year in the file). */
+                /**
+                 * @description Last year (default: the latest full year in the file).
+                 * @example 2025
+                 */
                 to?: number;
-                /** @description company (default) or group. */
+                /**
+                 * @description company (default) or group.
+                 * @example company
+                 */
                 level?: "company" | "group";
                 /** @description givers, receivers or both (default). */
                 side?: "givers" | "receivers" | "both";
@@ -11803,7 +16929,10 @@ export interface operations {
                 only_free?: boolean;
                 /** @description net (default: the largest net each way), out, in, allocation, verified, surplus or passed_on. */
                 sort?: "net" | "out" | "in" | "allocation" | "verified" | "surplus" | "passed_on";
-                /** @description Rows each way (default 25). */
+                /**
+                 * @description Rows each way (default 25).
+                 * @example 5
+                 */
                 limit?: number;
             };
             header?: never;
@@ -11888,11 +17017,17 @@ export interface operations {
             query?: {
                 /** @description Only companies with this sector tag. */
                 sector?: "Teknologi" | "Life science" | "Fast ejendom" | "Energi" | "Finans" | "Forbrug" | "Industri" | "Byggeri" | "Transport" | "Rådgivning" | "Landbrug";
-                /** @description Official municipality code of the CVR address, e.g. 101 (Copenhagen), 751 (Aarhus). */
+                /**
+                 * @description Official municipality code of the CVR address, e.g. 101 (Copenhagen), 751 (Aarhus).
+                 * @example 101
+                 */
                 municipality?: number;
                 /** @description Gross profit band in DKK m (the universe is 15–150). */
                 size?: "15-30" | "30-75" | "75-150";
-                /** @description At least this many points: 0, 70, 85 (default) or 100. */
+                /**
+                 * @description At least this many points: 0, 70, 85 (default) or 100.
+                 * @example 85
+                 */
                 min_points?: number;
                 /** @description Only companies where these signals give points. */
                 require?: string;
@@ -11900,9 +17035,15 @@ export interface operations {
                 include_group?: boolean;
                 /** @description points (default), owners (longest unchanged first), management, equity (largest first) or gross_profit. */
                 sort?: "points" | "owners" | "management" | "equity" | "gross_profit";
-                /** @description Rows (default 50). */
+                /**
+                 * @description Rows (default 50).
+                 * @example 5
+                 */
                 limit?: number;
-                /** @description Rows to skip. */
+                /**
+                 * @description Rows to skip.
+                 * @example 0
+                 */
                 offset?: number;
             };
             header?: never;
@@ -11985,9 +17126,15 @@ export interface operations {
     list_capital_needs: {
         parameters: {
             query?: {
-                /** @description Only companies with this sector tag or vertical. */
+                /**
+                 * @description Only companies with this sector tag or vertical.
+                 * @example Teknologi
+                 */
                 sector?: "Teknologi" | "Life science" | "Fast ejendom" | "Energi" | "Finans" | "Forbrug" | "Industri" | "Byggeri" | "Transport" | "Rådgivning" | "Landbrug" | "SaaS" | "Fintech" | "Medtech" | "Biotech" | "Pharma" | "Proptech" | "Legaltech" | "Cleantech" | "Foodtech" | "Gaming" | "E-handel";
-                /** @description Official municipality code of the CVR address. */
+                /**
+                 * @description Official municipality code of the CVR address.
+                 * @example 101
+                 */
                 municipality?: number;
                 /** @description The latest year's loss at least this many DKK m: 3 (default), 5, 10 or 25. */
                 min_loss?: number;
@@ -11997,9 +17144,15 @@ export interface operations {
                 include_parent_funded?: boolean;
                 /** @description Also holding, investment and property industries (default false). */
                 include_holding?: boolean;
-                /** @description Rows (default 50). */
+                /**
+                 * @description Rows (default 50).
+                 * @example 5
+                 */
                 limit?: number;
-                /** @description Rows to skip. */
+                /**
+                 * @description Rows to skip.
+                 * @example 0
+                 */
                 offset?: number;
             };
             header?: never;
@@ -12082,7 +17235,10 @@ export interface operations {
     get_sector_benchmark: {
         parameters: {
             query: {
-                /** @description Sector name. */
+                /**
+                 * @description Sector name.
+                 * @example Teknologi
+                 */
                 sector: "Teknologi" | "Life science" | "Fast ejendom" | "Energi" | "Finans" | "Forbrug" | "Industri" | "Byggeri" | "Transport" | "Rådgivning" | "Landbrug" | "Alle";
             };
             header?: never;
@@ -12165,16 +17321,29 @@ export interface operations {
     estimate_value: {
         parameters: {
             query?: {
-                /** @description Sector (with cvr: the company's own when left out). */
+                /**
+                 * @description Sector (with cvr: the company's own when left out).
+                 * @example Rådgivning
+                 */
                 sector?: "Teknologi" | "SaaS" | "Legaltech" | "Fintech" | "Gaming" | "E-handel" | "Life science" | "Medtech" | "Biotech" | "Pharma" | "Energi" | "Cleantech" | "Fast ejendom" | "Proptech" | "Forbrug" | "Foodtech" | "Industri" | "Byggeri" | "Transport" | "Rådgivning" | "Landbrug" | "Finans" | "Andet";
-                /** @description Revenue, DKK. */
+                /**
+                 * @description Revenue, DKK.
+                 * @example 40000000
+                 */
                 revenue?: number;
-                /** @description EBITDA, DKK. */
+                /**
+                 * @description EBITDA, DKK.
+                 * @example 5000000
+                 */
                 ebitda?: number;
                 /** @description EBIT, DKK. */
                 ebit?: number;
                 /** @description Net profit, DKK. */
                 net_profit?: number;
+                /** @description Growth in revenue over the last year or as expected, as a fraction (0.12 = 12 %). */
+                growth?: number;
+                /** @description Book equity, DKK – the value of a company with neither earnings nor a top line; otherwise not used. */
+                equity?: number;
                 /** @description Gross profit (bruttofortjeneste), DKK – the top line of most Danish annual reports; used when revenue is not known (EV/gross profit = the sector's EV/revenue ÷ its gross-profit share in delemin's data) and for the Danish rounds' post-money over gross profit. */
                 gross_profit?: number;
                 /** @description Net interest-bearing debt, DKK (negative = net cash) – deducted from enterprise value to give equity value. */
@@ -12262,7 +17431,10 @@ export interface operations {
     explain: {
         parameters: {
             query: {
-                /** @description The topic in a few words. */
+                /**
+                 * @description The topic in a few words.
+                 * @example bruttofortjeneste
+                 */
                 topic: string;
             };
             header?: never;
@@ -12345,11 +17517,20 @@ export interface operations {
     search_companies_semantic: {
         parameters: {
             query: {
-                /** @description What the companies do, in a few words (Danish or English), e.g. "vindmøllevinger" or "økologisk mælkeproduktion". */
+                /**
+                 * @description What the companies do, in a few words (Danish or English), e.g. "vindmøllevinger" or "økologisk mælkeproduktion".
+                 * @example vindmøllevinger
+                 */
                 q: string;
-                /** @description Rows to return (default 10). */
+                /**
+                 * @description Rows to return (default 10).
+                 * @example 5
+                 */
                 limit?: number;
-                /** @description Rows to skip in the match set, for paging (default 0) – with limit, every matching company up to 1,000 can be read. */
+                /**
+                 * @description Rows to skip in the match set, for paging (default 0) – with limit, every matching company up to 1,000 can be read.
+                 * @example 0
+                 */
                 offset?: number;
                 /** @description Leave out hits with a lower score (0–100, default 0 = every matching company); total then counts only the hits kept. */
                 min_score?: number;
@@ -12434,7 +17615,10 @@ export interface operations {
     find_similar_companies: {
         parameters: {
             query: {
-                /** @description 1–50 CVR numbers (8 digits each) of the companies to start from. */
+                /**
+                 * @description 1–50 CVR numbers (8 digits each) of the companies to start from.
+                 * @example 32658083,17889699,36704608,25357469,17512692
+                 */
                 cvrs: string;
                 /** @description Weight of the industry (0–50, default 25). */
                 weight_industry?: number;
@@ -12450,7 +17634,10 @@ export interface operations {
                 weight_model?: number;
                 /** @description Only hits with their CVR address in this region. */
                 region?: "hovedstaden" | "midtjylland" | "syddanmark" | "sjaelland" | "nordjylland";
-                /** @description Only hits in this municipality (official code). */
+                /**
+                 * @description Only hits in this municipality (official code).
+                 * @example 101
+                 */
                 municipality?: number;
                 /** @description Also companies owned at least 50 % by a foreign company (default false). */
                 include_foreign?: boolean;
@@ -12458,7 +17645,10 @@ export interface operations {
                 match_size?: boolean;
                 /** @description Also companies without an annual report for 30 months (default false). */
                 include_dormant?: boolean;
-                /** @description Hits (default and maximum 50; free keys 5). */
+                /**
+                 * @description Hits (default and maximum 50; free keys 5).
+                 * @example 10
+                 */
                 limit?: number;
             };
             header?: never;
@@ -12547,6 +17737,17 @@ export interface operations {
         };
         requestBody?: {
             content: {
+                /**
+                 * @example {
+                 *       "cvrs": [
+                 *         "32658083",
+                 *         "17889699",
+                 *         "36704608",
+                 *         "25357469",
+                 *         "17512692"
+                 *       ]
+                 *     }
+                 */
                 "application/json": {
                     /** @description 1–50 CVR numbers (8 digits each) of the companies to start from. */
                     cvrs: string[];
@@ -12661,7 +17862,10 @@ export interface operations {
     screen_companies: {
         parameters: {
             query?: {
-                /** @description Any of these sectors. */
+                /**
+                 * @description Any of these sectors.
+                 * @example Teknologi
+                 */
                 sectors?: string;
                 /** @description Any of these verticals. */
                 verticals?: string;
@@ -12709,13 +17913,22 @@ export interface operations {
                 person_id?: number;
                 /** @description What the companies do, in your own words (Danish or English, e.g. "vindmøllevinger" or "software til tandlæger") – combined with every other filter. The phrase selects exactly the companies search_companies_semantic finds for it: those whose own texts (CVR's purpose and the annual report's main activity) or name contain every word of the phrase as the start of a word, plus those the ranking by meaning scores at least 15 (0–100) – at most 1,000 companies, best first. The answer's purpose states matches (how many companies the phrase matches in all – the same number as search_companies_semantic's total), complete (false when more match than the screen can take) and basis (meaning, or words when the language model was unavailable – then only the texts' words and names); total is how many of them also pass the other filters. Each row carries match_score and matched_text. Use sort "match" to keep the ranking by meaning; any other sort orders the matching companies by that figure. */
                 purpose_query?: string;
-                /** @description Sort key (default gross_profit). "size" = gross profit, else revenue ÷ 5 – one order for companies that report different figures. "match" = best match first (only with purpose_query; otherwise the default). */
-                sort?: "size" | "gross_profit" | "revenue" | "ebit" | "net_profit" | "equity" | "solvency" | "growth" | "employees" | "cash" | "total_assets" | "revenue_growth" | "equity_growth" | "name" | "match";
+                /**
+                 * @description Sort key (default gross_profit). "size" = gross profit, else revenue ÷ 5 – one order for companies that report different figures. "match" = best match first (only with purpose_query; otherwise the default).
+                 * @example growth
+                 */
+                sort?: "size" | "gross_profit" | "revenue" | "ebit" | "net_profit" | "equity" | "solvency" | "growth" | "employees" | "cash" | "total_assets" | "revenue_growth" | "equity_growth" | "growth_3y" | "name" | "match";
                 /** @description Sort direction (default desc). */
                 direction?: "asc" | "desc";
-                /** @description Rows to return (default 25). */
+                /**
+                 * @description Rows to return (default 25).
+                 * @example 5
+                 */
                 limit?: number;
-                /** @description Rows to skip, for paging. */
+                /**
+                 * @description Rows to skip, for paging.
+                 * @example 0
+                 */
                 offset?: number;
                 /** @description Pro and Team: minimum raised in total in market rounds (DKK). */
                 raised_min?: number;
@@ -12747,7 +17960,7 @@ export interface operations {
                 property_area_min?: number;
                 /** @description Only companies that own a property on a parcel mapped for soil contamination on V1 or V2 (DKJord at Danmarks Miljøportal; properties owned only by companies). */
                 soil_contaminated?: boolean;
-                /** @description Only companies whose staff costs per employee in the latest annual report are at least this (DKK a year; at least 5 employees; see screen_salaries). Each row then carries salary_per_employee. */
+                /** @description Only companies whose staff costs per employee in the latest annual report are at least this (DKK a year; at least 1 employee; see screen_salaries). Each row then carries salary_per_employee. */
                 salary_min?: number;
                 /** @description Only companies whose staff costs per employee are at most this (DKK a year). */
                 salary_max?: number;
@@ -12755,11 +17968,19 @@ export interface operations {
                 rounds_min?: number;
                 /** @description Pro and Team: a market round within this many months. */
                 last_round_months?: number;
-                /** @description Official municipality codes as strings (e.g. "101" (Copenhagen), "751" (Aarhus)), by the municipality of the company's address in the CVR; at most 10. */
+                /**
+                 * @description Official municipality codes as strings (e.g. "101" (Copenhagen), "751" (Aarhus)), by the municipality of the company's address in the CVR; at most 50.
+                 * @example 101,147
+                 */
                 municipalities?: string;
+                /** @description Only companies whose CVR address lies in this region (its municipalities). municipalities, when given too, is narrower and wins. */
+                region?: "hovedstaden" | "midtjylland" | "syddanmark" | "sjaelland" | "nordjylland";
                 /** @description Pro and Team: financial-strength grades to include (A strong, B average, C weak). Rows then carry scores (strength_score and grade). */
                 grades?: string;
-                /** @description Minimum gross profit (DKK). */
+                /**
+                 * @description Minimum gross profit (DKK).
+                 * @example 10000000
+                 */
                 gross_profit_min?: number;
                 /** @description Maximum gross profit (DKK). */
                 gross_profit_max?: number;
@@ -12807,6 +18028,10 @@ export interface operations {
                 equity_growth_min?: number;
                 /** @description Maximum equity growth (fraction, 0.25 = 25 %). */
                 equity_growth_max?: number;
+                /** @description Minimum gross-profit growth per year over three years (CAGR) (fraction, 0.25 = 25 %). */
+                growth_3y_min?: number;
+                /** @description Maximum gross-profit growth per year over three years (CAGR) (fraction, 0.25 = 25 %). */
+                growth_3y_max?: number;
             };
             header?: never;
             path?: never;
@@ -12894,6 +18119,16 @@ export interface operations {
         };
         requestBody?: {
             content: {
+                /**
+                 * @example {
+                 *       "sectors": [
+                 *         "Teknologi"
+                 *       ],
+                 *       "gross_profit_min": 10000000,
+                 *       "sort": "growth",
+                 *       "limit": 5
+                 *     }
+                 */
                 "application/json": {
                     /** @description Any of these sectors. */
                     sectors?: ("Teknologi" | "Life science" | "Fast ejendom" | "Energi" | "Finans" | "Forbrug" | "Industri" | "Byggeri" | "Transport" | "Rådgivning" | "Landbrug")[];
@@ -12956,7 +18191,7 @@ export interface operations {
                      * @description Sort key (default gross_profit). "size" = gross profit, else revenue ÷ 5 – one order for companies that report different figures. "match" = best match first (only with purpose_query; otherwise the default).
                      * @enum {string}
                      */
-                    sort?: "size" | "gross_profit" | "revenue" | "ebit" | "net_profit" | "equity" | "solvency" | "growth" | "employees" | "cash" | "total_assets" | "revenue_growth" | "equity_growth" | "name" | "match";
+                    sort?: "size" | "gross_profit" | "revenue" | "ebit" | "net_profit" | "equity" | "solvency" | "growth" | "employees" | "cash" | "total_assets" | "revenue_growth" | "equity_growth" | "growth_3y" | "name" | "match";
                     /**
                      * @description Sort direction (default desc).
                      * @enum {string}
@@ -12996,7 +18231,7 @@ export interface operations {
                     property_area_min?: number;
                     /** @description Only companies that own a property on a parcel mapped for soil contamination on V1 or V2 (DKJord at Danmarks Miljøportal; properties owned only by companies). */
                     soil_contaminated?: boolean;
-                    /** @description Only companies whose staff costs per employee in the latest annual report are at least this (DKK a year; at least 5 employees; see screen_salaries). Each row then carries salary_per_employee. */
+                    /** @description Only companies whose staff costs per employee in the latest annual report are at least this (DKK a year; at least 1 employee; see screen_salaries). Each row then carries salary_per_employee. */
                     salary_min?: number;
                     /** @description Only companies whose staff costs per employee are at most this (DKK a year). */
                     salary_max?: number;
@@ -13004,8 +18239,13 @@ export interface operations {
                     rounds_min?: number;
                     /** @description Pro and Team: a market round within this many months. */
                     last_round_months?: number;
-                    /** @description Official municipality codes as strings (e.g. "101" (Copenhagen), "751" (Aarhus)), by the municipality of the company's address in the CVR; at most 10. */
+                    /** @description Official municipality codes as strings (e.g. "101" (Copenhagen), "751" (Aarhus)), by the municipality of the company's address in the CVR; at most 50. */
                     municipalities?: ("101" | "147" | "151" | "153" | "155" | "157" | "159" | "161" | "163" | "165" | "167" | "169" | "173" | "175" | "183" | "185" | "187" | "190" | "201" | "210" | "217" | "219" | "223" | "230" | "240" | "250" | "253" | "259" | "260" | "265" | "269" | "270" | "306" | "316" | "320" | "326" | "329" | "330" | "336" | "340" | "350" | "360" | "370" | "376" | "390" | "400" | "410" | "420" | "430" | "440" | "450" | "461" | "479" | "480" | "482" | "492" | "510" | "530" | "540" | "550" | "561" | "563" | "573" | "575" | "580" | "607" | "615" | "621" | "630" | "657" | "661" | "665" | "671" | "706" | "707" | "710" | "727" | "730" | "740" | "741" | "746" | "751" | "756" | "760" | "766" | "773" | "779" | "787" | "791" | "810" | "813" | "820" | "825" | "840" | "846" | "849" | "851" | "860")[];
+                    /**
+                     * @description Only companies whose CVR address lies in this region (its municipalities). municipalities, when given too, is narrower and wins.
+                     * @enum {string}
+                     */
+                    region?: "hovedstaden" | "midtjylland" | "syddanmark" | "sjaelland" | "nordjylland";
                     /** @description Pro and Team: financial-strength grades to include (A strong, B average, C weak). Rows then carry scores (strength_score and grade). */
                     grades?: ("A" | "B" | "C")[];
                     /** @description Minimum gross profit (DKK). */
@@ -13056,6 +18296,10 @@ export interface operations {
                     equity_growth_min?: number;
                     /** @description Maximum equity growth (fraction, 0.25 = 25 %). */
                     equity_growth_max?: number;
+                    /** @description Minimum gross-profit growth per year over three years (CAGR) (fraction, 0.25 = 25 %). */
+                    growth_3y_min?: number;
+                    /** @description Maximum gross-profit growth per year over three years (CAGR) (fraction, 0.25 = 25 %). */
+                    growth_3y_max?: number;
                 };
             };
         };
@@ -13140,27 +18384,53 @@ export interface operations {
     get_signal_feed: {
         parameters: {
             query?: {
-                /** @description Look-back window in days, today included (default 14; 1 = today). Ignored when from is given. */
+                /**
+                 * @description Look-back window in days, today included (default 14; 1 = today). Ignored when from is given.
+                 * @example 7
+                 */
                 days?: number;
-                /** @description First day, YYYY-MM-DD (inclusive). With to, a specific day or range; held to the last 90 days and at most 366 days. */
+                /**
+                 * @description First day, YYYY-MM-DD (inclusive). With to, a specific day or range; held to the last 90 days and at most 366 days.
+                 * @example 2026-01-01
+                 */
                 from?: string;
-                /** @description Last day, YYYY-MM-DD (inclusive; default from, never later than today). */
+                /**
+                 * @description Last day, YYYY-MM-DD (inclusive; default from, never later than today).
+                 * @example 2026-12-31
+                 */
                 to?: string;
-                /** @description Minimum signal weight, 1–5 (default 3, which skips plain reports). */
+                /**
+                 * @description Minimum signal weight, 1–5 (default 3, which skips plain reports).
+                 * @example 4
+                 */
                 min_weight?: number;
-                /** @description Only these signal kinds. */
+                /** @description Which day a signal is dated by. event (default): the day it happened or was published. landed: the day delemin learned it (landed_at), newest first and with every source, as the Deal feed on delemin.com. Use landed to poll: many changes of management, owners and auditor reach CVR days or weeks after they took effect, and dated by event they lie on days already read. */
+                dated_by?: "event" | "landed";
+                /** @description Only these signal kinds. ownership_change, subsidiary_change, capital_change and registration (a registration text from CVR) come with dated_by = landed, or when asked for here. */
                 kinds?: string;
                 /** @description Only companies in these sectors. */
                 sectors?: string;
                 /** @description Exclude these business models. */
                 exclude_models?: string;
-                /** @description Only companies whose CVR address lies in these municipalities (official codes as strings, e.g. "751" Aarhus); at most 10. */
+                /**
+                 * @description Only companies whose CVR address lies in these municipalities (official codes as strings, e.g. "751" Aarhus); at most 10.
+                 * @example 101,147
+                 */
                 municipalities?: string;
-                /** @description Only companies whose CVR address has one of these postcodes (four digits as strings, e.g. "8000"); at most 10. */
+                /**
+                 * @description Only companies whose CVR address has one of these postcodes (four digits as strings, e.g. "8000"); at most 10.
+                 * @example 2100,2200
+                 */
                 postcodes?: string;
-                /** @description Signals to return per page (default 60, at most 500). total counts every signal of the filter; page on with offset = next_offset until next_offset is null. */
+                /**
+                 * @description Signals to return per page (default 60, at most 500). total counts every signal of the filter; page on with offset = next_offset until next_offset is null.
+                 * @example 5
+                 */
                 limit?: number;
-                /** @description Signals to skip – the next page starts at next_offset from the previous answer (default 0). */
+                /**
+                 * @description Signals to skip – the next page starts at next_offset from the previous answer (default 0).
+                 * @example 0
+                 */
                 offset?: number;
             };
             header?: never;
@@ -13323,15 +18593,27 @@ export interface operations {
     screen_salaries: {
         parameters: {
             query?: {
-                /** @description companies (default), municipalities, industries or sectors. */
+                /**
+                 * @description companies (default), municipalities, industries or sectors.
+                 * @example companies
+                 */
                 view?: "companies" | "municipalities" | "industries" | "sectors";
-                /** @description Official municipality code as a string, e.g. "101" (Copenhagen), "751" (Aarhus) – by the company's CVR address. */
+                /**
+                 * @description Official municipality code as a string, e.g. "101" (Copenhagen), "751" (Aarhus) – by the company's CVR address.
+                 * @example 751
+                 */
                 municipality?: "101" | "147" | "151" | "153" | "155" | "157" | "159" | "161" | "163" | "165" | "167" | "169" | "173" | "175" | "183" | "185" | "187" | "190" | "201" | "210" | "217" | "219" | "223" | "230" | "240" | "250" | "253" | "259" | "260" | "265" | "269" | "270" | "306" | "316" | "320" | "326" | "329" | "330" | "336" | "340" | "350" | "360" | "370" | "376" | "390" | "400" | "410" | "420" | "430" | "440" | "450" | "461" | "479" | "480" | "482" | "492" | "510" | "530" | "540" | "550" | "561" | "563" | "573" | "575" | "580" | "607" | "615" | "621" | "630" | "657" | "661" | "665" | "671" | "706" | "707" | "710" | "727" | "730" | "740" | "741" | "746" | "751" | "756" | "760" | "766" | "773" | "779" | "787" | "791" | "810" | "813" | "820" | "825" | "840" | "846" | "849" | "851" | "860";
-                /** @description CVR main industry code (DB25), or its first 2–6 digits ("62" = every code in division 62). */
+                /**
+                 * @description CVR main industry code (DB25), or its first 2–6 digits ("62" = every code in division 62).
+                 * @example 62
+                 */
                 industry?: string;
                 /** @description delemin sector, e.g. "Teknologi", "Byggeri", "Life science". */
                 sector?: string;
-                /** @description At least this many employees on average (default and minimum 5). */
+                /**
+                 * @description At least this many employees on average (default and minimum 1; min_employees is accepted as another name).
+                 * @example 20
+                 */
                 employees_min?: number;
                 /** @description Only companies with at least this much staff cost per employee (DKK a year). */
                 salary_min?: number;
@@ -13341,9 +18623,15 @@ export interface operations {
                 sort?: "salary" | "employees" | "staff_costs";
                 /** @description desc (default) or asc. */
                 direction?: "desc" | "asc";
-                /** @description companies: rows to return (default 50, at most 100). */
+                /**
+                 * @description companies: rows to return (default 50, at most 100).
+                 * @example 5
+                 */
                 limit?: number;
-                /** @description companies: rows to skip. */
+                /**
+                 * @description companies: rows to skip.
+                 * @example 0
+                 */
                 offset?: number;
             };
             header?: never;
@@ -13426,7 +18714,10 @@ export interface operations {
     list_industry_codes: {
         parameters: {
             query?: {
-                /** @description One six-digit industry code, e.g. "621000" – answers that code's detail with its largest and newest companies. */
+                /**
+                 * @description One six-digit industry code, e.g. "621000" – answers that code's detail with its largest and newest companies.
+                 * @example 621000
+                 */
                 code?: string;
                 /** @description Only codes beginning with these digits, e.g. "62" (division) or "6201". */
                 prefix?: string;
@@ -13511,11 +18802,20 @@ export interface operations {
     list_owner_countries: {
         parameters: {
             query?: {
-                /** @description ISO 3166-1 alpha-2 country code, e.g. "SE", "DE", "US", "GL". */
+                /**
+                 * @description ISO 3166-1 alpha-2 country code, e.g. "SE", "DE", "US", "GL".
+                 * @example SE
+                 */
                 country?: string;
-                /** @description With country: only companies in this NACE/DB25 section, e.g. "C" (manufacturing), "J" (information and communication). */
+                /**
+                 * @description With country: only companies in this NACE/DB25 section, e.g. "C" (manufacturing), "J" (information and communication).
+                 * @example J
+                 */
                 section?: string;
-                /** @description With country: only companies whose address is in this municipality (official code, e.g. "101" Copenhagen). */
+                /**
+                 * @description With country: only companies whose address is in this municipality (official code, e.g. "101" Copenhagen).
+                 * @example 101
+                 */
                 municipality?: string;
                 /** @description With country: gross profit of the latest annual report in DKK m – lt1 (under 1), 1-5, 5-25, 25-100, 100+ (over 100) or none (no figure). */
                 size?: "lt1" | "1-5" | "5-25" | "25-100" | "100+" | "none";
@@ -13527,7 +18827,10 @@ export interface operations {
                 sort?: "size" | "employees" | "share";
                 /** @description With country: desc (default, largest first) or asc (smallest first); companies without the figure come last either way. */
                 direction?: "desc" | "asc";
-                /** @description With country: rows in top (default 50, at most 50). */
+                /**
+                 * @description With country: rows in top (default 50, at most 50).
+                 * @example 10
+                 */
                 limit?: number;
             };
             header?: never;
@@ -13610,15 +18913,30 @@ export interface operations {
     list_mergers: {
         parameters: {
             query?: {
-                /** @description fusion (merger, also cross-border) or spaltning (demerger). */
+                /**
+                 * @description fusion (merger, also cross-border) or spaltning (demerger).
+                 * @example fusion
+                 */
                 kind?: "fusion" | "spaltning";
-                /** @description Dissolved on or after this date (YYYY-MM-DD). */
+                /**
+                 * @description Dissolved on or after this date (YYYY-MM-DD).
+                 * @example 2026-01-01
+                 */
                 from?: string;
-                /** @description Dissolved on or before this date (YYYY-MM-DD). */
+                /**
+                 * @description Dissolved on or before this date (YYYY-MM-DD).
+                 * @example 2026-12-31
+                 */
                 to?: string;
-                /** @description NACE/DB25 section letter of the dissolved company's main industry, e.g. "C" (manufacturing), "M" (real estate). */
+                /**
+                 * @description NACE/DB25 section letter of the dissolved company's main industry, e.g. "C" (manufacturing), "M" (real estate).
+                 * @example J
+                 */
                 section?: string;
-                /** @description Official municipality code of the dissolved company's address, e.g. "101" (Copenhagen). */
+                /**
+                 * @description Official municipality code of the dissolved company's address, e.g. "101" (Copenhagen).
+                 * @example 101
+                 */
                 municipality?: string;
                 /** @description The dissolved company's gross profit in DKK m from its latest annual report – lt1 (under 1), 1-5, 5-25, 25-100, 100+ (over 100) or none (no figure). */
                 size?: "lt1" | "1-5" | "5-25" | "25-100" | "100+" | "none";
@@ -13630,9 +18948,15 @@ export interface operations {
                 sort?: "date" | "size";
                 /** @description desc (default: newest or largest first) or asc (oldest or smallest first); rows without the figure come last either way. */
                 direction?: "desc" | "asc";
-                /** @description Rows to return (default 50, at most 100). */
+                /**
+                 * @description Rows to return (default 50, at most 100).
+                 * @example 5
+                 */
                 limit?: number;
-                /** @description Rows to skip. */
+                /**
+                 * @description Rows to skip.
+                 * @example 0
+                 */
                 offset?: number;
             };
             header?: never;
@@ -13715,9 +19039,15 @@ export interface operations {
     list_audit_firms: {
         parameters: {
             query?: {
-                /** @description Part of the firm's name, e.g. "Deloitte", or its CVR number. */
+                /**
+                 * @description Part of the firm's name, e.g. "Deloitte", or its CVR number.
+                 * @example Revision
+                 */
                 q?: string;
-                /** @description Official municipality code of the firm's address, e.g. "101" (Copenhagen). */
+                /**
+                 * @description Official municipality code of the firm's address, e.g. "101" (Copenhagen).
+                 * @example 101
+                 */
                 municipality?: string;
                 /** @description Only firms with at least this many clients (default 1). */
                 min_clients?: number;
@@ -13727,9 +19057,15 @@ export interface operations {
                 sort?: "clients" | "name" | "municipality" | "reports_12m" | "audit_share" | "modified" | "switched_in" | "switched_out";
                 /** @description desc (default; asc for name and municipality) or asc. */
                 dir?: "asc" | "desc";
-                /** @description Rows to return (default 50, at most 100). */
+                /**
+                 * @description Rows to return (default 50, at most 100).
+                 * @example 5
+                 */
                 limit?: number;
-                /** @description Rows to skip. */
+                /**
+                 * @description Rows to skip.
+                 * @example 0
+                 */
                 offset?: number;
             };
             header?: never;
@@ -13814,7 +19150,10 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description The audit firm's CVR number, e.g. "33771231". */
+                /**
+                 * @description The audit firm's CVR number, e.g. "33771231".
+                 * @example 33771231
+                 */
                 cvr: string;
             };
             cookie?: never;
@@ -13897,7 +19236,10 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description Danish CVR number, 8 digits as a string, e.g. "33771231" (an integer is accepted too). */
+                /**
+                 * @description Danish CVR number, 8 digits as a string, e.g. "33771231" (an integer is accepted too).
+                 * @example 59388517
+                 */
                 cvr: string;
             };
             cookie?: never;
@@ -13978,15 +19320,24 @@ export interface operations {
     list_audit_firm_clients: {
         parameters: {
             query?: {
-                /** @description Kinds of assurance of the client's latest report. */
+                /**
+                 * @description Kinds of assurance of the client's latest report.
+                 * @example audit
+                 */
                 assurance?: string;
                 /** @description Reporting classes. */
                 size?: string;
                 /** @description Gross profit bands. */
                 band?: string;
-                /** @description NACE section letters, e.g. ["F", "G"]. */
+                /**
+                 * @description NACE section letters, e.g. ["F", "G"].
+                 * @example J
+                 */
                 section?: string;
-                /** @description Official municipality code of the client's address, e.g. "101" (Copenhagen). */
+                /**
+                 * @description Official municipality code of the client's address, e.g. "101" (Copenhagen).
+                 * @example 101
+                 */
                 municipality?: string;
                 /** @description Opinions of the client's latest report. */
                 opinion?: string;
@@ -13994,18 +19345,30 @@ export interface operations {
                 new_clients?: boolean;
                 /** @description Part of the client's name, or its CVR number. */
                 q?: string;
-                /** @description gross_profit (default), employees, period_end, name, municipality or assurance. */
+                /**
+                 * @description gross_profit (default), employees, period_end, name, municipality or assurance.
+                 * @example gross_profit
+                 */
                 sort?: "gross_profit" | "employees" | "period_end" | "name" | "municipality" | "assurance";
                 /** @description desc (default; asc for name, municipality and assurance) or asc. */
                 dir?: "asc" | "desc";
-                /** @description Rows to return (default 50, at most 100). */
+                /**
+                 * @description Rows to return (default 50, at most 100).
+                 * @example 5
+                 */
                 limit?: number;
-                /** @description Rows to skip. */
+                /**
+                 * @description Rows to skip.
+                 * @example 0
+                 */
                 offset?: number;
             };
             header?: never;
             path: {
-                /** @description The audit firm's CVR number, e.g. "33771231". */
+                /**
+                 * @description The audit firm's CVR number, e.g. "33771231".
+                 * @example 33771231
+                 */
                 cvr: string;
             };
             cookie?: never;
@@ -14086,7 +19449,10 @@ export interface operations {
     get_bankruptcy_statistics: {
         parameters: {
             query?: {
-                /** @description Only periods from this date (YYYY-MM-DD), e.g. "2020-01-01". */
+                /**
+                 * @description Only periods from this date (YYYY-MM-DD), e.g. "2020-01-01".
+                 * @example 2024-01-01
+                 */
                 from?: string;
             };
             header?: never;

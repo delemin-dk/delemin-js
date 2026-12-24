@@ -5,4 +5,4 @@ import { Delemin } from "@delemin/sdk";
 declare function currentAccessToken(): Promise<string>; // your token store
 
 const delemin = new Delemin({ accessToken: () => currentAccessToken(), userAgent: "acme-crm/2.1" });
-console.log(await delemin.getCompanyEvents("24256790"));
+console.log(await delemin.getCompanyEvents("59388517"));

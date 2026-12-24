@@ -2,7 +2,7 @@ import type { operations } from "./schema.js";
 import { OPERATIONS, type OperationId, type OperationInfo } from "./operations.js";
 
 export const DEFAULT_BASE_URL = "https://delemin.com/api/v1";
-export const SDK_VERSION = "0.1.0";
+export const SDK_VERSION = "0.2.0";
 
 type Never<T> = [T] extends [never] ? true : [T] extends [undefined] ? true : false;
 type Op<K extends OperationId> = K extends keyof operations ? operations[K] : never;
@@ -127,7 +127,7 @@ function envKey(): string | undefined {
  *
  * ```ts
  * const delemin = new Delemin({ apiKey: process.env.DELEMIN_API_KEY });
- * const company = await delemin.getCompany("24256790");
+ * const company = await delemin.getCompany("59388517");
  * ```
  */
 export class Delemin {
@@ -182,10 +182,13 @@ export class Delemin {
       else query.set(name, String(v));
     }
     const body = info.body ? args : undefined;
+    // an argument the operation does not have is a slip of the pen: without this the call would go through – and cost – without it
+    const unknown = body ? [] : Object.keys(args).filter(k => args[k] !== undefined && args[k] !== null);
+    if (unknown.length) throw new DeleminError(0, "invalid_argument", `${operation}: unknown parameter(s) ${unknown.sort().join(", ")}`, null, null);
     return this.request(info.method, path + (query.size ? `?${query}` : ""), body, options) as Promise<{ result: OperationResult<K>; response: ResponseInfo }>;
   }
 
-  /** Sends one request to a path under the base URL (e.g. "/companies/24256790"), with retries. */
+  /** Sends one request to a path under the base URL (e.g. "/companies/59388517"), with retries. */
   async request(method: string, path: string, body?: unknown, options: RequestOptions = {}): Promise<{ result: unknown; response: ResponseInfo }> {
     const url = `${this.baseUrl}${path.startsWith("/") ? path : `/${path}`}`;
     const idempotent = method === "GET" || method === "DELETE";

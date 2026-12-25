@@ -22,7 +22,8 @@ export const OPERATIONS = {
     "path": "/compare",
     "pathParams": [],
     "queryParams": [
-      "cvrs"
+      "cvrs",
+      "years"
     ],
     "body": false
   },
@@ -241,7 +242,8 @@ export const OPERATIONS = {
     "path": "/companies/batch",
     "pathParams": [],
     "queryParams": [
-      "cvrs"
+      "cvrs",
+      "years"
     ],
     "body": false
   },
@@ -251,7 +253,9 @@ export const OPERATIONS = {
     "pathParams": [
       "cvr"
     ],
-    "queryParams": [],
+    "queryParams": [
+      "years"
+    ],
     "body": false
   },
   "get_company_allowances": {
@@ -634,7 +638,9 @@ export const OPERATIONS = {
     "method": "GET",
     "path": "/dictionary",
     "pathParams": [],
-    "queryParams": [],
+    "queryParams": [
+      "topics"
+    ],
     "body": false
   },
   "get_data_status": {
@@ -650,7 +656,9 @@ export const OPERATIONS = {
     "pathParams": [
       "cvr"
     ],
-    "queryParams": [],
+    "queryParams": [
+      "years"
+    ],
     "body": false
   },
   "get_investor": {
@@ -697,7 +705,13 @@ export const OPERATIONS = {
     "queryParams": [
       "sector",
       "vertical",
-      "municipality"
+      "municipality",
+      "sum_only",
+      "by",
+      "sort",
+      "year",
+      "direction",
+      "limit"
     ],
     "body": false
   },

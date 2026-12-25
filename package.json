@@ -1,6 +1,6 @@
 {
   "name": "@delemin/sdk",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "TypeScript SDK for deleminAPI – official data on Danish companies (CVR, annual reports, owners, capital, notices, properties).",
   "license": "MIT",
   "author": "delemin.tech_ ApS",

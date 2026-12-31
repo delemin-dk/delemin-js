@@ -182,8 +182,13 @@ export const OPERATIONS = {
       "from",
       "to",
       "sector",
+      "industry",
+      "forms",
       "municipality",
+      "region",
       "min_employees",
+      "sort",
+      "date_by",
       "limit",
       "offset"
     ],
@@ -194,7 +199,8 @@ export const OPERATIONS = {
     "path": "/bankruptcy-statistics",
     "pathParams": [],
     "queryParams": [
-      "from"
+      "from",
+      "to"
     ],
     "body": false
   },
@@ -705,6 +711,7 @@ export const OPERATIONS = {
     "queryParams": [
       "sector",
       "vertical",
+      "form",
       "municipality",
       "sum_only",
       "by",
@@ -939,7 +946,10 @@ export const OPERATIONS = {
     "pathParams": [
       "cvr"
     ],
-    "queryParams": [],
+    "queryParams": [
+      "from",
+      "to"
+    ],
     "body": false
   },
   "get_screen_facets": {
@@ -1261,7 +1271,13 @@ export const OPERATIONS = {
     "pathParams": [],
     "queryParams": [
       "sector",
+      "vertical",
+      "municipality",
+      "region",
       "year",
+      "from",
+      "to",
+      "payment",
       "min_investment",
       "sort",
       "limit",
@@ -1324,6 +1340,8 @@ export const OPERATIONS = {
       "models",
       "exclude_models",
       "classes",
+      "forms",
+      "industries",
       "status",
       "latest_year_min",
       "owner_kind",

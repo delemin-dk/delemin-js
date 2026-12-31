@@ -2,7 +2,7 @@ import type { operations } from "./schema.js";
 import { OPERATIONS, type OperationId, type OperationInfo } from "./operations.js";
 
 export const DEFAULT_BASE_URL = "https://delemin.com/api/v1";
-export const SDK_VERSION = "0.2.1";
+export const SDK_VERSION = "0.2.2";
 
 type Never<T> = [T] extends [never] ? true : [T] extends [undefined] ? true : false;
 type Op<K extends OperationId> = K extends keyof operations ? operations[K] : never;

@@ -15,7 +15,7 @@ export interface paths {
         put?: never;
         /**
          * Ask in Danish or English
-         * @description Questions about Danish companies – the CVR register, annual reports, owners, capital, bankruptcies – answered from delemin's data. Ask a question in plain Danish or English – the answer follows the question's language – exactly as on delemin.com – e.g. 'selskaber med egenkapital over 50 mio. kr.', 'likviditet min. 20 mio. uden holding', 'de 10 hurtigst voksende SaaS-selskaber', 'top 10 medtech efter omsætning', 'byggeselskaber i Roskilde Kommune med underskud' (a municipality named as a place is a filter) or a company name. Returns how the question was interpreted (criteria and the exact screen_companies filters) and the matching companies. Also answers who owns or runs a company, a person's roles, a company's rounds and valuation, the most active investors, bankruptcies in a period, register facts and the companies registered at an address (kind tells which), and declines questions outside delemin's data (share prices, advice, private details). Parts the parser does not understand are listed in `ignored`. Every answer carries `ai_generated` (EU AI Act article 50(2)): true when a language model wrote `answer` (answered_by spoerg_delemin; then also `ai_model_family`, ‘Anthropic Claude’), false when the deterministic parser answered. With `format` (docx, pptx, xlsx or pdf; Pro and Team) the answer also comes back as a document in delemin's design – `document.url` is a signed link valid 24 hours; the document is free – only the answer is charged, as an ordinary `ask`. An answer that rests on a private owner's name or a person's private properties (Pro and Team) carries `private_data: true`: it is meant for the account's own user, not for pages, files or messages others can open, and no document is made of it (`document.error` is private_data; nothing extra is charged). Send it back in `history` with private_data: true on that turn, and the follow-up carries the field too. The answer is written by the same engine as deleminASK on delemin.com (a Puls answer – the same router, tools, prompts and grounding check) whenever that engine is available: `answer` is then its Markdown text, `followups` 0–3 suggested follow-up questions (strings, in the question's language), `sources` the companies and annual reports it used, `steps` its look-ups, and the parser's short line moves to `summary`; `answered_by` says which wrote `answer` (spoerg_delemin, or absent for the parser). `history` continues a conversation: send the earlier turns ({role: user|assistant, content}) – the last 12 are used, as in deleminASK, within 10,000 characters on free keys and 200,000 on Pro and Team (the oldest are dropped first; nothing is stored). `mode` chooses the depth, with the same names and rules as deleminASK: quick (‘Hurtigt svar’, the default), analysis (‘Grundig analyse’ – compare and assess questions) or dd (‘Due diligence report’ – the full report on one company: a fixed checklist of sections, every source, sources under each section); puls and analyse are accepted as the old names. Without `mode`, delemin may choose the depth from the question (`depth` and `depth_chosen_by` say what was used; a quick answer about a company carries `suggested_depth` when a deeper one fits). analysis and dd need a Pro or Team key; free keys get quick answers. Every depth answers at once – nothing is confirmed before an answer (an analysis or a DD report starts directly, is charged by usage and never uses more than the one ceiling of 2,000 credits per answer, where it pauses; an answer that stops before any text is written is not charged; confirmation_required is no longer returned and confirm_id is ignored). The only question comes when an answer reaches that ceiling: it stops at a natural point and returns status paused_at_limit with a `message` (‘Svaret er blevet langt. Skal jeg fortsætte?’) and a continue_id. The answer continues when ask is called with next.arguments unchanged; that call is a new, separately charged answer and is meant to follow the user's own choice to continue. Every depth is charged exactly like deleminASK: three times the model cost within a floor and a ceiling – quick 5 to 25 credits (an answer from the parser costs the floor), analysis 25 to 2,000, dd 200 to 2,000 – half price when delemin has no data on what was asked, and nothing when no answer is delivered; meta.credits (MCP: _meta.credits) is what the call cost. Prices are on https://delemin.com/priser; the messages never name a price. Every answer carries `account` (also in meta.account; MCP _meta.account): on Pro and Team credits_charged (what this answer cost, as meta.credits) and credits_left (the account's credits after it – the month's included credits left, bought credits and promotion credits; null when it cannot be read); on free keys, which pay no credits, calls_left_month and calls_left_today (the call quota left, as the x-ratelimit headers show it). When the account's free pool for answers or its trial cap is 80 % used or more, the block also carries pool_warning {kind: free|trial, used, limit, pct, level: 80|100} and one sentence in notice. `subject` locks the answer to one entity, exactly like the context chip in deleminASK on a company, person or municipality page: {kind: company, cvr}, {kind: person, person_id} or {kind: municipality, code} – ‘selskabet’, ‘hun’ or ‘de’ in the question then mean it, and the look-ups use its key. delemin looks the name up itself; an unknown entity, or a person with an upheld objection, answers 400 and is not charged.
+         * @description Questions about Danish companies – the CVR register, annual reports, owners, capital, bankruptcies – answered from delemin's data. Ask a question in plain Danish or English – the answer follows the question's language – exactly as on delemin.com – e.g. 'selskaber med egenkapital over 50 mio. kr.', 'likviditet min. 20 mio. uden holding', 'de 10 hurtigst voksende SaaS-selskaber', 'top 10 medtech efter omsætning', 'byggeselskaber i Roskilde Kommune med underskud' (a municipality named as a place is a filter) or a company name. Returns how the question was interpreted (criteria and the exact screen_companies filters) and the matching companies. Also answers who owns or runs a company, a person's roles, a company's rounds and valuation, the most active investors, bankruptcies in a period, register facts and the companies registered at an address (kind tells which), and declines questions outside delemin's data (share prices, advice, private details). Parts the parser does not understand are listed in `ignored`. Every answer carries `ai_generated` (EU AI Act article 50(2)): true when a language model wrote `answer` (answered_by spoerg_delemin; then also `ai_model_family`, ‘Anthropic Claude’), false when the deterministic parser answered. With `format` (docx, pptx, xlsx or pdf; Pro and Team) the answer also comes back as a document in delemin's design – `document.url` is a signed link valid 24 hours; the document is free – only the answer is charged, as an ordinary `ask`. An answer that rests on a private owner's name or a person's private properties (Pro and Team) carries `private_data: true`: it is meant for the account's own user, not for pages, files or messages others can open, and no document is made of it (`document.error` is private_data; nothing extra is charged). Send it back in `history` with private_data: true on that turn, and the follow-up carries the field too. The answer is written by the same engine as deleminASK on delemin.com (a Puls answer – the same router, tools, prompts and grounding check) whenever that engine is available: `answer` is then its Markdown text, `followups` 0–3 suggested follow-up questions (strings, in the question's language), `sources` the companies and annual reports it used, `steps` its look-ups, and the parser's short line moves to `summary` (null when it has none); `answered_by` says which wrote `answer` (spoerg_delemin, or absent for the parser). When that engine is temporarily unavailable, ask gives no answer and charges nothing: the error says when to try again (HTTP 503 with retry-after), and all other calls work as usual. `history` continues a conversation: send the earlier turns ({role: user|assistant, content}) – the last 12 are used, as in deleminASK, within 10,000 characters on free keys and 200,000 on Pro and Team (the oldest are dropped first; nothing is stored). `mode` chooses the depth, with the same names and rules as deleminASK: quick (‘Hurtigt svar’, the default), analysis (‘Grundig analyse’ – compare and assess questions) or dd (‘Due diligence report’ – the full report on one company: a fixed checklist of sections, every source, sources under each section); puls and analyse are accepted as the old names. Without `mode`, delemin may choose the depth from the question (`depth` and `depth_chosen_by` say what was used; a quick answer about a company carries `suggested_depth` when a deeper one fits). analysis and dd need a Pro or Team key; free keys get quick answers. Every depth answers at once – nothing is confirmed before an answer (an analysis or a DD report starts directly, is charged by usage and never uses more than the one ceiling of 2,000 credits per answer, where it pauses; an answer that stops before any text is written is not charged; confirmation_required is no longer returned and confirm_id is ignored). The only question comes when an answer reaches that ceiling: it stops at a natural point and returns status paused_at_limit with a `message` (‘Svaret er blevet langt. Skal jeg fortsætte?’) and a continue_id. The answer continues when ask is called with next.arguments unchanged; that call is a new, separately charged answer and is meant to follow the user's own choice to continue. Every depth is charged exactly like deleminASK: three times the model cost within a floor and a ceiling – quick 5 to 25 credits, analysis 25 to 2,000, dd 200 to 2,000 – half price when delemin has no data on what was asked, and nothing when no answer is delivered; meta.credits (MCP: _meta.credits) is what the call cost. Prices are on https://delemin.com/priser; the messages never name a price. Every answer carries `account` (also in meta.account; MCP _meta.account): on Pro and Team credits_charged (what this answer cost, as meta.credits) and credits_left (the account's credits after it – the month's included credits left, bought credits and promotion credits; null when it cannot be read); on free keys, which pay no credits, calls_left_month and calls_left_today (the call quota left, as the x-ratelimit headers show it). When the account's free pool for answers or its trial cap is 80 % used or more, the block also carries pool_warning {kind: free|trial, used, limit, pct, level: 80|100} and one sentence in notice. `subject` locks the answer to one entity, exactly like the context chip in deleminASK on a company, person or municipality page: {kind: company, cvr}, {kind: person, person_id} or {kind: municipality, code} – ‘selskabet’, ‘hun’ or ‘de’ in the question then mean it, and the look-ups use its key. delemin looks the name up itself; an unknown entity, or a person with an upheld objection, answers 400 and is not charged.
          */
         post: operations["ask"];
         delete?: never;
@@ -173,7 +173,7 @@ export interface paths {
         };
         /**
          * Financial history
-         * @description Annual financial statements (annual reports filed with Erhvervsstyrelsen) for one Danish company, oldest first, normalised to one schema (get_data_dictionary: statement_items, statement_detail, currency). Free keys get the newest 10 financial years (still oldest first); paid plans get the full history. Where a company prepares group accounts, the figures are the group's and scope is "group"; otherwise scope is "company". uncertain is true for a year whose balance sheet differs 200 times or more from both neighbouring years, or whose signs cannot all be right (share capital below zero, or a net result with the opposite sign of the result before tax at a similar size) – shown as filed. Early filings tagged with bookkeeping signs (credit lines such as equity, liabilities and gross profit negative) are corrected. ebitda is derived: ebit plus depreciation, amortisation and impairment, only when both are reported. Every item is a JSON number (or null), in the currency of the statement (currency). A statement in another currency than Danish kroner also carries dkk_rate_average and dkk_rate_closing, Danmarks Nationalbank's kroner per unit: multiply what was earned or paid over the year by the first and the balance sheet by the second to get kroner, as the company page does. derived holds growth, changes, CAGR, margins, return on equity, solvency and the last five years worked out by delemin from these statements (method in derived.note) – quote them rather than computing your own. Balance-sheet detail beside the totals – intangible_assets, property_plant_equipment, financial_noncurrent_assets, inventories, receivables (with trade_receivables as a part of it), prepayments, securities, trade_payables and payables_group (short-term) – is present where the filing tags it: in statements read from 16 November 2026 and in older years once they are read again; under Danish GAAP the asset parts add up to noncurrent_assets and current_assets (with cash), under IFRS (framework "ifrs") they do not, as IFRS balance sheets carry further lines. dividend_proposed (the dividend proposed for the year) and dividend_paid (paid in the year) are positive amounts where the filing tags them (0 = no dividend; a missing key means the filing was not read with them – statements read from 25 November 2026 on (the first daily load with the dividend tags) and older years once read again); derived.payout_ratio_pct = dividend_proposed ÷ net result (the parent company's for a group report), only when both are positive.
+         * @description Annual financial statements (annual reports filed with Erhvervsstyrelsen) for one Danish company, oldest first, normalised to one schema (get_data_dictionary: statement_items, statement_detail, currency). Free keys get the newest 10 financial years (still oldest first); paid plans get the full history. Where a company prepares group accounts, items are the group's figures (the company with its subsidiaries) and scope is "group"; the company's own figures for the same year are in parent_items, where the report gives them – always say which of the two a figure is. Otherwise scope is "company". uncertain is true for a year whose balance sheet differs 200 times or more from both neighbouring years, or whose signs cannot all be right (share capital below zero, or a net result with the opposite sign of the result before tax at a similar size) – shown as filed. Early filings tagged with bookkeeping signs (credit lines such as equity, liabilities and gross profit negative) are corrected. ebitda is derived: ebit plus depreciation, amortisation and impairment, only when both are reported. Every item is a JSON number (or null), in the currency of the statement (currency). A statement in another currency than Danish kroner also carries dkk_rate_average and dkk_rate_closing, Danmarks Nationalbank's kroner per unit: multiply what was earned or paid over the year by the first and the balance sheet by the second to get kroner, as the company page does. derived holds growth, changes, CAGR, margins, return on equity, solvency and the last five years worked out by delemin from these statements (method in derived.note) – quote them rather than computing your own. Balance-sheet detail beside the totals – intangible_assets, property_plant_equipment, financial_noncurrent_assets, inventories, receivables (with trade_receivables as a part of it), prepayments, securities, trade_payables and payables_group (short-term) – is present where the filing tags it: in statements read from 16 November 2026 and in older years once they are read again; under Danish GAAP the asset parts add up to noncurrent_assets and current_assets (with cash), under IFRS (framework "ifrs") they do not, as IFRS balance sheets carry further lines. dividend_proposed (the dividend proposed for the year) and dividend_paid (paid in the year) are positive amounts where the filing tags them (0 = no dividend; a missing key means the filing was not read with them – statements read from 25 November 2026 on (the first daily load with the dividend tags) and older years once read again); derived.payout_ratio_pct = dividend_proposed ÷ net result (the parent company's for a group report), only when both are positive.
          */
         get: operations["get_financials"];
         put?: never;
@@ -253,7 +253,7 @@ export interface paths {
         };
         /**
          * Public contracts
-         * @description Public contracts the company has won according to contract-award notices in EU's Tenders Electronic Daily (TED) – only tenders above the EU thresholds. Each with buyer, title, CPV code, the notice's total value and currency (shared by all winners), number of winners and a link to TED; newest first, at most 50.
+         * @description Public contracts the company has won according to contract-award notices in EU's Tenders Electronic Daily (TED) – only tenders above the EU thresholds. Each with buyer, title, CPV code, the notice's total value and currency (shared by all winners), number of winners and a link to TED; newest first, at most 50. count is every contract since the source's first day (since); with from or to, count, buyers (the number of different buyers) and items are of that period only (period), and total is every contract. ‘This year’ is from 1 January.
          */
         get: operations["get_public_contracts"];
         put?: never;
@@ -473,7 +473,7 @@ export interface paths {
         };
         /**
          * KYC check
-         * @description The company's KYC and compliance check, as on the company page in the portal: possible matches on the EU, UN, UK, US (OFAC) and Danish national sanctions lists for the company and its current owners and management (status confirmed only with a second identifier – country or registration number – otherwise possible, a namesake to check; each with the list entry and the evidence side by side), when each list was last checked, insolvency events from Statstidende and CVR's status history, insolvency in the group (insolvency.group: subsidiaries owned at least 50 % down to 6 levels, parents up the chain and sister companies under a direct parent – current ownership or ownership that ended within the window – each with checked, insolvent, capped and the 25 latest companies with bankruptcy, reconstruction or compulsory dissolution in the last 5 years: cvr, name, kind, kinds, date, depth, share_low/share_high, owned_at_event, owned_until; sisters are only the other companies owned at least 50 % by the company's DIRECT parent – companies under a parent further up are not counted; parents follow the whole chain up to 6 levels; in the portal a saved check's overall status becomes ‘needs attention’ from the group only when more than 10 % of the subsidiaries counted or any parent had insolvency – otherwise the group is information only, and sisters never change it on their own), turnover in management, board, owners and auditor over 24 months (churn: joined and left per registration of a role, the chair counted apart from the other board members – a member who becomes chair is one out and one in; churn.people counts different people instead: how many joined and left the board, chair and deputies included, and the executive board), open and past late filings, the last change of the articles of association, the LEI and the other identifiers in brief (identifiers: isin_count, bic, peppol – omitted when none). `extras` adds the latest auditor's statement (assurance, opinion clean/qualified/adverse/disclaimer, going_concern, emphasis – never the auditor's name or text), the parents according to GLEIF (direct and ultimate, with country, foreign and LEI status, or GLEIF's reporting-exception reason), high-risk countries (parties in management, the ownership chain or a GLEIF parent whose country is on the EU list of high-risk third countries or the FATF lists, each with the lists and their dates) legal owners with 25 % or more through the chain – the direct owners, the companies in between and the ultimate owners (ultimate true) – (CVR's owner register looked through up to 6 levels, share ranges multiplied along each path; an owner that reaches the company by several paths, which may cover the same shares, gets a band from the largest path's low end to the paths' summed high end, with paths and overlap true; certain means the low end is at least 25 % – legal owners, not beneficial owners), chain_sanctions (owners 2–6 levels up the chain with an open possible or confirmed sanctions match – the direct owners and management are in sanctions.related), chain_countries (foreign countries in the ownership chain), address (companies founded at the same registered address in the last 12 months), company (founded_on, form, status, listed), facts (building_use housing|mixed|business from BBR at the registered address – housing and mixed are left out when a person in the management or ownership has a protected address – chain_depth, capital with its legal minimum, the latest statement's employees, revenue and gross_profit), address_more (p_units – the company's active production units in CVR, 0 = no registered place of business; advisor – accountancy (69.2) or law (69.1) firms registered at the same address incl. floor and door: firms, accountant, lawyer, own_auditor – never a name, null when none), authorisations (Sikkerhedsstyrelsen's authorisation register – el, VVS, sewer, asbestos, bottled gas – as get_company_authorisations: count, ended, items with aut_nr, area, text, status current|ended and dates; omitted without a record) adverse_media (possible adverse media – the company's own Via Ritzau press releases and OAM announcements of the last five years sorted by fixed terms: since, items_checked, flagged, counts and up to 20 items with category criminal|fine|supervisory|sanction|fraud|bankruptcy|recall|litigation|allegation, date, outlet and url – never the headline; omitted when the company has no such item or is an authority or association; a possible mention, not an assessment), at the top level (not in extras) court_notices (summons and service of judgments or other court documents in Statstidende over the last five years: count, latest and up to 10 items with subkind, published_on, message_number and url – information, not a finding; omitted when there are none) management_quarantine (the current management – executives, board, management and responsible participants – registered with a running bankruptcy quarantine in CVR: unit, name, roles, scope ordinary|tightened, expires_on, tightened_expires_on, until; [] when none) and risk_factors (the check's facts at a glance: code, level attention|info, a Danish label and the block it comes from – never a score). Facts only – no score, and never a claim: check the source. Paid plans only.
+         * @description The company's KYC and compliance check, as on the company page in the portal: possible matches on the EU, UN, UK and US (OFAC) sanctions lists for the company and its current owners and management (status confirmed only with a second identifier – country or registration number – otherwise possible, a namesake to check; each with the list entry and the evidence side by side), when each list was last checked, insolvency events from Statstidende and CVR's status history, insolvency in the group (insolvency.group: subsidiaries owned at least 50 % down to 6 levels, parents up the chain and sister companies under a direct parent – current ownership or ownership that ended within the window – each with checked, insolvent, capped and the 25 latest companies with bankruptcy, reconstruction or compulsory dissolution in the last 5 years: cvr, name, kind, kinds, date, depth, share_low/share_high, owned_at_event, owned_until; sisters are only the other companies owned at least 50 % by the company's DIRECT parent – companies under a parent further up are not counted; parents follow the whole chain up to 6 levels; in the portal a saved check's overall status becomes ‘needs attention’ from the group only when more than 10 % of the subsidiaries counted or any parent had insolvency – otherwise the group is information only, and sisters never change it on their own), turnover in management, board, owners and auditor over 24 months (churn: joined and left per registration of a role, the chair counted apart from the other board members – a member who becomes chair is one out and one in; churn.people counts different people instead: how many joined and left the board, chair and deputies included, and the executive board), open and past late filings, the last change of the articles of association, the LEI and the other identifiers in brief (identifiers: isin_count, bic, peppol – omitted when none). `extras` adds the latest auditor's statement (assurance, opinion clean/qualified/adverse/disclaimer, going_concern, emphasis – never the auditor's name or text), the parents according to GLEIF (direct and ultimate, with country, foreign and LEI status, or GLEIF's reporting-exception reason), high-risk countries (parties in management, the ownership chain or a GLEIF parent whose country is on the EU list of high-risk third countries or the FATF lists, each with the lists and their dates) legal owners with 25 % or more through the chain – the direct owners, the companies in between and the ultimate owners (ultimate true) – (CVR's owner register looked through up to 6 levels, share ranges multiplied along each path; an owner that reaches the company by several paths, which may cover the same shares, gets a band from the largest path's low end to the paths' summed high end, with paths and overlap true; certain means the low end is at least 25 % – legal owners, not beneficial owners), chain_sanctions (owners 2–6 levels up the chain with an open possible or confirmed sanctions match – the direct owners and management are in sanctions.related), chain_countries (foreign countries in the ownership chain), address (companies founded at the same registered address in the last 12 months), company (founded_on, form, status, listed), facts (building_use housing|mixed|business from BBR at the registered address – housing and mixed are left out when a person in the management or ownership has a protected address – chain_depth, capital with its legal minimum, the latest statement's employees, revenue and gross_profit), address_more (p_units – the company's active production units in CVR, 0 = no registered place of business; advisor – accountancy (69.2) or law (69.1) firms registered at the same address incl. floor and door: firms, accountant, lawyer, own_auditor – never a name, null when none), authorisations (Sikkerhedsstyrelsen's authorisation register – el, VVS, sewer, asbestos, bottled gas – as get_company_authorisations: count, ended, items with aut_nr, area, text, status current|ended and dates; omitted without a record) adverse_media (possible adverse media – the company's own Via Ritzau press releases and OAM announcements of the last five years sorted by fixed terms: since, items_checked, flagged, counts and up to 20 items with category criminal|fine|supervisory|sanction|fraud|bankruptcy|recall|litigation|allegation, date, outlet and url – never the headline; omitted when the company has no such item or is an authority or association; a possible mention, not an assessment), at the top level (not in extras) court_notices (summons and service of judgments or other court documents in Statstidende over the last five years: count, latest and up to 10 items with subkind, published_on, message_number and url – information, not a finding; omitted when there are none) management_quarantine (the current management – executives, board, management and responsible participants – registered with a running bankruptcy quarantine in CVR: unit, name, roles, scope ordinary|tightened, expires_on, tightened_expires_on, until; [] when none) and risk_factors (the check's facts at a glance: code, level attention|info, a Danish label and the block it comes from – never a score). Facts only – no score, and never a claim: check the source. Paid plans only.
          */
         get: operations["get_company_kyc"];
         put?: never;
@@ -1357,7 +1357,7 @@ export interface paths {
         };
         /**
          * KYC check: person
-         * @description One person's KYC check, as on the person page in the portal: insolvency history – the companies where the person held a role (owner, executive, board, responsible participant, management) and the bankruptcies, compulsory dissolutions, reconstructions and liquidations there, marked during_role when they fell within the person's time in the role – and possible matches of the person's name on the EU, UN, UK, US (OFAC) and Danish national sanctions lists (covered is false when the person has no current role through which the lists are compared), and bankruptcy_quarantine – a running bankruptcy quarantine (konkurskarantæne) from Erhvervsstyrelsen's register in CVR: {active, scope ordinary|tightened, expires_on, tightened_expires_on, until, source}, {active: false} when none runs, omitted for a person with an upheld objection; only while the quarantine runs, never history. Names and roles only – no addresses, birth dates or CPR numbers from delemin's side. Paid plans only.
+         * @description One person's KYC check, as on the person page in the portal: insolvency history – the companies where the person held a role (owner, executive, board, responsible participant, management) and the bankruptcies, compulsory dissolutions, reconstructions and liquidations there, marked during_role when they fell within the person's time in the role – and possible matches of the person's name on the EU, UN, UK and US (OFAC) sanctions lists (covered is false when the person has no current role through which the lists are compared), and bankruptcy_quarantine – a running bankruptcy quarantine (konkurskarantæne) from Erhvervsstyrelsen's register in CVR: {active, scope ordinary|tightened, expires_on, tightened_expires_on, until, source}, {active: false} when none runs, omitted for a person with an upheld objection; only while the quarantine runs, never history. Names and roles only – no addresses, birth dates or CPR numbers from delemin's side. Paid plans only.
          */
         get: operations["get_person_kyc"];
         put?: never;
@@ -1626,7 +1626,7 @@ export interface paths {
         };
         /**
          * Valuation rounds across the market
-         * @description Capital rounds across all Danish companies by sector, year and size, with totals and medians – the same rounds and values as get_valuation (rules of 18 November 2026: one round = the registrations at the same price, no more than 2 % apart, within 45 days; each round valued at its own price; nothing left out for its size). view=all lists every capital registration instead, with reg_type (kapitalrunde, udnyttelse, pari, apport, fondsemission, fusion, nedsaettelse, stiftelse, andet), valued and status. Exceptions: a registration under 0.5 % priced below the company's latest round is an udnyttelse; in a listed company one under 0.5 % is never a valued round (status listed_small); after an earlier round of at least 0.5 %, one under 0.5 % is never the value (status small_after_round). kind is cash, conversion (debt turned into shares) or mixed. A round at an older strike (older_strike true; ‘Warrant – not a price’ on the site, or ‘Converted debt – not a price’ where kind is conversion or mixed) keeps its date, price and amount but has no pre- or post-money and no step-up. Sort by date, investment or post-money. Free keys get the first 10 rows.
+         * @description Capital rounds across all Danish companies by sector, vertical, place, period and size, with totals and medians – the same rounds and values as get_valuation (rules of 18 November 2026: one round = the registrations at the same price, no more than 2 % apart, within 45 days; each round valued at its own price; nothing left out for its size). view=all lists every capital registration instead, with reg_type (kapitalrunde, udnyttelse, pari, apport, fondsemission, fusion, nedsaettelse, stiftelse, andet), valued and status. payment lists every capital increase paid in that way instead – in cash, with debt or in kind, at any price, also at par – and paid_in is the sum of them all: use it for ‘who had most paid in in November’, and the rounds for valuations. Exceptions: a registration under 0.5 % priced below the company's latest round is an udnyttelse; in a listed company one under 0.5 % is never a valued round (status listed_small); after an earlier round of at least 0.5 %, one under 0.5 % is never the value (status small_after_round). kind is cash, conversion (debt turned into shares) or mixed. A round at an older strike (older_strike true; ‘Warrant – not a price’ on the site, or ‘Converted debt – not a price’ where kind is conversion or mixed) keeps its date, price and amount but has no pre- or post-money and no step-up. Sort by date, investment or post-money. Free keys get the first 10 rows.
          */
         get: operations["list_valuation_rounds"];
         put?: never;
@@ -1686,7 +1686,7 @@ export interface paths {
         };
         /**
          * Bankruptcies and closures
-         * @description Danish bankruptcies (konkurser), compulsory dissolutions, reconstructions and liquidations in a period, optionally by sector, municipality and minimum employees, largest companies first, with totals by kind and the coverage of the sources (Statstidende since October 2026; CVR's status history). A reconstruction is listed on the day it begins, and ended_on says when it ended; the vote on its proposal and its end are not new ones. A bankruptcy has lifted_on when Statstidende has announced since that the decree was set aside. Personally owned businesses are counted in the totals but never listed; listed is the number of companies that can be paged through.
+         * @description Danish bankruptcies (konkurser), compulsory dissolutions, reconstructions and liquidations in a period – also by sector, industry code, company form, municipality, region or minimum employees – largest companies first (sort=date: newest first), with totals by kind and the sources' coverage (Statstidende since October 2026; CVR's status history). A closure is dated by its notice in Statstidende, some days after the decision; date_by=decree goes by the day of the decision in CVR – ‘declared bankrupt in November’ – and rows then have published_on. A reconstruction is listed on the day it begins; ended_on says when it ended. A bankruptcy has lifted_on when the decree has been set aside since. Personally owned businesses are counted in the totals but never listed; listed is the number of companies that can be paged through.
          */
         get: operations["get_bankruptcies"];
         put?: never;
@@ -1826,7 +1826,7 @@ export interface paths {
         };
         /**
          * Companies by municipality
-         * @description The 98 Danish municipalities with the number of active limited-liability companies, those founded in the last 12 months, companies with recent accounts, total gross profit, employees and median growth in gross profit – for all companies or one sector or vertical, as on delemin's map of Denmark. Paid plans also get funding rounds in the last 12 months, capital raised and latest valuations. Companies are placed by the municipality of their address in the CVR; no addresses are returned. Name one or more with `municipality` to get only their rows; `sum` adds the rows up when there is more than one. With sort the rows come ranked – also by new companies and bankruptcies in a year – and by=region gives the five regions instead.
+         * @description The 98 Danish municipalities with the number of active limited-liability companies, those founded in the last 12 months, companies with recent accounts, total gross profit, employees and median growth in gross profit – for all companies, one sector or vertical, as on delemin's map of Denmark, or one company form (form=as: how many A/S there are). Paid plans also get funding rounds in the last 12 months, capital raised and latest valuations. Companies are placed by the municipality of their address in the CVR; no addresses are returned. Name one or more with `municipality` to get only their rows; `sum` adds the rows up when there is more than one. With sort the rows come ranked – also by new companies and bankruptcies in a year – and by=region gives the five regions instead.
          */
         get: operations["get_municipalities"];
         put?: never;
@@ -2388,7 +2388,7 @@ export interface paths {
         };
         /**
          * Official bankruptcy statistics (DST, Eurostat) and delemin's own counts
-         * @description Bankruptcies in Denmark as official series beside delemin's own count: dst ({updated, fetched_at, series: {"001": [[period, value] …], "006", "A", "C", "BES"}}), eurostat ({updated, fetched_at, series: {DK, EU27_2020}}) and ours ([[month, n] …]). Give from (YYYY-MM-DD) to cut the series. dst = Danmarks Statistik, table KONK3 ‘Erklærede konkurser’, monthly from January 2009: 001 all declared bankruptcies (every kind of business, including sole proprietorships), 006 the same seasonally adjusted, A bankruptcies in businesses with employees, C bankruptcies in active businesses, BES jobs lost (full-time equivalents in the bankrupt businesses). eurostat = Eurostat sts_rb_q, quarterly index of bankruptcy declarations (2021 = 100, seasonally and calendar adjusted, industry, construction and market services) for Denmark (DK) and the EU (EU27_2020). ours = delemin's own count of bankruptcies of companies per month (limited-liability companies and partnerships, from Statstidende's decrees and CVR) – it leaves out sole proprietorships, so it is lower than DST's total. Periods are the first day of the month or quarter. Sources: Danmarks Statistik (Statistikbanken, KONK3), Eurostat (sts_rb_q), Statstidende and CVR.
+         * @description Bankruptcies in Denmark as official series beside delemin's own count: dst ({updated, fetched_at, series: {"001": [[period, value] …], "006", "A", "C", "BES"}}), eurostat ({updated, fetched_at, series: {DK, EU27_2020}}) and ours ([[month, n] …]). Give from (YYYY-MM-DD) to cut the series, and from with to for a period – a month, a quarter, a year: period then has what Danmarks Statistik's months in it add up to (declared, with_employees, active, jobs_lost) and missing, the months not published yet. dst = Danmarks Statistik, table KONK3 ‘Erklærede konkurser’, monthly from January 2009: 001 all declared bankruptcies (every kind of business, including sole proprietorships), 006 the same seasonally adjusted, A bankruptcies in businesses with employees, C bankruptcies in active businesses, BES jobs lost (full-time equivalents in the bankrupt businesses). eurostat = Eurostat sts_rb_q, quarterly index of bankruptcy declarations (2021 = 100, seasonally and calendar adjusted, industry, construction and market services) for Denmark (DK) and the EU (EU27_2020). ours = delemin's own count of bankruptcies of companies per month (limited-liability companies and partnerships, from Statstidende's decrees and CVR) – it leaves out sole proprietorships, so it is lower than DST's total. Periods are the first day of the month or quarter. Sources: Danmarks Statistik (Statistikbanken, KONK3), Eurostat (sts_rb_q), Statstidende and CVR.
          */
         get: operations["get_bankruptcy_statistics"];
         put?: never;
@@ -2446,7 +2446,7 @@ export interface components {
         Error: {
             error: {
                 /** @enum {string} */
-                code: "invalid_argument" | "invalid_json" | "missing_key" | "invalid_key" | "pool_empty" | "cap_reached" | "trial_cap" | "not_found" | "method_not_allowed" | "rate_limited" | "quota_exceeded" | "daily_quota_exceeded" | "heavy_quota_exceeded" | "auth_unavailable" | "upstream_error" | "internal_error";
+                code: "invalid_argument" | "invalid_json" | "missing_key" | "invalid_key" | "pool_empty" | "cap_reached" | "trial_cap" | "not_found" | "method_not_allowed" | "rate_limited" | "quota_exceeded" | "daily_quota_exceeded" | "heavy_quota_exceeded" | "auth_unavailable" | "engine_unavailable" | "engine_failed" | "upstream_error" | "internal_error" | "paid_only" | "history_required" | "quote_invalid" | "quote_expired" | "quote_used" | "quote_mismatch" | "url" | "plan" | "limit" | "format" | "internal" | "bad_request" | "unavailable" | "sandbox_unsupported" | "sandbox_out_of_scope" | "sandbox_withheld" | "sandbox_not_captured" | "sandbox_not_ready";
                 /** @description What went wrong and what to do – plain English. */
                 message: string;
             };
@@ -7663,6 +7663,15 @@ export interface operations {
                     "application/json": components["schemas"]["Error"];
                 };
             };
+            /** @description An analysis or a due diligence report needs a Pro or Team key (paid_only) */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
             /** @description Not found */
             404: {
                 headers: {
@@ -7679,6 +7688,15 @@ export interface operations {
                 };
                 content?: never;
             };
+            /** @description The continue_id cannot be used: unknown, expired, already used, or from another question, depth or key (quote_invalid, quote_expired, quote_used, quote_mismatch) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
             /** @description Rate limited or quota exceeded */
             429: {
                 headers: {
@@ -7686,9 +7704,20 @@ export interface operations {
                 };
                 content?: never;
             };
-            /** @description Authorisation temporarily unavailable */
+            /** @description deleminASK could not write the answer (engine_failed) – nothing was charged */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description deleminASK (engine_unavailable) or authorisation is temporarily unavailable – nothing was charged */
             503: {
                 headers: {
+                    /** @description Seconds to wait. */
+                    "retry-after"?: number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -8676,7 +8705,18 @@ export interface operations {
     };
     get_public_contracts: {
         parameters: {
-            query?: never;
+            query?: {
+                /**
+                 * @description First day of publication (YYYY-MM-DD) – ‘this year’ is from 1 January.
+                 * @example 2026-01-01
+                 */
+                from?: string;
+                /**
+                 * @description Last day of publication (YYYY-MM-DD).
+                 * @example 2026-12-31
+                 */
+                to?: string;
+            };
             header?: never;
             path: {
                 /**
@@ -12414,6 +12454,10 @@ export interface operations {
                         exclude_models?: ("Holding" | "B2B" | "B2C" | "Marketplace")[];
                         /** @description Reporting classes under the Danish Financial Statements Act. */
                         classes?: ("dk_gaap_b_micro" | "dk_gaap_b" | "dk_gaap_c" | "dk_gaap_c_large" | "dk_gaap_d")[];
+                        /** @description Any of these company forms in CVR: aps (private limited, ApS), as (public limited, A/S), ivs, other (the other limited forms and foundations). For the number of companies of a form in a municipality – also those without accounts yet – use get_municipalities with form. */
+                        forms?: ("aps" | "as" | "ivs" | "other")[];
+                        /** @description Any of these main industry codes in CVR, as the first 2–6 digits of the DB25 code, e.g. ["5611"] for restaurants and cafés. */
+                        industries?: string[];
                         /**
                          * @description Company status in CVR: active (default), not_ceased (also under bankruptcy, liquidation or compulsory dissolution) or all (also ceased companies – limited-liability companies that ceased within the last ten years).
                          * @enum {string}
@@ -12457,7 +12501,7 @@ export interface operations {
                         funding_min_dkk?: number;
                         /** @description Only companies where this person (unit number from search_people) has a current role. */
                         person_id?: number;
-                        /** @description What the companies do, in your own words (Danish or English, e.g. "vindmøllevinger" or "software til tandlæger") – combined with every other filter. The phrase selects exactly the companies search_companies_semantic finds for it: those whose own texts (CVR's purpose and the annual report's main activity) or name contain every word of the phrase as the start of a word, plus those the ranking by meaning scores at least 15 (0–100) – at most 1,000 companies, best first. The answer's purpose states matches (how many companies the phrase matches in all – the same number as search_companies_semantic's total), complete (false when more match than the screen can take) and basis (meaning, or words when the language model was unavailable – then only the texts' words and names); total is how many of them also pass the other filters. Each row carries match_score and matched_text. Use sort "match" to keep the ranking by meaning; any other sort orders the matching companies by that figure. */
+                        /** @description What the companies do, in your own words (Danish or English, e.g. "vindmøllevinger" or "software til tandlæger") – combined with every other filter. The phrase selects exactly the companies search_companies_semantic finds for it: those whose own texts (CVR's purpose and the annual report's main activity) or name contain every word of the phrase as the start of a word, plus those the ranking by meaning scores at least 15 (0–100). All of them are screened, also when there are more than 1,000. The answer's purpose states matches (how many companies the phrase matches in all – the same number as search_companies_semantic's total), complete (true when all of them were screened) and basis (meaning, or words when the language model was unavailable – then only the texts' words and names); total is how many of them also pass the other filters. The 1,000 best matches carry match_score and matched_text. Use sort "match" to keep the ranking by meaning; any other sort orders the matching companies by that figure. */
                         purpose_query?: string;
                         /**
                          * @description Sort key (default gross_profit). "size" = gross profit, else revenue ÷ 5 – one order for companies that report different figures. "match" = best match first (only with purpose_query; otherwise the default).
@@ -12477,21 +12521,21 @@ export interface operations {
                         raised_min?: number;
                         /** @description Pro and Team: maximum raised in total in market rounds (DKK). */
                         raised_max?: number;
-                        /** @description Pro and Team: minimum latest post-money valuation (DKK). */
+                        /** @description Pro and Team: minimum latest post-money valuation (DKK). Only rounds from the last five years count, or from last_round_months when given. */
                         post_money_min?: number;
-                        /** @description Pro and Team: maximum latest post-money valuation (DKK). */
+                        /** @description Pro and Team: maximum latest post-money valuation (DKK). Only rounds from the last five years count, or from last_round_months when given. Companies whose later capital or equity contradicts the value are left out. */
                         post_money_max?: number;
-                        /** @description Pro and Team: minimum step-up in value in the latest round (pre-money over the previous post-money) (fraction, 0.5 = 50 %). */
+                        /** @description Pro and Team: minimum step-up in value in the latest round (pre-money over the previous post-money) (fraction, 0.5 = 50 %). Only rounds from the last five years count, or from last_round_months when given. */
                         step_up_min?: number;
-                        /** @description Pro and Team: maximum step-up in value in the latest round (pre-money over the previous post-money) (fraction, 0.5 = 50 %). */
+                        /** @description Pro and Team: maximum step-up in value in the latest round (pre-money over the previous post-money) (fraction, 0.5 = 50 %). Only rounds from the last five years count, or from last_round_months when given. */
                         step_up_max?: number;
-                        /** @description Pro and Team: minimum step-up in value in the latest round in kroner (DKK). */
+                        /** @description Pro and Team: minimum step-up in value in the latest round in kroner (DKK). Only rounds from the last five years count, or from last_round_months when given. */
                         step_up_kr_min?: number;
-                        /** @description Pro and Team: maximum step-up in value in the latest round in kroner (DKK). */
+                        /** @description Pro and Team: maximum step-up in value in the latest round in kroner (DKK). Only rounds from the last five years count, or from last_round_months when given. */
                         step_up_kr_max?: number;
-                        /** @description Pro and Team: minimum annual value growth between the last two rounds (fraction). */
+                        /** @description Pro and Team: minimum annual value growth between the last two rounds (fraction). Only rounds from the last five years count, or from last_round_months when given. */
                         step_up_annual_min?: number;
-                        /** @description Pro and Team: maximum annual value growth between the last two rounds (fraction). */
+                        /** @description Pro and Team: maximum annual value growth between the last two rounds (fraction). Only rounds from the last five years count, or from last_round_months when given. */
                         step_up_annual_max?: number;
                         /** @description Only companies that own at least one property today in the Register of Owners (Ejerfortegnelsen; the company's current ownership, rebuilt nightly). */
                         owns_property?: boolean;
@@ -15003,11 +15047,32 @@ export interface operations {
                  * @example Teknologi
                  */
                 sector?: "Teknologi" | "Life science" | "Fast ejendom" | "Energi" | "Finans" | "Forbrug" | "Industri" | "Byggeri" | "Transport" | "Rådgivning" | "Landbrug";
+                /** @description Only this vertical. */
+                vertical?: "SaaS" | "Fintech" | "Medtech" | "Biotech" | "Pharma" | "Proptech" | "Legaltech" | "Cleantech" | "Foodtech" | "Gaming" | "E-handel";
+                /**
+                 * @description Only companies whose CVR address lies in this municipality: its name or three-digit code; several separated by commas.
+                 * @example 101
+                 */
+                municipality?: string;
+                /** @description Only companies whose CVR address lies in this region. */
+                region?: "hovedstaden" | "midtjylland" | "syddanmark" | "sjaelland" | "nordjylland";
                 /**
                  * @description Only this year.
                  * @example 2025
                  */
                 year?: number;
+                /**
+                 * @description Only from this day, YYYY-MM-DD, by the day the increase took effect.
+                 * @example 2026-01-01
+                 */
+                from?: string;
+                /**
+                 * @description Only until this day, YYYY-MM-DD (inclusive).
+                 * @example 2026-12-31
+                 */
+                to?: string;
+                /** @description Every capital increase in CVR paid in this way, priced round or not: cash – cash at any price, also at par; debt – debt and convertible loans turned into shares; in_kind – assets, shares or a business put in; any – all three, and each row says which. Never the formation, bonus issues, mergers, demergers or reductions, nor an amount delemin's check rejects. The answer then has paid_in, the sum of the amounts of every one that matches, with paid_in_average and paid_in_median. Lists registrations, as view=all. */
+                payment?: "cash" | "debt" | "in_kind" | "any";
                 /** @description Minimum investment (DKK). */
                 min_investment?: number;
                 /**
@@ -15319,12 +15384,25 @@ export interface operations {
                 /** @description Only this sector or vertical. */
                 sector?: "Teknologi" | "Life science" | "Fast ejendom" | "Energi" | "Finans" | "Forbrug" | "Industri" | "Byggeri" | "Transport" | "Rådgivning" | "Landbrug" | "SaaS" | "Fintech" | "Medtech" | "Biotech" | "Pharma" | "Proptech" | "Legaltech" | "Cleantech" | "Foodtech" | "Gaming" | "E-handel";
                 /**
-                 * @description Only this municipality, e.g. København.
+                 * @description Only companies whose main industry code in CVR starts with these digits (DB25, 2–6 digits), e.g. 5611 for restaurants and cafés; several separated by commas. When the period begins before 2025, companies that ceased with a DB07 code that became one of them count too: industry_codes in the answer names the codes counted.
+                 * @example 62
+                 */
+                industry?: string;
+                /** @description Only these company forms: aps, as, ivs, other (the other limited forms) and personal (personally owned businesses – counted, never listed). */
+                forms?: string;
+                /**
+                 * @description Only this municipality, or several separated by commas – by name (e.g. København) or official code (e.g. 101).
                  * @example 101
                  */
                 municipality?: string;
+                /** @description Only this region. municipality, when given too, is narrower and wins. */
+                region?: "hovedstaden" | "midtjylland" | "syddanmark" | "sjaelland" | "nordjylland";
                 /** @description Only companies with at least this many employees. */
                 min_employees?: number;
+                /** @description size (default): the largest companies first; date: the newest first. */
+                sort?: "size" | "date";
+                /** @description What dates a closure: notice (default) – its notice in Statstidende, CVR's date before October 2026; decree – the day of the decision itself according to CVR. */
+                date_by?: "notice" | "decree";
                 /**
                  * @description Rows (default 25).
                  * @example 5
@@ -16007,6 +16085,8 @@ export interface operations {
                 sector?: string;
                 /** @description Only companies in this vertical. */
                 vertical?: string;
+                /** @description Only companies of this form: as (public limited, A/S), aps (private limited, ApS), ivs or other (the other limited forms). Every active company counts, also one without accounts yet. Not together with sector or vertical. */
+                form?: "aps" | "as" | "ivs" | "other";
                 /**
                  * @description One municipality, or several separated by commas – by name (‘Brønderslev’) or official code (‘810’). Leave it out for all 98.
                  * @example 101
@@ -16016,7 +16096,7 @@ export interface operations {
                 sum_only?: boolean;
                 /** @description municipality (default) or region: the municipalities added up in the five regions. */
                 by?: "municipality" | "region";
-                /** @description Rank the rows by this figure; areas without it are left out. founded and bankruptcies are the last twelve months, or year; bankruptcies_per_1000 is per 1,000 companies active a year ago. The bankruptcy figures and year cover all industries, so they take no sector or vertical. */
+                /** @description Rank the rows by this figure; areas without it are left out. founded and bankruptcies are the last twelve months, or year; bankruptcies_per_1000 is per 1,000 companies active a year ago. The bankruptcy figures and year cover all companies, so they take no sector, vertical or form. */
                 sort?: "companies" | "companies_per_1000" | "founded" | "bankruptcies" | "bankruptcies_per_1000" | "employees" | "gross_profit" | "growth_median";
                 /**
                  * @description With sort=founded or sort=bankruptcies: the calendar year (from 2010) instead of the last twelve months.
@@ -17916,6 +17996,13 @@ export interface operations {
                 exclude_models?: string;
                 /** @description Reporting classes under the Danish Financial Statements Act. */
                 classes?: string;
+                /** @description Any of these company forms in CVR: aps (private limited, ApS), as (public limited, A/S), ivs, other (the other limited forms and foundations). For the number of companies of a form in a municipality – also those without accounts yet – use get_municipalities with form. */
+                forms?: string;
+                /**
+                 * @description Any of these main industry codes in CVR, as the first 2–6 digits of the DB25 code, e.g. ["5611"] for restaurants and cafés.
+                 * @example 62,5611
+                 */
+                industries?: string;
                 /** @description Company status in CVR: active (default), not_ceased (also under bankruptcy, liquidation or compulsory dissolution) or all (also ceased companies – limited-liability companies that ceased within the last ten years). */
                 status?: "active" | "not_ceased" | "all";
                 /** @description Only companies whose latest statement ends in or after this year. */
@@ -17950,7 +18037,7 @@ export interface operations {
                 funding_min_dkk?: number;
                 /** @description Only companies where this person (unit number from search_people) has a current role. */
                 person_id?: number;
-                /** @description What the companies do, in your own words (Danish or English, e.g. "vindmøllevinger" or "software til tandlæger") – combined with every other filter. The phrase selects exactly the companies search_companies_semantic finds for it: those whose own texts (CVR's purpose and the annual report's main activity) or name contain every word of the phrase as the start of a word, plus those the ranking by meaning scores at least 15 (0–100) – at most 1,000 companies, best first. The answer's purpose states matches (how many companies the phrase matches in all – the same number as search_companies_semantic's total), complete (false when more match than the screen can take) and basis (meaning, or words when the language model was unavailable – then only the texts' words and names); total is how many of them also pass the other filters. Each row carries match_score and matched_text. Use sort "match" to keep the ranking by meaning; any other sort orders the matching companies by that figure. */
+                /** @description What the companies do, in your own words (Danish or English, e.g. "vindmøllevinger" or "software til tandlæger") – combined with every other filter. The phrase selects exactly the companies search_companies_semantic finds for it: those whose own texts (CVR's purpose and the annual report's main activity) or name contain every word of the phrase as the start of a word, plus those the ranking by meaning scores at least 15 (0–100). All of them are screened, also when there are more than 1,000. The answer's purpose states matches (how many companies the phrase matches in all – the same number as search_companies_semantic's total), complete (true when all of them were screened) and basis (meaning, or words when the language model was unavailable – then only the texts' words and names); total is how many of them also pass the other filters. The 1,000 best matches carry match_score and matched_text. Use sort "match" to keep the ranking by meaning; any other sort orders the matching companies by that figure. */
                 purpose_query?: string;
                 /**
                  * @description Sort key (default gross_profit). "size" = gross profit, else revenue ÷ 5 – one order for companies that report different figures. "match" = best match first (only with purpose_query; otherwise the default).
@@ -17973,21 +18060,21 @@ export interface operations {
                 raised_min?: number;
                 /** @description Pro and Team: maximum raised in total in market rounds (DKK). */
                 raised_max?: number;
-                /** @description Pro and Team: minimum latest post-money valuation (DKK). */
+                /** @description Pro and Team: minimum latest post-money valuation (DKK). Only rounds from the last five years count, or from last_round_months when given. */
                 post_money_min?: number;
-                /** @description Pro and Team: maximum latest post-money valuation (DKK). */
+                /** @description Pro and Team: maximum latest post-money valuation (DKK). Only rounds from the last five years count, or from last_round_months when given. Companies whose later capital or equity contradicts the value are left out. */
                 post_money_max?: number;
-                /** @description Pro and Team: minimum step-up in value in the latest round (pre-money over the previous post-money) (fraction, 0.5 = 50 %). */
+                /** @description Pro and Team: minimum step-up in value in the latest round (pre-money over the previous post-money) (fraction, 0.5 = 50 %). Only rounds from the last five years count, or from last_round_months when given. */
                 step_up_min?: number;
-                /** @description Pro and Team: maximum step-up in value in the latest round (pre-money over the previous post-money) (fraction, 0.5 = 50 %). */
+                /** @description Pro and Team: maximum step-up in value in the latest round (pre-money over the previous post-money) (fraction, 0.5 = 50 %). Only rounds from the last five years count, or from last_round_months when given. */
                 step_up_max?: number;
-                /** @description Pro and Team: minimum step-up in value in the latest round in kroner (DKK). */
+                /** @description Pro and Team: minimum step-up in value in the latest round in kroner (DKK). Only rounds from the last five years count, or from last_round_months when given. */
                 step_up_kr_min?: number;
-                /** @description Pro and Team: maximum step-up in value in the latest round in kroner (DKK). */
+                /** @description Pro and Team: maximum step-up in value in the latest round in kroner (DKK). Only rounds from the last five years count, or from last_round_months when given. */
                 step_up_kr_max?: number;
-                /** @description Pro and Team: minimum annual value growth between the last two rounds (fraction). */
+                /** @description Pro and Team: minimum annual value growth between the last two rounds (fraction). Only rounds from the last five years count, or from last_round_months when given. */
                 step_up_annual_min?: number;
-                /** @description Pro and Team: maximum annual value growth between the last two rounds (fraction). */
+                /** @description Pro and Team: maximum annual value growth between the last two rounds (fraction). Only rounds from the last five years count, or from last_round_months when given. */
                 step_up_annual_max?: number;
                 /** @description Only companies that own at least one property today in the Register of Owners (Ejerfortegnelsen; the company's current ownership, rebuilt nightly). */
                 owns_property?: boolean;
@@ -18181,6 +18268,10 @@ export interface operations {
                     exclude_models?: ("Holding" | "B2B" | "B2C" | "Marketplace")[];
                     /** @description Reporting classes under the Danish Financial Statements Act. */
                     classes?: ("dk_gaap_b_micro" | "dk_gaap_b" | "dk_gaap_c" | "dk_gaap_c_large" | "dk_gaap_d")[];
+                    /** @description Any of these company forms in CVR: aps (private limited, ApS), as (public limited, A/S), ivs, other (the other limited forms and foundations). For the number of companies of a form in a municipality – also those without accounts yet – use get_municipalities with form. */
+                    forms?: ("aps" | "as" | "ivs" | "other")[];
+                    /** @description Any of these main industry codes in CVR, as the first 2–6 digits of the DB25 code, e.g. ["5611"] for restaurants and cafés. */
+                    industries?: string[];
                     /**
                      * @description Company status in CVR: active (default), not_ceased (also under bankruptcy, liquidation or compulsory dissolution) or all (also ceased companies – limited-liability companies that ceased within the last ten years).
                      * @enum {string}
@@ -18224,7 +18315,7 @@ export interface operations {
                     funding_min_dkk?: number;
                     /** @description Only companies where this person (unit number from search_people) has a current role. */
                     person_id?: number;
-                    /** @description What the companies do, in your own words (Danish or English, e.g. "vindmøllevinger" or "software til tandlæger") – combined with every other filter. The phrase selects exactly the companies search_companies_semantic finds for it: those whose own texts (CVR's purpose and the annual report's main activity) or name contain every word of the phrase as the start of a word, plus those the ranking by meaning scores at least 15 (0–100) – at most 1,000 companies, best first. The answer's purpose states matches (how many companies the phrase matches in all – the same number as search_companies_semantic's total), complete (false when more match than the screen can take) and basis (meaning, or words when the language model was unavailable – then only the texts' words and names); total is how many of them also pass the other filters. Each row carries match_score and matched_text. Use sort "match" to keep the ranking by meaning; any other sort orders the matching companies by that figure. */
+                    /** @description What the companies do, in your own words (Danish or English, e.g. "vindmøllevinger" or "software til tandlæger") – combined with every other filter. The phrase selects exactly the companies search_companies_semantic finds for it: those whose own texts (CVR's purpose and the annual report's main activity) or name contain every word of the phrase as the start of a word, plus those the ranking by meaning scores at least 15 (0–100). All of them are screened, also when there are more than 1,000. The answer's purpose states matches (how many companies the phrase matches in all – the same number as search_companies_semantic's total), complete (true when all of them were screened) and basis (meaning, or words when the language model was unavailable – then only the texts' words and names); total is how many of them also pass the other filters. The 1,000 best matches carry match_score and matched_text. Use sort "match" to keep the ranking by meaning; any other sort orders the matching companies by that figure. */
                     purpose_query?: string;
                     /**
                      * @description Sort key (default gross_profit). "size" = gross profit, else revenue ÷ 5 – one order for companies that report different figures. "match" = best match first (only with purpose_query; otherwise the default).
@@ -18244,21 +18335,21 @@ export interface operations {
                     raised_min?: number;
                     /** @description Pro and Team: maximum raised in total in market rounds (DKK). */
                     raised_max?: number;
-                    /** @description Pro and Team: minimum latest post-money valuation (DKK). */
+                    /** @description Pro and Team: minimum latest post-money valuation (DKK). Only rounds from the last five years count, or from last_round_months when given. */
                     post_money_min?: number;
-                    /** @description Pro and Team: maximum latest post-money valuation (DKK). */
+                    /** @description Pro and Team: maximum latest post-money valuation (DKK). Only rounds from the last five years count, or from last_round_months when given. Companies whose later capital or equity contradicts the value are left out. */
                     post_money_max?: number;
-                    /** @description Pro and Team: minimum step-up in value in the latest round (pre-money over the previous post-money) (fraction, 0.5 = 50 %). */
+                    /** @description Pro and Team: minimum step-up in value in the latest round (pre-money over the previous post-money) (fraction, 0.5 = 50 %). Only rounds from the last five years count, or from last_round_months when given. */
                     step_up_min?: number;
-                    /** @description Pro and Team: maximum step-up in value in the latest round (pre-money over the previous post-money) (fraction, 0.5 = 50 %). */
+                    /** @description Pro and Team: maximum step-up in value in the latest round (pre-money over the previous post-money) (fraction, 0.5 = 50 %). Only rounds from the last five years count, or from last_round_months when given. */
                     step_up_max?: number;
-                    /** @description Pro and Team: minimum step-up in value in the latest round in kroner (DKK). */
+                    /** @description Pro and Team: minimum step-up in value in the latest round in kroner (DKK). Only rounds from the last five years count, or from last_round_months when given. */
                     step_up_kr_min?: number;
-                    /** @description Pro and Team: maximum step-up in value in the latest round in kroner (DKK). */
+                    /** @description Pro and Team: maximum step-up in value in the latest round in kroner (DKK). Only rounds from the last five years count, or from last_round_months when given. */
                     step_up_kr_max?: number;
-                    /** @description Pro and Team: minimum annual value growth between the last two rounds (fraction). */
+                    /** @description Pro and Team: minimum annual value growth between the last two rounds (fraction). Only rounds from the last five years count, or from last_round_months when given. */
                     step_up_annual_min?: number;
-                    /** @description Pro and Team: maximum annual value growth between the last two rounds (fraction). */
+                    /** @description Pro and Team: maximum annual value growth between the last two rounds (fraction). Only rounds from the last five years count, or from last_round_months when given. */
                     step_up_annual_max?: number;
                     /** @description Only companies that own at least one property today in the Register of Owners (Ejerfortegnelsen; the company's current ownership, rebuilt nightly). */
                     owns_property?: boolean;
@@ -19493,6 +19584,11 @@ export interface operations {
                  * @example 2024-01-01
                  */
                 from?: string;
+                /**
+                 * @description Only periods that begin on or before this date (YYYY-MM-DD). With from, the answer has period: the sum of the months.
+                 * @example 2026-12-31
+                 */
+                to?: string;
             };
             header?: never;
             path?: never;
